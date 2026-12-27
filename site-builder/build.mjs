@@ -1009,7 +1009,8 @@ function buildPageShell({
         <span class="kbd">Ctrl K</span>
       </button>
       ${topbarRightExtra}
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">☀️</button>
+      ${!isLibrary ? '<button type="button" class="icon-btn" id="focusModeToggle" aria-label="Bật chế độ Đọc tập trung" title="Chế độ Đọc tập trung (ẩn thanh bên)">📖</button>' : ''}
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
     </div>
   </header>
 
@@ -1154,6 +1155,7 @@ node site-builder/build.mjs</code></pre>
   }
   <script src="${rootPrefix}static/search-index.js?v=${ASSET_VER}"></script>
   ${lessonId && book === 'vocab' ? `<script src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
+  ${lessonId && book === 'grammar' ? `<script src="${rootPrefix}static/grammar-cards.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js?v=${ASSET_VER}"></script>` : ''}
   <script src="${rootPrefix}static/app.js?v=${ASSET_VER}"></script>
 </body>
@@ -1272,6 +1274,7 @@ function cleanAndPrepareDist() {
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
   fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
   fs.copyFileSync(path.join(__dirname, 'vocab-cards.js'), path.join(DIST_DIR, 'static', 'vocab-cards.js'));
+  fs.copyFileSync(path.join(__dirname, 'grammar-cards.js'), path.join(DIST_DIR, 'static', 'grammar-cards.js'));
 
   let copiedSvgs = 0;
   let animatedCount = 0;
@@ -1337,12 +1340,14 @@ function build() {
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
           <span class="meta-chip">📘 Bài ${meta.num} / 12</span>
-          <span class="meta-chip">⏱ ~${readMin} phút học</span>
-          <span class="meta-chip">🎬 Có Mô phỏng Tương tác</span>
-          ${imgCount > 0 ? `<span class="meta-chip">📐 ${imgCount} sơ đồ SVG (bấm để phóng to)</span>` : ''}
-          <span class="meta-chip">🎯 Bài tập &amp; Đáp án mở/đóng</span>
+          <span class="meta-chip">🃏 Thẻ Công thức 3D + 🔊</span>
+          <span class="meta-chip">⚡ Luyện bẫy TOPIK II</span>
+          ${imgCount > 0 ? `<span class="meta-chip">📐 ${imgCount} sơ đồ SVG</span>` : ''}
+          <span class="meta-chip">👁️ Bảng Che nghĩa tự kiểm tra</span>
         </div>
       </section>
+
+      <section id="grammarPracticeStudio" aria-label="Thẻ công thức và luyện phản xạ ngữ pháp"></section>
 
       <section id="interactiveFlowLab" class="flow-lab-host" aria-label="Mô phỏng ngữ pháp tương tác"></section>
 
@@ -1900,8 +1905,8 @@ function build() {
           </p>
           <div class="book-highlights">
             <span class="meta-chip">📘 12 Chuyên đề</span>
-            <span class="meta-chip">✨ ${copiedSvgs} SVG Sơ đồ</span>
-            <span class="meta-chip">🎬 12 Grammar Labs</span>
+            <span class="meta-chip" data-mastery-grammar>🃏 Đã thuộc 0/70 thẻ mẫu</span>
+            <span class="meta-chip">⚡ Luyện bẫy TOPIK</span>
             <span class="meta-chip">📖 100+ Ngữ pháp</span>
           </div>
           <div class="book-progress-wrap">
@@ -1929,9 +1934,9 @@ function build() {
           </p>
           <div class="book-highlights">
             <span class="meta-chip">🗓️ 10 Chặng (Day 01–30)</span>
-            <span class="meta-chip">🎬 10 Vocab Labs</span>
-            <span class="meta-chip">📖 60+ Gốc Hán-Hàn</span>
-            <span class="meta-chip">📝 Collocation + Quiz</span>
+            <span class="meta-chip" data-mastery-vocab>🎴 Đã thuộc 0/120 thẻ từ</span>
+            <span class="meta-chip">🔊 Phát âm bản ngữ</span>
+            <span class="meta-chip">👁️ Che nghĩa tự ôn</span>
           </div>
           <div class="book-progress-wrap">
             <div class="sidebar-progress-row" style="margin-bottom:6px;">
@@ -2030,6 +2035,7 @@ const PRECACHE_URLS = [
   './static/app.js',
   './static/flow-labs.js',
   './static/vocab-cards.js',
+  './static/grammar-cards.js',
   './static/search-index.js',
   './assets/icon-192.png',
   './assets/icon-512.png'

@@ -803,4 +803,123 @@
       io.observe(el);
     });
   }
+
+  // 18. Focus Reader Mode Toggle (hides sidebars for distraction-free study)
+  const focusBtn = document.getElementById('focusModeToggle');
+  if (focusBtn) {
+    const savedFocus = localStorage.getItem('topik_focus_mode_v1') === 'on';
+    if (savedFocus) document.body.classList.add('focus-mode');
+    function syncFocusBtn() {
+      const on = document.body.classList.contains('focus-mode');
+      focusBtn.classList.toggle('is-active', on);
+      focusBtn.title = on ? 'Thoát chế độ Tập trung' : 'Bật chế độ Đọc tập trung (ẩn thanh bên)';
+    }
+    syncFocusBtn();
+    focusBtn.addEventListener('click', () => {
+      document.body.classList.toggle('focus-mode');
+      localStorage.setItem('topik_focus_mode_v1', document.body.classList.contains('focus-mode') ? 'on' : 'off');
+      syncFocusBtn();
+    });
+  }
+
+  // 19. Live Flashcard Mastery Counters on Home Portal & Hubs
+  const knownVocabCount = readJson('topik_known_vocab_cards_v1', []).length;
+  const knownGrammarCount = readJson('topik_known_grammar_cards_v1', []).length;
+  document.querySelectorAll('[data-mastery-vocab]').forEach((el) => {
+    el.textContent = `🎴 Đã thuộc ${knownVocabCount}/120 thẻ từ`;
+  });
+  document.querySelectorAll('[data-mastery-grammar]').forEach((el) => {
+    el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/70 thẻ mẫu`;
+  });
+
+  // 20. Universal Korean TTS Helper + Auto Active-Recall Table Enhancer (Che nghĩa / Che Hàn + 🔊)
+  function speakKr(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/\([^)]*\)/g, ' ').replace(/[0-9]+\./g, '').replace(/[↔≈·]/g, ', ').trim();
+      if (!clean) return;
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      const vs = window.speechSynthesis.getVoices();
+      const kr = vs.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
+      if (kr) u.voice = kr;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  const HANGUL_RE = /[\uAC00-\uD7AF]{2,}/;
+  document.querySelectorAll('.article-body .table-wrap').forEach((wrap) => {
+    const tbl = wrap.querySelector('table');
+    if (!tbl) return;
+    const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+    if (rows.length < 3) return;
+    const hasHangul = rows.some((r) => HANGUL_RE.test(r.textContent));
+    if (!hasHangul) return;
+
+    // Detect which column holds Korean main term (usually col 0 or col 1 if col 0 is '#')
+    const firstHeader = (tbl.querySelector('thead th')?.textContent || '').trim();
+    const krColIdx = firstHeader === '#' ? 1 : 0;
+    const meaningColIdx = firstHeader === '#' ? 3 : 1;
+
+    // Attach subtle inline 🔊 speaker buttons on Korean main column cells
+    rows.forEach((tr) => {
+      const cells = tr.querySelectorAll('td');
+      const krCell = cells[krColIdx];
+      if (krCell && HANGUL_RE.test(krCell.textContent) && !krCell.querySelector('.inline-tts-btn')) {
+        const strongEl = krCell.querySelector('strong') || krCell.querySelector('code');
+        const phrase = (strongEl ? strongEl.textContent : krCell.textContent).trim();
+        const krOnly = (phrase.match(/[\uAC00-\uD7AF\s/~·]+/g) || []).join(' ').trim();
+        if (krOnly.length >= 2) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-tts-btn';
+          btn.textContent = '🔊';
+          btn.title = `Nghe phát âm: ${krOnly}`;
+          btn.setAttribute('aria-label', `Phát âm ${krOnly}`);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakKr(krOnly);
+          });
+          krCell.appendChild(btn);
+        }
+      }
+    });
+
+    // Inject compact Active Recall Blur Bar right above the table
+    const bar = document.createElement('div');
+    bar.className = 'recall-bar';
+    bar.innerHTML = `
+      <span class="recall-label">👁️ Tự kiểm tra bảng này:</span>
+      <div class="recall-btns">
+        <button type="button" class="recall-btn active" data-recall="off">Hiện đầy đủ</button>
+        <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Nghĩa</button>
+        <button type="button" class="recall-btn" data-recall="hide-kr">🙈 Che cột Tiếng Hàn</button>
+      </div>
+      <span class="recall-hint">Chạm vào ô mờ để mở đáp án</span>
+    `;
+    wrap.parentNode.insertBefore(bar, wrap);
+
+    function applyRecall(mode) {
+      bar.querySelectorAll('.recall-btn').forEach((b) => b.classList.toggle('active', b.dataset.recall === mode));
+      rows.forEach((tr) => {
+        const cells = tr.querySelectorAll('td');
+        cells.forEach((td, ci) => {
+          td.classList.remove('recall-blur', 'is-revealed');
+          if (mode === 'hide-vi' && ci === meaningColIdx) td.classList.add('recall-blur');
+          if (mode === 'hide-kr' && ci === krColIdx) td.classList.add('recall-blur');
+        });
+      });
+    }
+
+    bar.querySelectorAll('.recall-btn').forEach((b) => {
+      b.addEventListener('click', () => applyRecall(b.dataset.recall));
+    });
+
+    tbl.addEventListener('click', (e) => {
+      const td = e.target.closest('td.recall-blur');
+      if (td) td.classList.toggle('is-revealed');
+    });
+  });
 })();
