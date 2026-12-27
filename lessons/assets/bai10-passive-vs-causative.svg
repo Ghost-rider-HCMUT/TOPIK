@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330">
   <defs>
-    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
-    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/></marker>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a48"/></marker>
     <style>
-      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
-      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #94a3b8; }
-      .b { font: 800 14px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
-      .c { font: 500 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #cbd5e1; }
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 14px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
     </style>
   </defs>
-  <rect x="2" y="2" width="916" height="326" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="326" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
   <text x="28" y="34" class="h">PHÂN BIỆT TẬN GỐC: BỊ ĐỘNG (피동) vs SAI KHIẾN (사동)</text>
   <text x="28" y="54" class="s">Cùng hậu tố -이/히/리/기- nhưng cấu trúc vị trí Chủ ngữ &amp; Tân ngữ (을/를) hoàn toàn ngược nhau</text>
 
   <!-- Passive Box -->
-  <rect x="28" y="76" width="420" height="224" rx="12" fill="#064e3b" fill-opacity="0.38" stroke="#34d399" stroke-width="2"/>
-  <text x="48" y="106" fill="#6ee7b7" font-size="14.5" font-weight="800" font-family="Inter,sans-serif">🟢 BỊ ĐỘNG (피동) — Bị / Được tác động</text>
-  <rect x="48" y="122" width="120" height="44" rx="8" fill="#172554" stroke="#38bdf8"/>
+  <rect x="28" y="76" width="420" height="224" rx="12" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="2"/>
+  <text x="48" y="106" fill="#166054" font-size="14.5" font-weight="800" font-family="Inter,sans-serif">🟢 BỊ ĐỘNG (피동) — Bị / Được tác động</text>
+  <rect x="48" y="122" width="120" height="44" rx="8" fill="#edf4fb" stroke="#3d6b99"/>
   <text x="108" y="148" text-anchor="middle" class="b">도둑이 (S)</text>
-  <line x1="168" y1="144" x2="210" y2="144" stroke="#34d399" stroke-width="2.2" marker-end="url(#a1)"/>
-  <rect x="216" y="122" width="102" height="44" rx="8" fill="#1e293b" stroke="#34d399"/>
+  <line x1="168" y1="144" x2="210" y2="144" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#a1)"/>
+  <rect x="216" y="122" width="102" height="44" rx="8" fill="#f5f1e8" stroke="#1f7a6c"/>
   <text x="267" y="148" text-anchor="middle" class="b">경찰에게</text>
-  <line x1="318" y1="144" x2="344" y2="144" stroke="#34d399" stroke-width="2.2" marker-end="url(#a1)"/>
-  <rect x="350" y="122" width="80" height="44" rx="8" fill="#064e3b" stroke="#34d399"/>
+  <line x1="318" y1="144" x2="344" y2="144" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#a1)"/>
+  <rect x="350" y="122" width="80" height="44" rx="8" fill="#eaf6f3" stroke="#1f7a6c"/>
   <text x="390" y="148" text-anchor="middle" class="b">잡혔다</text>
 
   <text x="48" y="196" class="c">• Công thức: -이/히/리/기-, -아/어지다, -게 되다, 되다</text>
   <text x="48" y="218" class="c">• Dấu hiệu vàng: KHÔNG có tân ngữ trực tiếp (을/를)</text>
   <text x="48" y="240" class="c">• Vd: 문이 닫혔어요 · 산이 잘 보여요 · 이름이 불렸어요</text>
-  <text x="48" y="268" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">⚠ Tránh lặp bị động: 쓰여지다 ✗ → 쓰이다 ✓ | 잊혀지다 ✗ → 잊히다 ✓</text>
+  <text x="48" y="268" fill="#8a5a10" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">⚠ Tránh lặp bị động: 쓰여지다 ✗ → 쓰이다 ✓ | 잊혀지다 ✗ → 잊히다 ✓</text>
 
   <!-- Causative Box -->
-  <rect x="472" y="76" width="420" height="224" rx="12" fill="#4c0519" fill-opacity="0.38" stroke="#fb7185" stroke-width="2"/>
-  <text x="492" y="106" fill="#fda4af" font-size="14.5" font-weight="800" font-family="Inter,sans-serif">🔴 SAI KHIẾN (사동) — Cho / Làm cho ai làm gì</text>
-  <rect x="492" y="122" width="96" height="44" rx="8" fill="#172554" stroke="#38bdf8"/>
+  <rect x="472" y="76" width="420" height="224" rx="12" fill="#fdefec" stroke="#c85a48" stroke-width="2"/>
+  <text x="492" y="106" fill="#a34232" font-size="14.5" font-weight="800" font-family="Inter,sans-serif">🔴 SAI KHIẾN (사동) — Cho / Làm cho ai làm gì</text>
+  <rect x="492" y="122" width="96" height="44" rx="8" fill="#edf4fb" stroke="#3d6b99"/>
   <text x="540" y="148" text-anchor="middle" class="b">엄마가</text>
-  <line x1="588" y1="144" x2="612" y2="144" stroke="#fb7185" stroke-width="2.2" marker-end="url(#a2)"/>
-  <rect x="618" y="122" width="88" height="44" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+  <line x1="588" y1="144" x2="612" y2="144" stroke="#c85a48" stroke-width="2.2" marker-end="url(#a2)"/>
+  <rect x="618" y="122" width="88" height="44" rx="8" fill="#f5f1e8" stroke="#b87c1e"/>
   <text x="662" y="148" text-anchor="middle" class="b">아기에게</text>
-  <line x1="706" y1="144" x2="724" y2="144" stroke="#fb7185" stroke-width="2.2" marker-end="url(#a2)"/>
-  <rect x="730" y="122" width="62" height="44" rx="8" fill="#451a03" stroke="#fbbf24"/>
+  <line x1="706" y1="144" x2="724" y2="144" stroke="#c85a48" stroke-width="2.2" marker-end="url(#a2)"/>
+  <rect x="730" y="122" width="62" height="44" rx="8" fill="#fdf5e6" stroke="#b87c1e"/>
   <text x="761" y="148" text-anchor="middle" class="b">밥을</text>
-  <line x1="792" y1="144" x2="808" y2="144" stroke="#fb7185" stroke-width="2.2" marker-end="url(#a2)"/>
-  <rect x="812" y="122" width="66" height="44" rx="8" fill="#4c0519" stroke="#fb7185"/>
+  <line x1="792" y1="144" x2="808" y2="144" stroke="#c85a48" stroke-width="2.2" marker-end="url(#a2)"/>
+  <rect x="812" y="122" width="66" height="44" rx="8" fill="#fdefec" stroke="#c85a48"/>
   <text x="845" y="148" text-anchor="middle" class="b">먹였다</text>
 
   <text x="492" y="196" class="c">• Công thức: -이/히/리/기/우/구/추-, -게 하다, 시키다</text>
   <text x="492" y="218" class="c">• Dấu hiệu vàng: LUÔN xuất hiện Tân ngữ (을/를)</text>
   <text x="492" y="240" class="c">• Vd: 옷을 입히다 · 사진을 보이다 · 아이를 울리다</text>
-  <text x="492" y="268" fill="#fda4af" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">★ Phân biệt: 입히다 (mặc giùm trực tiếp) vs 입게 하다 (bảo tự mặc)</text>
+  <text x="492" y="268" fill="#a34232" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">★ Phân biệt: 입히다 (mặc giùm trực tiếp) vs 입게 하다 (bảo tự mặc)</text>
 </svg>

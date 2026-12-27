@@ -27,8 +27,8 @@
     } catch {}
   }
 
-  // 1. Theme toggle
-  const savedTheme = localStorage.getItem(STORAGE_THEME) || 'dark';
+  // 1. Theme toggle (Warm Hanji Paper Light by default — toggleable to Cozy Dark)
+  const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   const themeBtn = document.getElementById('themeToggle');

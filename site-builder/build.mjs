@@ -943,7 +943,7 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về chọn sách">←<span class="back-label"> Đổi sách</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}vocab/index.html">
-        <span class="brand-mark" style="background:#0284c7;">30</span>
+        <span class="brand-mark" style="background:#c85a48;">30</span>
         <span>TOPIK in 30 Days</span>
       </a>
     `;
@@ -955,7 +955,7 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về chọn sách">←<span class="back-label"> Đổi sách</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}grammar.html">
-        <span class="brand-mark" style="background:#059669;">문</span>
+        <span class="brand-mark" style="background:#1f7a6c;">문</span>
         <span>Ngữ pháp Trung cấp</span>
       </a>
     `;
@@ -975,7 +975,7 @@ function buildPageShell({
       </div>`;
 
   return `<!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -987,7 +987,7 @@ function buildPageShell({
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/app-icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="${rootPrefix}assets/apple-touch-icon.png" />
   <link rel="manifest" href="${rootPrefix}manifest.webmanifest" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#faf8f4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1152,6 +1152,7 @@ node site-builder/build.mjs</code></pre>
       : ''
   }
   <script src="${rootPrefix}static/search-index.js"></script>
+  ${lessonId && book === 'vocab' ? `<script src="${rootPrefix}static/vocab-cards.js"></script>` : ''}
   ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js"></script>` : ''}
   <script src="${rootPrefix}static/app.js"></script>
 </body>
@@ -1269,6 +1270,7 @@ function cleanAndPrepareDist() {
   fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(DIST_DIR, 'static', 'styles.css'));
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
   fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
+  fs.copyFileSync(path.join(__dirname, 'vocab-cards.js'), path.join(DIST_DIR, 'static', 'vocab-cards.js'));
 
   let copiedSvgs = 0;
   let animatedCount = 0;
@@ -1498,11 +1500,13 @@ function build() {
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
           <span class="meta-chip">🗓️ Chặng ${meta.num} / 10 (${meta.days})</span>
-          <span class="meta-chip">⏱ ~${readMin} phút học</span>
-          <span class="meta-chip">🎬 Có Mô phỏng Mạng Từ vựng</span>
+          <span class="meta-chip">🎴 12 Thẻ lật 3D + Phát âm Hàn 🔊</span>
+          <span class="meta-chip">⚡ Trắc nghiệm phản xạ</span>
           <a class="meta-chip" href="./tu-dien-han-han.html" style="border-color:var(--accent);color:var(--accent);">📖 Sổ tay Hán-Hàn</a>
         </div>
       </section>
+
+      <section id="vocabFlashcardStudio" aria-label="Thẻ học từ vựng tương tác"></section>
 
       <section id="interactiveFlowLab" class="flow-lab-host" aria-label="Mô phỏng mạng từ vựng và ứng dụng TOPIK"></section>
 
@@ -1692,9 +1696,9 @@ function build() {
               <p>${escapeHtml(v.summary)}</p>
             </div>
             <div class="lesson-card-meta">
-              <span>⏱ ~${v.readMin} phút</span>
-              <span>🎬 Mạng Từ vựng Động</span>
-              <span>📝 Bảng từ + Collocation + Quiz</span>
+              <span>🎴 12 Thẻ lật 3D + 🔊</span>
+              <span>🗂️ Lưới thẻ pastel</span>
+              <span>⚡ Quiz phản xạ</span>
             </div>
           </a>`;
       })
@@ -2003,8 +2007,8 @@ function build() {
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui'],
     orientation: 'any',
-    background_color: '#090d16',
-    theme_color: '#090d16',
+    background_color: '#faf8f4',
+    theme_color: '#faf8f4',
     categories: ['education', 'books'],
     icons: [
       { src: './assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -2024,6 +2028,7 @@ const PRECACHE_URLS = [
   './static/styles.css',
   './static/app.js',
   './static/flow-labs.js',
+  './static/vocab-cards.js',
   './static/search-index.js',
   './assets/icon-192.png',
   './assets/icon-512.png'

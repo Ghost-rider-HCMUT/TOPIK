@@ -1,67 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360">
   <defs>
-    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
-    <marker id="aE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3d6b99"/></marker>
+    <marker id="aE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
     <style>
-      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
-      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #94a3b8; }
-      .b { font: 800 13px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
-      .c { font: 600 11.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #cbd5e1; }
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 600 11.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
     </style>
   </defs>
-  <rect x="2" y="2" width="916" height="356" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="356" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
   <text x="28" y="34" class="h">SƠ ĐỒ CHUYỂN ĐỔI 4 LOẠI TRÍCH DẪN GIÁN TIẾP → RÚT GỌN (간접화법)</text>
   <text x="28" y="54" class="s">Cột 1: Câu gốc → Cột 2: Dạng đầy đủ (Văn viết/Báo chí) → Cột 3: Dạng rút gọn (Hội thoại &amp; Nghe TOPIK II)</text>
 
   <!-- Row 1 -->
-  <rect x="28" y="74" width="225" height="58" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="28" y="74" width="225" height="58" rx="9" fill="#edf4fb" stroke="#3d6b99" stroke-width="1.8"/>
   <text x="140" y="98" text-anchor="middle" class="b">1. TRẦN THUẬT (.)</text>
   <text x="140" y="118" text-anchor="middle" class="c">"내일 가요 / 바빠요"</text>
-  <line x1="253" y1="103" x2="312" y2="103" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aB)"/>
-  <rect x="318" y="74" width="268" height="58" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <line x1="253" y1="103" x2="312" y2="103" stroke="#3d6b99" stroke-width="2.2" marker-end="url(#aB)"/>
+  <rect x="318" y="74" width="268" height="58" rx="9" fill="#f5f1e8" stroke="#3d6b99" stroke-width="1.6"/>
   <text x="452" y="98" text-anchor="middle" class="b">-ㄴ/는다고 · -다고 · -(이)라고 하다</text>
   <text x="452" y="118" text-anchor="middle" class="c">간다고 해요 · 바쁘다고 해요</text>
-  <line x1="586" y1="103" x2="645" y2="103" stroke="#34d399" stroke-width="2.2" marker-end="url(#aE)"/>
-  <rect x="651" y="74" width="241" height="58" rx="9" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1.8"/>
-  <text x="771" y="98" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-ㄴ/는대요 · -대요 · -(이)래요</text>
+  <line x1="586" y1="103" x2="645" y2="103" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#aE)"/>
+  <rect x="651" y="74" width="241" height="58" rx="9" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="771" y="98" text-anchor="middle" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-ㄴ/는대요 · -대요 · -(이)래요</text>
   <text x="771" y="118" text-anchor="middle" class="c">간대요 · 바쁘대요 · 학생이래요</text>
 
   <!-- Row 2 -->
-  <rect x="28" y="144" width="225" height="58" rx="9" fill="#451a03" fill-opacity="0.55" stroke="#fbbf24" stroke-width="1.8"/>
+  <rect x="28" y="144" width="225" height="58" rx="9" fill="#fdf5e6" stroke="#b87c1e" stroke-width="1.8"/>
   <text x="140" y="168" text-anchor="middle" class="b">2. CÂU HỎI (?)</text>
   <text x="140" y="188" text-anchor="middle" class="c">"언제 와요? / 맛있어요?"</text>
-  <line x1="253" y1="173" x2="312" y2="173" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aB)"/>
-  <rect x="318" y="144" width="268" height="58" rx="9" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+  <line x1="253" y1="173" x2="312" y2="173" stroke="#3d6b99" stroke-width="2.2" marker-end="url(#aB)"/>
+  <rect x="318" y="144" width="268" height="58" rx="9" fill="#f5f1e8" stroke="#b87c1e" stroke-width="1.6"/>
   <text x="452" y="168" text-anchor="middle" class="b">-(느)냐고 하다 / 묻다</text>
   <text x="452" y="188" text-anchor="middle" class="c">언제 오냐고 해요</text>
-  <line x1="586" y1="173" x2="645" y2="173" stroke="#34d399" stroke-width="2.2" marker-end="url(#aE)"/>
-  <rect x="651" y="144" width="241" height="58" rx="9" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1.8"/>
-  <text x="771" y="168" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-냐고 → -냬요</text>
+  <line x1="586" y1="173" x2="645" y2="173" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#aE)"/>
+  <rect x="651" y="144" width="241" height="58" rx="9" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="771" y="168" text-anchor="middle" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-냐고 → -냬요</text>
   <text x="771" y="188" text-anchor="middle" class="c">언제 오냬요 · 맛있냬요</text>
 
   <!-- Row 3 -->
-  <rect x="28" y="214" width="225" height="58" rx="9" fill="#4c0519" fill-opacity="0.55" stroke="#fb7185" stroke-width="1.8"/>
+  <rect x="28" y="214" width="225" height="58" rx="9" fill="#fdefec" stroke="#c85a48" stroke-width="1.8"/>
   <text x="140" y="238" text-anchor="middle" class="b">3. MỆNH LỆNH (!)</text>
   <text x="140" y="258" text-anchor="middle" class="c">"빨리 오세요 / 물 좀 줘"</text>
-  <line x1="253" y1="243" x2="312" y2="243" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aB)"/>
-  <rect x="318" y="214" width="268" height="58" rx="9" fill="#1e293b" stroke="#fb7185" stroke-width="1.6"/>
+  <line x1="253" y1="243" x2="312" y2="243" stroke="#3d6b99" stroke-width="2.2" marker-end="url(#aB)"/>
+  <rect x="318" y="214" width="268" height="58" rx="9" fill="#f5f1e8" stroke="#c85a48" stroke-width="1.6"/>
   <text x="452" y="238" text-anchor="middle" class="b">-(으)라고 하다 (주다→달라고/주라고)</text>
   <text x="452" y="258" text-anchor="middle" class="c">오라고 해요 · 물 좀 달라고 해요</text>
-  <line x1="586" y1="243" x2="645" y2="243" stroke="#34d399" stroke-width="2.2" marker-end="url(#aE)"/>
-  <rect x="651" y="214" width="241" height="58" rx="9" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1.8"/>
-  <text x="771" y="238" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-(으)래요 (달래요 / 주래요)</text>
+  <line x1="586" y1="243" x2="645" y2="243" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#aE)"/>
+  <rect x="651" y="214" width="241" height="58" rx="9" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="771" y="238" text-anchor="middle" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-(으)래요 (달래요 / 주래요)</text>
   <text x="771" y="258" text-anchor="middle" class="c">빨리 오래요 · 가지 말래요</text>
 
   <!-- Row 4 -->
-  <rect x="28" y="284" width="225" height="58" rx="9" fill="#2e1065" fill-opacity="0.55" stroke="#a78bfa" stroke-width="1.8"/>
+  <rect x="28" y="284" width="225" height="58" rx="9" fill="#f3effa" stroke="#6b5b95" stroke-width="1.8"/>
   <text x="140" y="308" text-anchor="middle" class="b">4. THỈNH DỤ (Cùng làm)</text>
   <text x="140" y="328" text-anchor="middle" class="c">"같이 먹읍시다 / 먹자"</text>
-  <line x1="253" y1="313" x2="312" y2="313" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aB)"/>
-  <rect x="318" y="284" width="268" height="58" rx="9" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6"/>
+  <line x1="253" y1="313" x2="312" y2="313" stroke="#3d6b99" stroke-width="2.2" marker-end="url(#aB)"/>
+  <rect x="318" y="284" width="268" height="58" rx="9" fill="#f5f1e8" stroke="#6b5b95" stroke-width="1.6"/>
   <text x="452" y="308" text-anchor="middle" class="b">-자고 하다 / 제안하다</text>
   <text x="452" y="328" text-anchor="middle" class="c">같이 먹자고 해요</text>
-  <line x1="586" y1="313" x2="645" y2="313" stroke="#34d399" stroke-width="2.2" marker-end="url(#aE)"/>
-  <rect x="651" y="284" width="241" height="58" rx="9" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1.8"/>
-  <text x="771" y="308" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-자고 → -재요</text>
+  <line x1="586" y1="313" x2="645" y2="313" stroke="#1f7a6c" stroke-width="2.2" marker-end="url(#aE)"/>
+  <rect x="651" y="284" width="241" height="58" rx="9" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="771" y="308" text-anchor="middle" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">-자고 → -재요</text>
   <text x="771" y="328" text-anchor="middle" class="c">같이 먹재요 · 만나재요</text>
 </svg>

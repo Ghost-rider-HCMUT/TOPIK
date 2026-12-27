@@ -942,11 +942,11 @@
   };
 
   const PALETTE = {
-    blue: { fill: '#172554', stroke: '#38bdf8', text: '#7dd3fc', dot: '#38bdf8' },
-    emerald: { fill: '#064e3b', stroke: '#34d399', text: '#6ee7b7', dot: '#34d399' },
-    amber: { fill: '#451a03', stroke: '#fbbf24', text: '#fde68a', dot: '#fbbf24' },
-    rose: { fill: '#4c0519', stroke: '#fb7185', text: '#fda4af', dot: '#fb7185' },
-    violet: { fill: '#2e1065', stroke: '#a78bfa', text: '#ddd6fe', dot: '#a78bfa' },
+    blue:    { fill: '#edf4fb', stroke: '#3d6b99', title: '#1c2432', text: '#2e557c', dot: '#3d6b99' },
+    emerald: { fill: '#eaf6f3', stroke: '#1f7a6c', title: '#162c28', text: '#186256', dot: '#1f7a6c' },
+    amber:   { fill: '#fdf5e6', stroke: '#b87c1e', title: '#33240d', text: '#8f5e12', dot: '#b87c1e' },
+    rose:    { fill: '#fdefec', stroke: '#c85a48', title: '#361915', text: '#a34435', dot: '#c85a48' },
+    violet:  { fill: '#f3effa', stroke: '#6b5b95', title: '#241d36', text: '#56477d', dot: '#6b5b95' },
   };
 
   function mountFlowLab() {
@@ -980,7 +980,7 @@
         const a = nodeMap.get(s.from);
         const b = nodeMap.get(s.to);
         if (!a || !b) return;
-        bgEdges.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#334155" stroke-width="2" stroke-dasharray="5,5" />`);
+        bgEdges.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#cfc6b6" stroke-width="2" stroke-dasharray="5,5" />`);
       });
 
       const dx = toNode.x - fromNode.x;
@@ -1006,9 +1006,9 @@
           return `
             <g class="fl-node ${isActive ? 'is-active' : ''}">
               ${ring}
-              <rect x="${n.x - 70}" y="${n.y - 28}" width="140" height="56" rx="11" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${strokeW}"${glowFilter} />
-              <text x="${n.x}" y="${n.y - 4}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.title}</text>
-              <text x="${n.x}" y="${n.y + 15}" text-anchor="middle" fill="${p.text}" font-size="10.2" font-weight="600" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.sub}</text>
+              <rect x="${n.x - 70}" y="${n.y - 28}" width="140" height="56" rx="12" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${strokeW}"${glowFilter} />
+              <text x="${n.x}" y="${n.y - 4}" text-anchor="middle" fill="${p.title}" font-size="12" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.title}</text>
+              <text x="${n.x}" y="${n.y + 15}" text-anchor="middle" fill="${p.text}" font-size="10.4" font-weight="600" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.sub}</text>
             </g>`;
         })
         .join('');
@@ -1045,7 +1045,7 @@
         <div class="fl-card">
           <div class="fl-header">
             <div>
-              <div class="fl-kicker">🎬 MÔ PHỎNG TƯƠNG TÁC (INTERACTIVE LAB)</div>
+              <div class="fl-kicker">✨ SƠ ĐỒ TƯ DUY TƯƠNG TÁC TỪNG BƯỚC</div>
               <h3 class="fl-title">${config.title}</h3>
               <p class="fl-sub">${config.subtitle}</p>
             </div>
@@ -1068,13 +1068,13 @@
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="${stepPalette.dot}" />
                 </marker>
               </defs>
-              <rect x="1" y="1" width="898" height="228" rx="12" fill="#080f1e" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="1" y="1" width="898" height="228" rx="14" fill="#fdfbf7" stroke="#e5ddd0" stroke-width="1.6" />
               ${bgEdges.join('')}
               <path d="${pathD}" fill="none" stroke="${stepPalette.dot}" stroke-width="3" stroke-dasharray="8,6" marker-end="url(#flArr)" class="fl-active-path" />
               ${nodesSvg}
               <g>
-                <rect x="${Math.max(12, Math.min(750, labelX - 70))}" y="${Math.max(8, labelY - 12)}" width="140" height="24" rx="12" fill="${stepPalette.fill}" stroke="${stepPalette.dot}" stroke-width="1.4" />
-                <text x="${Math.max(82, Math.min(820, labelX))}" y="${Math.max(24, labelY + 4)}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${st.label}</text>
+                <rect x="${Math.max(12, Math.min(750, labelX - 70))}" y="${Math.max(8, labelY - 12)}" width="140" height="24" rx="12" fill="${stepPalette.dot}" />
+                <text x="${Math.max(82, Math.min(820, labelX))}" y="${Math.max(24, labelY + 4)}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${st.label}</text>
               </g>
               ${packetAnim}
             </svg>
@@ -1089,7 +1089,7 @@
               </div>
               <div class="fl-headline">${st.headline}</div>
               <p class="fl-detail">${st.detail}</p>
-              <div class="fl-telemetry"><code>${st.telemetry}</code></div>
+              <div class="fl-telemetry"><code>💡 ${st.telemetry}</code></div>
             </div>
           </div>
         </div>
