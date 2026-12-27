@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 11.3px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="316" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
+  <text x="28" y="34" class="h">BẢN ĐỒ SO SÁNH, MỨC ĐỘ &amp; LỰA CHỌN — BỘ KHUNG CÂU 53 TOPIK II</text>
+  <text x="28" y="54" class="s">4 nhóm cấu trúc giúp miêu tả chênh lệch số liệu, mức độ và quyết định lựa chọn cực sắc nét</text>
+
+  <rect x="28" y="80" width="202" height="210" rx="11" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="129" y="108" text-anchor="middle" fill="#166054" font-size="13" font-weight="800" font-family="Inter,sans-serif">1. SO SÁNH GỐC</text>
+  <text x="42" y="138" class="b">N + 에 비해(서)</text>
+  <text x="42" y="156" class="c">So với năm/nhóm cũ</text>
+  <text x="42" y="186" class="b">-(으)ㄴ/는 만큼</text>
+  <text x="42" y="204" class="c">Bằng / Tương xứng với</text>
+  <text x="42" y="236" class="c">Vd: 작년에 비해 2배</text>
+  <text x="42" y="254" class="c">노력한 만큼 얻는다</text>
+
+  <line x1="230" y1="185" x2="250" y2="185" stroke="#1f7a6c" stroke-width="2" marker-end="url(#aG)"/>
+
+  <rect x="256" y="80" width="202" height="210" rx="11" fill="#edf4fb" stroke="#3d6b99" stroke-width="1.8"/>
+  <text x="357" y="108" text-anchor="middle" fill="#2b5580" font-size="13" font-weight="800" font-family="Inter,sans-serif">2. MỨC ĐỘ &amp; TỶ LỆ</text>
+  <text x="270" y="138" class="b">-(으)ㄹ수록</text>
+  <text x="270" y="156" class="c">Càng... càng... (Câu 53)</text>
+  <text x="270" y="186" class="b">-(으)ㄹ 정도로</text>
+  <text x="270" y="204" class="c">Mạnh đến mức mà...</text>
+  <text x="270" y="236" class="c">Vd: 연령이 높을수록</text>
+  <text x="270" y="254" class="c">놀랄 정도로 빨랐다</text>
+
+  <line x1="458" y1="185" x2="478" y2="185" stroke="#1f7a6c" stroke-width="2" marker-end="url(#aG)"/>
+
+  <rect x="484" y="80" width="202" height="210" rx="11" fill="#fdf5e6" stroke="#b87c1e" stroke-width="1.8"/>
+  <text x="585" y="108" text-anchor="middle" fill="#8a5a10" font-size="13" font-weight="800" font-family="Inter,sans-serif">3. THAY THẾ / LỰA</text>
+  <text x="498" y="138" class="b">-는 대신에</text>
+  <text x="498" y="156" class="c">Thay vì / Bù lại</text>
+  <text x="498" y="186" class="b">-(으)ㄹ 바에야 / -느니</text>
+  <text x="498" y="204" class="c">Thà B còn hơn A (차라리)</text>
+  <text x="498" y="236" class="c">Vd: 싼 대신에 멀다</text>
+  <text x="498" y="254" class="c">기다리느니 차라리...</text>
+
+  <line x1="686" y1="185" x2="706" y2="185" stroke="#1f7a6c" stroke-width="2" marker-end="url(#aG)"/>
+
+  <rect x="712" y="80" width="180" height="210" rx="11" fill="#f3effa" stroke="#6b5b95" stroke-width="1.8"/>
+  <text x="802" y="108" text-anchor="middle" fill="#524278" font-size="13" font-weight="800" font-family="Inter,sans-serif">4. ĐÁNH GIÁ KGIU</text>
+  <text x="724" y="138" class="b">-(으)ㄴ/는 셈이다</text>
+  <text x="724" y="156" class="c">Tính ra coi như là</text>
+  <text x="724" y="186" class="b">-는 척하다</text>
+  <text x="724" y="204" class="c">Giả vờ như là...</text>
+  <text x="724" y="236" class="c">Vd: 반값에 산 셈</text>
+  <text x="724" y="254" class="c">모르는 척했어요</text>
+</svg>

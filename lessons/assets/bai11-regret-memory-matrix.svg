@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330">
+  <defs>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 11.4px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="326" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
+  <text x="28" y="34" class="h">MA TRẬN HỐI TIẾC, GIẢI THÍCH &amp; HỒI TƯỞNG — ĂN ĐIỂM NGHE TOPIK II</text>
+  <text x="28" y="54" class="s">3 cặp dễ nhầm nhất trong phần Nghe hội thoại Câu 1–30</text>
+
+  <rect x="28" y="76" width="276" height="226" rx="11" fill="#fdefec" stroke="#c85a48" stroke-width="1.8"/>
+  <text x="44" y="102" fill="#a34232" font-size="13" font-weight="800" font-family="Inter,sans-serif">1. HỐI TIẾC (후회)</text>
+  <text x="44" y="132" class="b">-(으)ㄹ 걸 그랬다 (Nhẹ)</text>
+  <text x="44" y="150" class="c">• Chỉ Ngôi 1 · Thực tế: KHÔNG làm</text>
+  <text x="44" y="168" class="c">• 우산을 가져올 걸 그랬어요</text>
+  <text x="44" y="200" class="b">-았/었어야 했는데 (Nặng)</text>
+  <text x="44" y="218" class="c">• Mọi ngôi · Sắc thái nghĩa vụ</text>
+  <text x="44" y="236" class="c">• 미리 예약했어야 했는데...</text>
+  <text x="44" y="274" fill="#a34232" font-size="11.2" font-weight="700" font-family="Inter,sans-serif">★ Nghe thấy → chọn ý ngược thực tế!</text>
+
+  <rect x="322" y="76" width="276" height="226" rx="11" fill="#edf4fb" stroke="#3d6b99" stroke-width="1.8"/>
+  <text x="338" y="102" fill="#2b5580" font-size="13" font-weight="800" font-family="Inter,sans-serif">2. GIẢI THÍCH LÝ DO</text>
+  <text x="338" y="132" class="b">-거든요 (Thông tin MỚI)</text>
+  <text x="338" y="150" class="c">• Người nghe CHƯA biết lý do</text>
+  <text x="338" y="168" class="c">• 어제 아팠거든요 (Trả lời 왜?)</text>
+  <text x="338" y="200" class="b">-잖아요 (Thông tin CHUNG)</text>
+  <text x="338" y="218" class="c">• Cả 2 ĐÃ biết (Nhắc lại hiển nhiên)</text>
+  <text x="338" y="236" class="c">• 오늘 춥잖아요! (Ai cũng biết)</text>
+  <text x="338" y="274" fill="#2b5580" font-size="11.2" font-weight="700" font-family="Inter,sans-serif">★ Cấm dùng -잖아요 ở Câu 53–54!</text>
+
+  <rect x="616" y="76" width="276" height="226" rx="11" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="632" y="102" fill="#166054" font-size="13" font-weight="800" font-family="Inter,sans-serif">3. HỒI TƯỞNG &amp; TRẢI NGHIỆM</text>
+  <text x="632" y="132" class="b">-던 vs -았/었던 (+ N)</text>
+  <text x="632" y="150" class="c">• 마시던 커피: đang uống dở</text>
+  <text x="632" y="168" class="c">• 살았던 집: từng ở (giờ đã đi)</text>
+  <text x="632" y="200" class="b">-더라고요 / -아/어 보니까</text>
+  <text x="632" y="218" class="c">• Tận mắt chứng kiến / Thử mới thấy</text>
+  <text x="632" y="236" class="c">• 먹어 보니까 생각보다 맛있더라고요</text>
+  <text x="632" y="274" fill="#166054" font-size="11.2" font-weight="700" font-family="Inter,sans-serif">★ -더라고요 cấm hành động ngôi 1!</text>
+</svg>

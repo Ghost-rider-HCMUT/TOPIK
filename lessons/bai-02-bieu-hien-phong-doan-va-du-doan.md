@@ -79,8 +79,38 @@ Trong tiếng Việt, chúng ta thường dịch chung chung là *"hình như"*,
       <td style="padding:9px 12px; border:1px solid #334155;">Khả năng thấp hoặc không chắc chắn; thường đi kèm <code>혹시</code>, <code>아마</code>.</td>
       <td style="padding:9px 12px; border:1px solid #334155;">차가 막혀서 늦<strong>을지도 몰라요</strong>.<br/><em>(Có thể sẽ trễ vì kẹt xe đó.)</em></td>
     </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>7. -(으)ㄹ 리가 없다</strong><br/><em>(Không đời nào có chuyện...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V/A: <code>-(으)ㄹ 리가 없다</code><br/>Quá khứ: <code>-았/었을 리가 없다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Phủ định phỏng đoán <strong>cực mạnh (~99%)</strong>; hay đi với phó từ <code>설마</code>.</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">성실한 민수 씨가 거짓말을 <strong>했을 리가 없어요</strong>.<br/><em>(Không đời nào Minsu chăm chỉ lại nói dối.)</em></td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>8. -는 / -(으)ㄴ 편이다</strong><br/><em>(Thuộc diện / Tương đối...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V: <code>-는 편이다</code><br/>A: <code>-(으)ㄴ 편이다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Đánh giá mềm mại tránh cực đoan (rất tự nhiên trong giao tiếp &amp; bài đọc).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">저는 매운 음식을 잘 먹<strong>는 편이에요</strong>.<br/><em>(Tôi thuộc diện ăn đồ cay khá tốt.)</em></td>
+    </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>9. -(으)ㄹ 만하다</strong><br/><em>(Đáng để làm...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Chỉ <strong>Động từ</strong> + <code>-(으)ㄹ 만하다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Đánh giá sự vật có giá trị đáng thử/xem/đọc (<code>볼 만하다</code>, <code>먹을 만하다</code>).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">이 책은 초보자도 쉽게 읽<strong>을 만해요</strong>.<br/><em>(Cuốn sách này người mới cũng đáng đọc lắm.)</em></td>
+    </tr>
   </tbody>
 </table>
+
+---
+
+## 3. 💬 Hội thoại Thực chiến (대화 연습 — Phong cách KGIU)
+
+> **Tình huống 1 (Phân công công việc & Lo lắng — `-(으)ㄹ 텐데` / `-(으)ㄹ 테니까`):**
+> - **A:** 어제 밤을 새워서 오늘 많이 피곤**할 텐데** 괜찮아요? *(Hôm qua thức trắng đêm chắc hôm nay bạn mệt lắm, ổn không?)*
+> - **B:** 조금 피곤하긴 하지만 괜찮아요. 제가 발표 자료를 정리**할 테니까** 수진 씨는 회의실 예약 좀 해 주세요. *(Hơi mệt chút nhưng ổn. Để tôi tổng hợp tài liệu thuyết trình cho nên Sujin đặt phòng họp giúp nhé.)*
+>
+> **Tình huống 2 (Quan sát dấu hiệu & Phủ định mạnh — `-나 보다` / `-(으)ㄹ 리가 없다`):**
+> - **A:** 민수 씨 자리에 불이 꺼져 있는 걸 보니 벌써 퇴근했**나 봐요**. *(Thấy bàn Minsu tắt đèn chắc anh ấy tan làm rồi.)*
+> - **B:** 설마요, 5시에 중요한 회의가 있는데 벌써 갔**을 리가 없어요**. 잠깐 커피 마시러 나간 **모양이에요**. *(Làm gì có chuyện, 5 giờ có họp quan trọng không đời nào về rồi. Chắc mới ra ngoài uống cà phê thôi.)*
 
 ---
 
@@ -97,12 +127,14 @@ Trong tiếng Việt, chúng ta thường dịch chung chung là *"hình như"*,
 
 ---
 
-## 4. Bài tập Active Recall
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chọn mẫu đúng để điền vào chỗ trống:
    - (1) 사람들이 다 두꺼운 코트를 입고 있는 걸 보니까 밖이 많이 __________ . (춥다 → dùng `-나/-(으)ㄴ가 보다`)
    - (2) 제가 자료를 준비__________ 민수 씨는 발표 연습을 하세요. (하다 → dùng `-(으)ㄹ 테니까`)
    - (3) 이번 시험이 어려워서 떨어__________ . (떨어지다 → dùng `-(으)ㄹ지도 모르다`)
+   - (4) 설마 그렇게 꼼꼼한 지수 씨가 여권을 집에 놓고 __________! (오다 → dùng `-(으)ㄹ 리가 없다`)
+   - (5) 이 영화는 스토리도 탄탄하고 배우 연기도 좋아서 한 번쯤 __________. (보다 → dùng `-(으)ㄹ 만하다`)
 2. Câu sau đúng hay sai? Nếu sai hãy sửa: *"친구가 전화를 안 받는 걸 보니 아직 자는가 봐요."*
 
 ---
@@ -111,18 +143,20 @@ Trong tiếng Việt, chúng ta thường dịch chung chung là *"hình như"*,
 
 - [ ] Phân biệt được cách chia `-나 보다` (V, 있다/없다, quá khứ) vs `-(으)ㄴ가 보다` (A hiện tại).
 - [ ] Nhớ luật cấm dùng `-나 보다` và `모양이다` cho chủ ngữ ngôi 1 (`저/나`).
-- [ ] Sử dụng thành thạo `-(으)ㄹ 테니까` khi phân công công việc trong hội thoại.
+- [ ] Sử dụng thành thạo `-(으)ㄹ 테니까`, `-(으)ㄹ 리가 없다`, `-는 편이다` và `-(으)ㄹ 만하다`.
 
 ---
 
 ## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1</summary>
+<summary>✅ Xem đáp án Bài tập 1 (5 câu điền cấu trúc)</summary>
 
-1. **`추운가 봐요`** (`춥다` là tính từ bất quy tắc `ㅂ` → `추우` + `ㄴ가 봐요` → `추운가 봐요`).
+1. **`추운가 봐요`** (`춥다` là tính từ bất quy tắc `ㅂ` → `추우` + `ㄴ가 봐요`).
 2. **`할 테니까`** (ngôi 1 thể hiện ý chí làm vế 1 để người nghe làm vế 2).
-3. **`떨어질지도 몰라요`** (khả năng không chắc chắn: "biết đâu trượt").
+3. **`떨어질지도 몰라요`** (khả năng không chắc chắn ~35%).
+4. **`왔을 리가 없어요`** (phủ định phỏng đoán quá khứ cực mạnh đi cặp với `설마`).
+5. **`볼 만해요`** (đáng để xem ít nhất một lần).
 
 </details>
 

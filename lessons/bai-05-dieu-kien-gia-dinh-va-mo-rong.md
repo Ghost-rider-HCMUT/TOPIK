@@ -23,7 +23,9 @@ Nhóm ngữ pháp **Điều kiện & Mở rộng** là nền tảng của lập 
 
 ---
 
-## 2. Giải phẫu Chi tiết 6 Cấu trúc Trọng tâm
+## 2. Giải phẫu Chi tiết 9 Cấu trúc Trọng tâm (Điều kiện & Mở rộng)
+
+![Hệ thống điều kiện giả định và mở rộng lập luận](./assets/bai05-condition-addition-map.svg)
 
 <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; border:1px solid #334155;">
   <thead>
@@ -71,12 +73,34 @@ Nhóm ngữ pháp **Điều kiện & Mở rộng** là nền tảng của lập 
       <td style="padding:9px 12px; border:1px solid #334155;">Diễn tả sự tất yếu, không có lựa chọn thay thế nào khác.</td>
       <td style="padding:9px 12px; border:1px solid #334155;">막차가 끊겨서 택시를 탈 <strong>수밖에 없었어요</strong>.<br/><em>(Hết chuyến xe cuối nên đành phải đi taxi.)</em></td>
     </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>7. -(으)ㄴ/는 데다가</strong><br/><em>(Đã vậy lại còn thêm...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V: <code>-는 데다가</code> · A: <code>-(으)ㄴ 데다가</code> · N: <code>-인 데다가</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Cộng dồn thêm tình huống/đặc điểm cùng chiều (rất tự nhiên ở Đọc &amp; Nghe).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">비가 많이 오<strong>는 데다가</strong> 바람까지 세게 분다.<br/><em>(Trời đã mưa to lại còn thêm gió thổi mạnh.)</em></td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>8. -기는커녕 / N은/는커녕</strong><br/><em>(Đừng nói là A, đến B còn không)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V/A + <code>기는커녕</code><br/>N + <code>은/는커녕</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Phủ định tăng tiến mạnh (thường đi với <code>-도 못 / -만</code> ở vế 2).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">칭찬<strong>은커녕</strong> 야단만 맞았어요.<br/><em>(Đừng nói được khen, còn bị mắng thêm nữa.)</em></td>
+    </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>9. -아/어야</strong><br/><em>(Phải... thì mới...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V/A + <code>아/어야</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Điều kiện cần thiết bắt buộc (vế 2 thường là <code>-(으)ㄹ 수 있다</code>).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">직접 겪어 보<strong>아야</strong> 그 마음을 이해할 수 있다.<br/><em>(Phải tự trải qua mới hiểu được tâm trạng đó.)</em></td>
+    </tr>
   </tbody>
 </table>
 
 ---
 
-## 3. Lưu ý Quan trọng để không mất điểm
+## 3. 💬 Hội thoại Thực chiến & Lưu ý Chống mất điểm
+
+> **Tình huống (Mở rộng cộng dồn & Đừng nói là — `-는 데다가` / `-기는커녕`):**
+> - **A:** 어제 휴가 가서 푹 쉬고 왔어요? *(Hôm qua đi nghỉ phép có nghỉ ngơi đã đời không?)*
+> - **B:** 쉬**기는커녕** 피곤만 더 쌓였어요. 차가 막히**는 데다가** 숙소까지 너무 시끄러워서 한숨도 못 잤거든요. *(Đừng nói là nghỉ, chỉ thêm mệt! Đã kẹt xe lại còn phòng ồn quá nên không chợp mắt nổi.)*
 
 - **Phân biệt `-거든` (Bài 5: điều kiện) vs `-거든요` (Bài 11: giải thích lý do):**
   - `-거든` đứng **giữa câu** nối 2 vế ("Nếu... thì hãy..."): `집에 도착하거든 연락해.`
@@ -87,7 +111,7 @@ Nhóm ngữ pháp **Điều kiện & Mở rộng** là nền tảng của lập 
 
 ---
 
-## 4. Bài tập Active Recall
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chọn đáp án đúng nhất:
    - (1) 이 식당은 음식이 맛있(__________) 직원들도 친절해서 손님이 많다.
@@ -96,24 +120,33 @@ Nhóm ngữ pháp **Điều kiện & Mở rộng** là nền tảng của lập 
      - ① 느라고 ② 거든 ③ 기만 하면 ④ 는데도
    - (3) 원인을 근본적으로 해결하지 않(__________) 같은 문제가 계속 반복될 것이다.
      - ① 는 한 ② 는 덕분에 ③ 을 뿐만 아니라 ④ 는 바람에
+   - (4) 감기에 걸린 (__________) 어제 야근까지 해서 몸살이 심하게 났다.
+     - ① 데다가 ② 기는커녕 ③ 거든 ④ 수밖에
+   - (5) 월급이 오르(__________) 물가만 계속 올라서 살기가 더 팍팍해졌다.
+     - ① 기는커녕 ② 을 뿐만 아니라 ③ 는 한 ④ 기만 하면
+   - (6) 기초 문법을 확실히 다져 놓(__________) 고급 독해 실력이 늘 수 있다.
+     - ① 아야 ② 거든 ③ 는 데다가 ④ 기는커녕
 
 ---
 
 ## 5. Checklist Tự đánh giá
 
 - [ ] Chia chính xác `-(ㄴ/는)다면` cho Động từ, Tính từ và Danh từ.
-- [ ] Nhớ ràng buộc vế 2 mệnh lệnh/ý chí của `-거든`.
-- [ ] Biết dùng `-(으)ㄹ 뿐만 아니라 ... -도` cùng chiều trong câu văn viết.
+- [ ] Nhớ ràng buộc vế 2 mệnh lệnh/ý chí của `-거든` (phân biệt với `-거든요`).
+- [ ] Dùng mượt 3 cấu trúc mở rộng: `-(으)ㄹ 뿐만 아니라`, `-(으)ㄴ/는 데다가` và `-기는커녕`.
 
 ---
 
 ## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1</summary>
+<summary>✅ Xem đáp án Bài tập 1 (6 câu chuẩn đề Đọc)</summary>
 
-1. **① 을 뿐만 아니라** — Mở rộng 2 ưu điểm cùng chiều (ngon + nhân viên thân thiện) + có `도` ở vế 2.
-2. **② 거든** — Câu điều kiện kèm vế 2 mệnh lệnh lịch sự `말씀해 주세요` và từ gợi ý `혹시`.
-3. **① 는 한** — "Chừng nào chưa giải quyết tận gốc nguyên nhân thì vấn đề cũ sẽ tiếp tục lặp lại" (văn viết chuẩn Câu 54).
+1. **① 을 뿐만 아니라** — Mở rộng 2 ưu điểm cùng chiều + có `도` ở vế 2.
+2. **② 거든** — Câu điều kiện kèm vế 2 mệnh lệnh lịch sự `말씀해 주세요`.
+3. **① 는 한** — "Chừng nào chưa giải quyết tận gốc nguyên nhân thì vấn đề còn lặp lại".
+4. **① 데다가** — Cộng dồn 2 điều xấu cùng chiều (đã bị cảm lại thêm tăng ca đêm).
+5. **① 기는커녕** — "Đừng nói là tăng lương, chỉ có vật giá tăng mãi".
+6. **① 아야** — Điều kiện cần thiết ("Phải nắm chắc ngữ pháp nền thì mới nâng cao được kỹ năng đọc hiểu").
 
 </details>

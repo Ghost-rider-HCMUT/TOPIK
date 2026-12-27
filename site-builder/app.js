@@ -925,13 +925,15 @@
   }
 
   // 19. Live Flashcard Mastery Counters on Home Portal & Hubs
-  const knownVocabCount = readJson('topik_known_vocab_cards_v1', []).length;
+  const knownVocabCount = readJson('topik_known_vocab_cards_v2', []).length;
   const knownGrammarCount = readJson('topik_known_grammar_cards_v1', []).length;
   document.querySelectorAll('[data-mastery-vocab]').forEach((el) => {
-    el.textContent = `🎴 Đã thuộc ${knownVocabCount}/120 thẻ từ`;
+    const total = el.dataset.total || '600';
+    el.textContent = `🎴 Đã thuộc ${knownVocabCount}/${total} thẻ từ`;
   });
   document.querySelectorAll('[data-mastery-grammar]').forEach((el) => {
-    el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/70 thẻ mẫu`;
+    const total = el.dataset.total || '70';
+    el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/${total} thẻ mẫu`;
   });
 
   // 20. Auto Active-Recall Table Enhancer (Smart Semantic Columns + Inline Korean TTS 🔊)

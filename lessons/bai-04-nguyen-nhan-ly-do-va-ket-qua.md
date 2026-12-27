@@ -86,7 +86,11 @@
 
 ---
 
-## 3. Phân tích Bẫy Kinh điển TOPIK II
+## 3. 💬 Hội thoại Thực chiến & Phân tích Bẫy Kinh điển TOPIK II
+
+> **Tình huống (Phân biệt `-느라고`, `-는 바람에`, `덕분에`, `-길래`):**
+> - **A:** 민수 씨, 오늘 지각할 뻔했다면서요? *(Minsu, nghe nói hôm nay suýt đi muộn à?)*
+> - **B:** 네, 어제 보고서 쓰**느라고** 늦게 잤어요. 게다가 아침에 갑자기 비가 오**는 바람에** 도로가 꽉 막혔거든요. 다행히 지하철역까지 동생이 태워 준 **덕분에** 겨우 제시간에 도착했어요! *(Vâng, hôm qua mải viết báo cáo nên ngủ muộn. Lại thêm sáng nay bất ngờ mưa làm kẹt cứng đường. May nhờ em trai chở ra ga nên suýt soát tới kịp!)*
 
 - **Bẫy 1 — `비가 오느라고 소풍을 못 갔어요` (SAI!)**
   - Lý do: Chủ ngữ vế 1 là `비` (mưa), chủ ngữ vế 2 là `우리` (chúng tôi) → S1 ≠ S2, và mưa không có "chủ ý mải làm"!
@@ -111,6 +115,10 @@
      - ① 느라고 ② 길래 ③ 는 바람에 ④ 므로
    - (4) 첨단 의료 기술이 발달(__________) 인간의 평균 수명이 늘어났다.
      - ① 한 탓에 ② 하느라고 ③ 한 덕분에 ④ 하는 바람에
+   - (5) 실내는 금연 구역(__________) 흡연을 삼가 주시기 바랍니다. (Văn viết thông báo)
+     - ① 이므로 ② 길래 ③ 느라고 ④ 는 바람에
+   - (6) 1인 가구의 급격한 증가(__________) 소형 주택과 간편식 수요가 크게 늘었다. (Câu 53)
+     - ① 로 인해 ② 느라고 ③ 길래 ④ 는 바람에
 
 ---
 
@@ -131,5 +139,7 @@
 2. **③ 느라고** — Mải xử lý việc tồn đọng (S1 = S2 = tôi, động từ có chủ ý → kết quả không ăn trưa được).
 3. **② 길래** — Thấy hoa quả (S1 = hoa quả) tươi và rẻ nên tôi (S2 = tôi) mua 1 thùng về.
 4. **③ 한 덕분에** — Kết quả tích cực (tuổi thọ trung bình tăng lên) nhờ kỹ thuật y tế phát triển.
+5. **① 이므로** — Thông báo trang trọng văn viết dùng `N + (이)므로`.
+6. **① 로 인해** — Danh từ (`급격한 증가`) + `-(으)로 인해` chuẩn văn viết Câu 53–54.
 
 </details>

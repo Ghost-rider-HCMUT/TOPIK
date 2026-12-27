@@ -79,18 +79,29 @@ Bị động và Sai khiến là **chuyên đề dễ gây loạn nhất** với
 
 ---
 
-## 3. Bài tập Active Recall
+## 3. 💬 Hội thoại Thực chiến (대화 연습 — Phân biệt Bị động & Sai khiến)
+
+> **Tình huống (Đời sống & Công việc):**
+> - **A:** 어제 바람이 세게 불어서 창문이 저절로 **닫혔어요**. 밖에서 이상한 소리도 **들렸고요**. *(Hôm qua gió mạnh nên cửa sổ tự đóng sầm lại. Bên ngoài còn nghe thấy tiếng lạ nữa.)*
+> - **B:** 어머, 놀랐겠네요! 아기는 괜찮았어요? *(Ôi chắc giật mình lắm! Em bé có ổn không?)*
+> - **A:** 다행히 아기에게 따뜻한 우유를 **먹이고** 금방 다시 **재웠어요**. *(May quá tôi cho bé uống sữa ấm rồi ru ngủ lại ngay.)*
+
+---
+
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Xác định câu sau là **Bị động (피동)** hay **Sai khiến (사동)** và dịch nghĩa:
    - (a) 멀리서 큰 산이 잘 보여요.
    - (b) 의사가 환자에게 엑스레이 사진을 보였어요.
    - (c) 아이가 엄마 품에 안겼어요.
    - (d) 엄마가 아빠에게 아기를 안겼어요.
-2. Sửa lỗi lặp bị động (이중 피동) trong câu: *"이 단어는 일상생활에서 자주 쓰여집니다."*
+2. Sửa lỗi lặp bị động (이중 피동) trong 2 câu sau:
+   - (a) *"이 단어는 일상생활에서 자주 쓰여집니다."*
+   - (b) *"그 소중한 기억은 아직도 잊혀지지 않는다."*
 
 ---
 
-## 4. Checklist Tự đánh giá
+## 5. Checklist Tự đánh giá
 
 - [ ] Dùng được phép thử tân ngữ (`을/를`) để phân biệt Bị động vs Sai khiến trong 3 giây.
 - [ ] Thuộc tối thiểu 15 động từ bị động và 15 động từ sai khiến hay gặp nhất.
@@ -98,7 +109,7 @@ Bị động và Sai khiến là **chuyên đề dễ gây loạn nhất** với
 
 ---
 
-## 5. Đáp án Chi tiết
+## 6. Đáp án Chi tiết
 
 <details>
 <summary>✅ Xem đáp án Bài tập 1 &amp; 2</summary>
@@ -108,6 +119,8 @@ Bị động và Sai khiến là **chuyên đề dễ gây loạn nhất** với
    - **(b) Sai khiến** (có tân ngữ `사진을`): "Bác sĩ cho bệnh nhân xem ảnh X-quang."
    - **(c) Bị động** (không có `을/를`): "Em bé được ôm vào lòng mẹ."
    - **(d) Sai khiến** (có tân ngữ `아기를`): "Mẹ trao/đưa em bé cho bố bế."
-2. **Sửa lỗi:** `쓰여집니다` (쓰다 + 이 + 어지다 = 2 lần bị động!) → Sửa chuẩn: **`쓰입니다`** (hoặc `사용됩니다`).
+2. Sửa lỗi lặp bị động:
+   - **(a)** `쓰여집니다` → **`쓰입니다`** (hoặc `사용됩니다`).
+   - **(b)** `잊혀지지 않는다` → **`잊히지 않는다`** (`잊다 + 히` đã là bị động rồi!).
 
 </details>

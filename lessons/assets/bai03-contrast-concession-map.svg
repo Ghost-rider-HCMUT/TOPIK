@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a48"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3d6b99"/></marker>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 11.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="336" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
+  <text x="28" y="34" class="h">PHÂN NHÁNH CHỌN CHUẨN 6 MẪU TƯƠNG PHẢN &amp; NHƯỢNG BỘ (대조 · 양보)</text>
+  <text x="28" y="54" class="s">Tách rạch ròi 3 trục: Thực tế trái kỳ vọng · Giả định tương lai · Đối chiếu 2 mặt trung lập</text>
+
+  <rect x="28" y="142" width="166" height="84" rx="12" fill="#edf4fb" stroke="#3d6b99" stroke-width="2"/>
+  <text x="111" y="176" text-anchor="middle" class="b">MỐI QUAN HỆ</text>
+  <text x="111" y="198" text-anchor="middle" class="b">VẾ 1 ↔ VẾ 2</text>
+
+  <rect x="258" y="76" width="634" height="72" rx="11" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="278" y="102" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">1. SỰ THẬT ĐÃ/ĐANG XẢY RA (Trái kỳ vọng) → -(으)ㄴ/는데도 · -(으)ㅁ에도 불구하고 · -고도</text>
+  <text x="278" y="128" class="c">Vd: 약을 먹었는데도 열이 안 내려요 (Đã uống thuốc rồi vậy mà không hạ sốt) | 알고도 말 안 했다</text>
+
+  <rect x="258" y="162" width="634" height="72" rx="11" fill="#fdefec" stroke="#c85a48" stroke-width="1.8"/>
+  <text x="278" y="188" fill="#a34232" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">2. GIẢ ĐỊNH TƯƠNG LAI (Nhượng bộ mạnh) → 아무리 + -더라도 / -아/어도</text>
+  <text x="278" y="214" class="c">Vd: 아무리 바쁘더라도 건강은 챙겨야 한다 (Cho dù có bận đến mấy cũng phải giữ sức khỏe)</text>
+
+  <rect x="258" y="248" width="634" height="72" rx="11" fill="#f3effa" stroke="#6b5b95" stroke-width="1.8"/>
+  <text x="278" y="274" fill="#524278" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">3. ĐỐI CHIẾU 2 MẶT SONG SONG (Câu 53–54) → -(으)ㄴ/는 반면에 · -기는 하지만</text>
+  <text x="278" y="300" class="c">Vd: 20대는 증가한 반면에 50대는 감소했다 | 예쁘기는 하지만 너무 비싸다</text>
+
+  <line x1="194" y1="164" x2="252" y2="114" stroke="#1f7a6c" stroke-width="2.4" marker-end="url(#aG)"/>
+  <line x1="194" y1="186" x2="252" y2="198" stroke="#c85a48" stroke-width="2.4" marker-end="url(#aR)"/>
+  <line x1="194" y1="208" x2="252" y2="282" stroke="#3d6b99" stroke-width="2.4" marker-end="url(#aB)"/>
+</svg>

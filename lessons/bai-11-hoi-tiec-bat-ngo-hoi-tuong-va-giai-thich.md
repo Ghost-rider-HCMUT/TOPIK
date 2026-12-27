@@ -22,7 +22,9 @@ Bài 11 là "chìa khóa vàng" cho **Phần Nghe TOPIK II (Câu 1–30)** và c
 
 ---
 
-## 2. Giải phẫu 7 Cấu trúc Cảm xúc & Hồi tưởng
+## 2. Giải phẫu 9 Cấu trúc Cảm xúc, Trải nghiệm & Hồi tưởng
+
+![Ma trận hối tiếc, giải thích và hồi tưởng trong Nghe TOPIK II](./assets/bai11-regret-memory-matrix.svg)
 
 <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; border:1px solid #334155;">
   <thead>
@@ -76,12 +78,32 @@ Bài 11 là "chìa khóa vàng" cho **Phần Nghe TOPIK II (Câu 1–30)** và c
       <td style="padding:9px 12px; border:1px solid #334155;">Kể lại trải nghiệm trực tiếp mắt thấy tai nghe (trừ hành động chủ động của ngôi 1!).</td>
       <td style="padding:9px 12px; border:1px solid #334155;">그 식당 음식이 생각보다 맛있<strong>더라고요</strong>.<br/><em>(Tôi ăn thử thấy đồ quán đó ngon hơn tưởng tượng!)</em></td>
     </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>8. -아/어 보니까</strong><br/><em>(Làm thử xong mới thấy...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V + <code>-아/어 보니까 / 보니</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Phát hiện ra sự thật mới <strong>sau khi trực tiếp trải nghiệm</strong>.</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">직접 살아 <strong>보니까</strong> 생각보다 조용하고 좋더라고요.<br/><em>(Sống thử mới thấy yên tĩnh và thích hơn tưởng tượng.)</em></td>
+    </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>9. -던데요</strong><br/><em>(Tôi thấy là... mà!)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V/A + <code>던데요</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Hồi tưởng điều thấy tận mắt kèm sắc thái <strong>bất ngờ nhẹ / phản bác lịch sự</strong>.</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">아까 보니까 밖에 비가 많이 오<strong>던데요</strong>.<br/><em>(Vừa nãy tôi nhìn thấy ngoài trời mưa to lắm mà.)</em></td>
+    </tr>
   </tbody>
 </table>
 
 ---
 
-## 3. Bài tập Active Recall
+## 3. 💬 Hội thoại Thực chiến (대화 연습 — Nghe TOPIK II)
+
+> **Tình huống (Hối tiếc & Trải nghiệm thực tế — `-(으)ㄹ 걸 그랬다` / `-아/어 보니까` / `-더라고요`):**
+> - **A:** 어제 새로 생긴 카페에 다녀왔다면서요? 어땠어요? *(Nghe nói hôm qua bạn đi quán cà phê mới mở, thế nào?)*
+> - **B:** 직접 가 **보니까** 분위기도 좋고 커피도 아주 맛있**더라고요**. 민수 씨도 같이 가자고 **할 걸 그랬어요**! *(Đến tận nơi mới thấy không gian đẹp mà cà phê cũng rất ngon. Biết thế đã rủ Minsu đi cùng rồi!)*
+
+---
+
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chọn đáp án đúng:
    - (1) A: 왜 어제 모임에 안 나왔어요? / B: 급한 일이 생겼(__________).
@@ -90,10 +112,16 @@ Bài 11 là "chìa khóa vàng" cho **Phần Nghe TOPIK II (Câu 1–30)** và c
      - ① 더라고요 ② 을 걸 그랬어요 ③ 잖아요 ④ 다니
    - (3) 책상 위에 제가 아까 마시(__________) 커피가 아직 남아 있어요.
      - ① 던 ② 었던 ③ 을 ④ 는
+   - (4) 미리 표를 예매(__________) 현장에 가니까 이미 매진되어 버렸어요.
+     - ① 했어야 했는데 ② 했거든요 ③ 하더라고요 ④ 했잖아요
+   - (5) 벌써 1년이 다 지나갔(__________) 시간이 정말 눈 깜짝할 사이에 가네요!
+     - ① 다니 ② 던데요 ③ 거든요 ④ 을 걸 그랬어요
+   - (6) A: 왜 이렇게 옷을 얇게 입었어요? / B: 뉴스에서 오늘 따뜻하다고 해서요. / A: 아까 나가 보니까 바람이 엄청 차갑(__________).
+     - ① 던데요 ② 을 걸 그랬어요 ③ 잖아요 ④ 거든요
 
 ---
 
-## 4. Checklist Tự đánh giá
+## 5. Checklist Tự đánh giá
 
 - [ ] Nghe thấy `-(으)ㄹ 걸 그랬어요` là biết ngay thực tế đã làm ngược lại.
 - [ ] Phân biệt trơn tru `-거든요` (người nghe chưa biết) vs `-잖아요` (cả 2 đã biết).
@@ -101,13 +129,16 @@ Bài 11 là "chìa khóa vàng" cho **Phần Nghe TOPIK II (Câu 1–30)** và c
 
 ---
 
-## 5. Đáp án Chi tiết
+## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1</summary>
+<summary>✅ Xem đáp án Bài tập 1 (6 câu)</summary>
 
-1. **② 거든요** — A đang hỏi vì A chưa biết lý do → B giải thích bằng `-거든요`.
-2. **① 더라고요** — Kể lại trải nghiệm trực tiếp đã đi đảo Jeju và tự mình cảm nhận gió thổi rất mạnh.
-3. **① 던** — Cà phê vừa nãy đang uống dở và vẫn còn trên bàn → chưa hoàn tất → **`마시던 커피`**.
+1. **② 거든요** — A đang hỏi vì chưa biết lý do → B giải thích thông tin mới bằng `-거든요`.
+2. **① 더라고요** — Kể lại trải nghiệm trực tiếp đã đi đảo Jeju và cảm nhận gió mạnh.
+3. **① 던** — Cà phê vừa nãy đang uống dở và vẫn còn trên bàn → **`마시던 커피`**.
+4. **① 했어야 했는데** — Hối tiếc mạnh vì đã không đặt vé trước nên ra tới nơi hết vé.
+5. **① 다니** — Cảm thán ngạc nhiên ("Không ngờ đã trôi qua trọn 1 năm rồi sao!").
+6. **① 던데요** — Phản hồi nhẹ nhàng dựa trên trải nghiệm vừa ra ngoài thấy gió rất lạnh.
 
 </details>

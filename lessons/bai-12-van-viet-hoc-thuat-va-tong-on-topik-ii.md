@@ -66,6 +66,21 @@ Phần Viết (쓰기) là nơi giúp thí sinh bứt phá từ Cấp 3 lên C�
       <td style="padding:9px 12px; border:1px solid #334155;"><code>크게 증가했다 / 대폭 감소했다</code></td>
       <td style="padding:9px 12px; border:1px solid #334155;">10년 전<strong>에 비해</strong> 2배 이상 <strong>증가한 것으로 나타났다</strong>.</td>
     </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>바뀌면서 / ...할 때</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>-(으)ㅁ에 따라(서) · N에 따라(서)</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">시대가 변<strong>함에 따라</strong> 가치관도 달라진다.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>...하는 게 좋아요</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>-는 것이 바람직하다 · -는 데 도움이 된다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">객관적 시각을 유지하<strong>는 것이 바람직하다</strong>.</td>
+    </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>...인 것 같아요</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;"><code>-다고 볼 수 있다 · -(으)ㄴ/는 것으로 보인다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">매우 긍정적인 변화라<strong>고 볼 수 있다</strong>.</td>
+    </tr>
   </tbody>
 </table>
 

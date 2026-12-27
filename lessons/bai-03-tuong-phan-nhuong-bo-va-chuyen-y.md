@@ -25,6 +25,8 @@ Trong bài Đọc TOPIK II (đặc biệt Câu 1–4 điền ngữ pháp và Câ
 
 ## 2. Giải phẫu Chi tiết 6 Cấu trúc Tương phản & Nhượng bộ
 
+![Phân nhánh chọn chuẩn 6 mẫu tương phản và nhượng bộ](./assets/bai03-contrast-concession-map.svg)
+
 <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; border:1px solid #334155;">
   <thead>
     <tr style="background-color:#1e3a5f; color:#f8fafc;">
@@ -76,7 +78,11 @@ Trong bài Đọc TOPIK II (đặc biệt Câu 1–4 điền ngữ pháp và Câ
 
 ---
 
-## 3. Phân biệt Cặp Dễ nhầm: `-(으)ㄴ/는데도` vs `-더라도` vs `-는 반면에`
+## 3. 💬 Hội thoại Thực chiến & Phân biệt Cặp Dễ nhầm
+
+> **Tình huống (Thừa nhận rồi lật ý & Giả định mạnh — `-기는 하지만` / `-더라도`):**
+> - **A:** 새 직장이 집에서 멀다면서요? 다니기 힘들지 않아요? *(Nghe nói công ty mới xa nhà, đi lại không vất vả à?)*
+> - **B:** 출퇴근 시간이 좀 길**기는 하지만** 복지 제도가 아주 좋아요. 아무리 바쁘**더라도** 야근을 강요하지 않는 **반면에** 업무 효율을 중시하거든요. *(Thời gian đi làm hơi dài thì có dài nhưng phúc lợi rất tốt. Dù bận đến mấy cũng không ép tăng ca, ngược lại coi trọng hiệu suất.)*
 
 - **`-(으)ㄴ/는데도`**: Chuyện vế 1 là **sự thật** → *"Mặc dù trời đang mưa to..."* (`비가 많이 오는데도 나갔어요`).
 - **`-더라도`**: Chuyện vế 1 là **giả sử** → *"Cho dù ngày mai trời có mưa..."* (`내일 비가 오더라도 갈 거예요`). **KHÔNG** dùng `-더라도` cho sự thật đã xảy ra hôm qua để kể chuyện bình thường!
@@ -84,7 +90,7 @@ Trong bài Đọc TOPIK II (đặc biệt Câu 1–4 điền ngữ pháp và Câ
 
 ---
 
-## 4. Bài tập Active Recall
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chọn đáp án đúng nhất cho đề Đọc TOPIK II:
    - (1) 이 제품은 가격이 비싼 (__________) 품질이 뛰어나서 인기가 많다.
@@ -93,24 +99,33 @@ Trong bài Đọc TOPIK II (đặc biệt Câu 1–4 điền ngữ pháp và Câ
      - ① 는데도 ② 더라도 ③ 기 때문에 ④ 는 바람에
    - (3) 10년 동안 한국에 살았(__________) 아직도 한국어 발음이 어렵다.
      - ① 더라도 ② 는 반면에 ③ 는데도 ④ 기 위해서
+   - (4) 그 식당은 음식 맛이 좋(__________) 직원이 너무 불친절해서 다시 안 갈 거예요.
+     - ① 기는 하지만 ② 고도 ③ 더라도 ④ 는 바람에
+   - (5) 명백한 잘못을 저지르(__________) 사과 한마디 하지 않아 실망했다.
+     - ① 는 반면에 ② 고도 ③ 더라도 ④ 기 위해서
+   - (6) 계속되는 경기 침체(__________) 친환경 자동차 수출은 크게 증가했다. (Văn viết Câu 53)
+     - ① 에도 불구하고 ② 더라도 ③ 기는 하지만 ④ 고도
 
 ---
 
 ## 5. Checklist Tự đánh giá
 
 - [ ] Phân biệt chuẩn xác Thực tế (`-(으)ㄴ/는데도`) vs Giả định (`-더라도`).
-- [ ] Áp dụng được `-는 반면에` để đối chiếu số liệu trong Câu 53 và ưu/nhược điểm trong Câu 54.
-- [ ] Chia đúng `-(으)ㄴ데도` cho tính từ và `-는데도` cho động từ.
+- [ ] Áp dụng được `-는 반면에` và `-(으)ㅁ에도 불구하고` để viết Câu 53 & Câu 54.
+- [ ] Biết dùng `-기는 하지만` để diễn đạt lịch sự khi nhận xét có chê nhẹ.
 
 ---
 
 ## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1 (3 câu trắc nghiệm TOPIK II)</summary>
+<summary>✅ Xem đáp án Bài tập 1 (6 câu trắc nghiệm TOPIK II)</summary>
 
 1. **② 반면에** — Đối chiếu 2 mặt trái ngược của sản phẩm (giá đắt ↔ chất lượng vượt trội).
-2. **② 더라도** — Có trạng từ nhận diện vàng **`아무리`** ("dù bận đến mấy đi nữa") + giả định tương lai.
-3. **③ 는데도** — Sự thật đã xảy ra trong quá khứ (đã sống 10 năm rồi) nhưng kết quả trái kỳ vọng (vẫn thấy khó phát âm).
+2. **② 더라도** — Có trạng từ nhận diện vàng **`아무리`** + giả định tương lai.
+3. **③ 는데도** — Sự thật đã xảy ra trong quá khứ (đã sống 10 năm rồi) nhưng kết quả trái kỳ vọng.
+4. **① 기는 하지만** — Thừa nhận đồ ăn ngon trước rồi lật ý chê nhân viên thiếu thân thiện.
+5. **② 고도** — Cùng chủ ngữ, đã làm hành động xấu (phạm lỗi rõ ràng) vậy mà vẫn không xin lỗi.
+6. **① 에도 불구하고** — Dạng văn viết trang trọng sau danh từ ("Bất chấp suy thoái kinh tế kéo dài...").
 
 </details>

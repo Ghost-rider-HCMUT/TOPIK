@@ -22,7 +22,9 @@ Trong TOPIK II, nhóm ngữ pháp Mục đích (`-(으)려고`, `-기 위해`, `
 
 ---
 
-## 2. Giải phẫu Chi tiết 6 Cấu trúc Cốt lõi
+## 2. Giải phẫu Chi tiết 9 Cấu trúc Cốt lõi (Mục đích, Trạng thái & Thói quen)
+
+![Cây quyết định mục đích và trạng thái thói quen](./assets/bai06-purpose-habit-decision.svg)
 
 <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; border:1px solid #334155;">
   <thead>
@@ -70,19 +72,41 @@ Trong TOPIK II, nhóm ngữ pháp Mục đích (`-(으)려고`, `-기 위해`, `
       <td style="padding:9px 12px; border:1px solid #334155;">Quy luật tự nhiên, kết quả tất yếu ai cũng công nhận (rất hay gặp ở Đọc 30–50 &amp; Câu 54!).</td>
       <td style="padding:9px 12px; border:1px solid #334155;">노력하면 좋은 결과를 얻<strong>기 마련이다</strong>.<br/><em>(Nếu nỗ lực thì đương nhiên sẽ gặt kết quả tốt.)</em></td>
     </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>7. -아/어 놓다 · 두다</strong><br/><em>(Làm sẵn để đó)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Ngoại động từ + <code>-아/어 놓다 / 두다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Thực hiện xong hành động trước và <strong>giữ nguyên kết quả</strong> cho bước sau (<code>두다</code> nhấn sự chuẩn bị tương lai).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">손님이 오기 전에 음식을 미리 만들어 <strong>놓았어요</strong>.<br/><em>(Tôi đã nấu sẵn đồ ăn để đó trước khi khách tới.)</em></td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>8. -아/어 버리다</strong><br/><em>(Mất rồi / Xong phắt)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V + <code>-아/어 버리다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">(1) Tiếc nuối khi lỡ xảy ra (<code>잊어버렸다</code>).<br/>(2) Nhẹ nhõm khi giải quyết dứt điểm (<code>다 끝내 버렸다</code>).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">중요한 약속 날짜를 깜빡 잊어 <strong>버렸어요</strong>.<br/><em>(Tôi lỡ quên khuấy mất ngày hẹn quan trọng.)</em></td>
+    </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>9. -는 법이다</strong><br/><em>(Vốn dĩ / Theo lẽ thường)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V: <code>-는 법이다</code> · A: <code>-(으)ㄴ 법이다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Gần nghĩa <code>-기 마련이다</code>, diễn tả chân lý kinh nghiệm sống (rất hay gặp Đọc 30–50).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">누구나 처음에는 실수를 하<strong>는 법이다</strong>.<br/><em>(Ai lúc đầu cũng vốn dĩ sẽ mắc lỗi thôi.)</em></td>
+    </tr>
   </tbody>
 </table>
 
 ---
 
-## 3. So sánh Nhanh: `-아/어지다` vs `-게 되다`
+## 3. 💬 Hội thoại Thực chiến & So sánh `-아/어지다` vs `-게 되다`
+
+> **Tình huống (Chuẩn bị trước & Tránh quên — `-아/어 두다` / `-도록` / `-아/어 버리다`):**
+> - **A:** 내일 발표 준비는 다 끝났어요? *(Chuẩn bị thuyết trình ngày mai xong hết chưa?)*
+> - **B:** 네, 실수하지 않**도록** 대본을 미리 정리해 **두었어요**. 긴장해서 중요한 내용을 잊어 **버릴까** 봐 몇 번이나 연습했거든요. *(Rồi, tôi đã chuẩn bị sẵn kịch bản để không mắc lỗi. Sợ căng thẳng quên khuấy ý chính nên luyện mấy lần rồi.)*
 
 - **`-아/어지다`**: Gắn sau **Tính từ** diễn tả sự thay đổi dần dần về tính chất (`날씨가 따뜻해졌어요` — Trời ấm dần lên).
 - **`-게 되다`**: Gắn sau **Động từ** diễn tả việc đi đến một trạng thái/hành động do tác động khách quan (`한국 음식을 잘 먹게 되었어요` — Đã ăn được món Hàn rồi).
 
 ---
 
-## 4. Bài tập Active Recall
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Sửa câu sai sau: *"아기가 깨지 않으려고 조용히 걸으세요."*
 2. Chọn đáp án đúng:
@@ -90,25 +114,33 @@ Trong TOPIK II, nhóm ngữ pháp Mục đích (`-(으)려고`, `-기 위해`, `
      - ① 기 마련이다 ② 곤 했다 ③ 려고 한다 ④ 느라고
    - (2) 감기에 걸리지 않(__________) 손을 자주 씻어야 합니다.
      - ① 려고 ② 도록 ③ 곤 ④ 기 마련이다
+   - (3) 내일 아침에 일찍 출발해야 하니까 오늘 밤에 짐을 미리 싸 (__________) 주세요.
+     - ① 버려 ② 놓아 ③ 곤 해 ④ 게 돼
+   - (4) 오랫동안 미뤄 두었던 숙제를 오늘 드디어 다 끝내 (__________) 속이 후련하다.
+     - ① 버려서 ② 놓아서 ③ 곤 해서 ④ 도록
+   - (5) 시간이 지나면 아무리 힘든 기억도 조금씩 무뎌지(__________).
+     - ① 는 법이다 ② 려고 한다 ③ 어 버린다 ④ 어 둔다
 
 ---
 
 ## 5. Checklist Tự đánh giá
 
-- [ ] Luôn nhớ đổi `-(으)려고` sang `-기 위해서` hoặc `-도록` khi vế 2 là câu mệnh lệnh/khuyên nhủ.
-- [ ] Biết sử dụng `-지 않도록` và `-기 마련이다` trong bài viết Câu 54.
-- [ ] Không nhầm `-곤 하다` (chỉ thói quen lặp lại, KHÔNG dùng cho sự việc xảy ra đúng 1 lần!).
+- [ ] Luôn đổi `-(으)려고` sang `-기 위해서` hoặc `-도록` khi vế 2 là câu mệnh lệnh/khuyên nhủ.
+- [ ] Dùng chuẩn `-아/어 놓다/두다` (làm sẵn giữ trạng thái) và `-아/어 버리다` (tiếc nuối/dứt điểm).
+- [ ] Biết dùng `-지 않도록`, `-기 마련이다` và `-는 법이다` trong bài viết Câu 54.
 
 ---
 
 ## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1 &amp; 2</summary>
+<summary>✅ Xem đáp án Bài tập 1 &amp; 2 (6 câu)</summary>
 
-1. **Sửa đúng:** **`아기가 깨지 않도록 조용히 걸으세요.`**
-   - Lý do: (1) Chủ ngữ khác nhau (`아기` ≠ `bạn`), (2) Vế 1 có phủ định `-지 않-`, (3) Vế 2 là mệnh lệnh `-세요` → cả 3 lý do đều cấm `-(으)려고`, bắt buộc dùng **`-도록`**!
-2. **(1) ① 기 마련이다** ("Cứ tích tụ stress thì sức khỏe đương nhiên sẽ xấu đi").
-3. **(2) ② 도록** ("Hãy rửa tay thường xuyên để không bị cảm" — `-지 않도록`).
+1. **Sửa đúng:** **`아기가 깨지 않도록 조용히 걸으세요.`** (Khác chủ ngữ + phủ định + mệnh lệnh → bắt buộc `-도록`).
+2. **(1) ① 기 마련이다** — Quy luật tất yếu ("tích tụ stress thì sức khỏe đương nhiên xấu đi").
+3. **(2) ② 도록** — Mục đích phủ định (`-지 않도록`).
+4. **(3) ② 놓아** — Xếp sẵn hành lý để đó từ tối nay (`싸 놓아 주세요`).
+5. **(4) ① 버려서** — Làm xong dứt điểm thấy nhẹ cả người (`끝내 버려서`).
+6. **(5) ① 는 법이다** — Chân lý lẽ thường ("thời gian trôi qua kỷ niệm đau buồn vốn dĩ sẽ nguôi ngoai dần").
 
 </details>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b87c1e"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b5b95"/></marker>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 11.4px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="336" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
+  <text x="28" y="34" class="h">HỆ THỐNG ĐIỀU KIỆN (조건 · 가정) &amp; MỞ RỘNG LẬP LUẬN (첨가)</text>
+  <text x="28" y="54" class="s">Trái: 4 cấp độ điều kiện cần phân biệt · Phải: 3 mẫu mở rộng &amp; nhấn mạnh tủ Câu 54</text>
+
+  <!-- Left column: Conditions -->
+  <rect x="28" y="76" width="410" height="240" rx="12" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="48" y="102" fill="#166054" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">🌿 NHÓM ĐIỀU KIỆN &amp; GIẢ ĐỊNH</text>
+  <text x="48" y="132" class="b">1. -(으)면 (Phổ thông)</text>
+  <text x="48" y="150" class="c">Điều kiện tự nhiên, quy luật · 봄이 오면 꽃이 핀다</text>
+  <text x="48" y="178" class="b">2. 만약 + -(ㄴ/는)다면 (Giả thiết thấp)</text>
+  <text x="48" y="196" class="c">Khó xảy ra / giả định nghị luận · 시간이 있다면</text>
+  <text x="48" y="224" class="b">3. -거든 + Mệnh lệnh/Ý chí (Giữa câu)</text>
+  <text x="48" y="242" class="c">Vế 2 CẤM trần thuật · 도착하거든 연락하세요</text>
+  <text x="48" y="270" class="b">4. -(으)ㄴ/는 한 (Miễn là) · -아/어야 (Phải... mới)</text>
+  <text x="48" y="288" class="c">가능한 한 빨리 · 노력해야 성공할 수 있다</text>
+
+  <line x1="438" y1="196" x2="478" y2="196" stroke="#b87c1e" stroke-width="2.4" marker-end="url(#a2)"/>
+
+  <!-- Right column: Expansion -->
+  <rect x="484" y="76" width="408" height="240" rx="12" fill="#fdf5e6" stroke="#b87c1e" stroke-width="1.8"/>
+  <text x="504" y="102" fill="#8a5a10" font-size="13.5" font-weight="800" font-family="Inter,sans-serif">✨ NHÓM MỞ RỘNG &amp; NHẤN MẠNH</text>
+  <text x="504" y="132" class="b">1. -(으)ㄹ 뿐만 아니라 ... -도 (Cùng chiều!)</text>
+  <text x="504" y="150" class="c">Không chỉ... mà còn · 건강에 좋을 뿐만 아니라...</text>
+  <text x="504" y="178" class="b">2. -(으)ㄴ/는 데다가 (Thêm vào đó)</text>
+  <text x="504" y="196" class="c">Cộng dồn đặc điểm · 맛있는 데다가 가격도 싸다</text>
+  <text x="504" y="224" class="b">3. -기는커녕 (Đừng nói là A, đến B còn không)</text>
+  <text x="504" y="242" class="c">Phủ định tăng tiến · 칭찬은커녕 혼만 났다</text>
+  <text x="504" y="270" class="b">4. -(으)ㄹ 수밖에 없다 (Đành phải)</text>
+  <text x="504" y="288" class="c">Không còn lựa chọn khác · 포기할 수밖에 없었다</text>
+</svg>

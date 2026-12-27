@@ -1516,8 +1516,8 @@ function build() {
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
           <span class="meta-chip">🗓️ Chặng ${meta.num} / 10 (${meta.days})</span>
-          <span class="meta-chip">🎴 12 Thẻ lật 3D + Phát âm Hàn 🔊</span>
-          <span class="meta-chip">⚡ Trắc nghiệm phản xạ</span>
+          <span class="meta-chip">🎴 60 Thẻ 3D (20 từ/ngày) + 🔊</span>
+          <span class="meta-chip">⚡ Quiz 10 câu theo Ngày</span>
           <a class="meta-chip" href="./tu-dien-han-han.html" style="border-color:var(--accent);color:var(--accent);">📖 Sổ tay Hán-Hàn</a>
         </div>
       </section>
@@ -1712,9 +1712,9 @@ function build() {
               <p>${escapeHtml(v.summary)}</p>
             </div>
             <div class="lesson-card-meta">
-              <span>🎴 12 Thẻ lật 3D + 🔊</span>
-              <span>🗂️ Lưới thẻ pastel</span>
-              <span>⚡ Quiz phản xạ</span>
+              <span>🎴 60 Thẻ 3D + 🔊</span>
+              <span>📅 Lọc từng Day 1–3</span>
+              <span>⚡ Quiz 10 câu</span>
             </div>
           </a>`;
       })
@@ -1742,8 +1742,8 @@ function build() {
       </p>
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num">30 Ngày</div>
-          <div class="stat-label">Chia 10 chặng học logic theo chủ đề</div>
+          <div class="stat-num">600 Từ lõi</div>
+          <div class="stat-label">20 từ/ngày × 30 ngày · full bảng &amp; thẻ 3D</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">10 Labs</div>
@@ -1914,8 +1914,8 @@ function build() {
             Trọn bộ 12 chuyên đề A–Z theo chuẩn <em>Korean Grammar in Use: Intermediate</em>: 7 bất quy tắc, phỏng đoán, tương phản, nguyên nhân, điều kiện, trích dẫn gián tiếp, bị động/sai khiến &amp; văn viết TOPIK II.
           </p>
           <div class="book-highlights">
-            <span class="meta-chip">📘 12 Chuyên đề</span>
-            <span class="meta-chip" data-mastery-grammar>🃏 Đã thuộc 0/70 thẻ mẫu</span>
+            <span class="meta-chip">📘 12 Chuyên đề · 12 SVG</span>
+            <span class="meta-chip" data-mastery-grammar data-total="70">🃏 Đã thuộc 0/70 thẻ mẫu</span>
             <span class="meta-chip">⚡ Luyện bẫy TOPIK</span>
             <span class="meta-chip">📖 100+ Ngữ pháp</span>
           </div>
@@ -1943,8 +1943,8 @@ function build() {
             Lộ trình tăng tốc 30 ngày (10 chặng chủ đề thi thật): Con người, Đời sống, Giáo dục, Kinh tế, Y tế, Môi trường, Văn hóa, Công nghệ, Xã hội + Gốc Hán-Hàn, Phó từ &amp; Thành ngữ TOPIK II.
           </p>
           <div class="book-highlights">
-            <span class="meta-chip">🗓️ 10 Chặng (Day 01–30)</span>
-            <span class="meta-chip" data-mastery-vocab>🎴 Đã thuộc 0/120 thẻ từ</span>
+            <span class="meta-chip">🗓️ 30 Ngày · 600 Từ lõi</span>
+            <span class="meta-chip" data-mastery-vocab data-total="600">🎴 Đã thuộc 0/600 thẻ từ</span>
             <span class="meta-chip">🔊 Phát âm bản ngữ</span>
             <span class="meta-chip">👁️ Che nghĩa tự ôn</span>
           </div>

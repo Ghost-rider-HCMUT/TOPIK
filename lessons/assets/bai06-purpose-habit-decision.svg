@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f7a6c"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a48"/></marker>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #686e7a; }
+      .b { font: 800 13.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #1c202a; }
+      .c { font: 500 11.4px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #3a3f4b; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="326" rx="14" fill="#fdfbf7" stroke="#dfd6c7" stroke-width="2"/>
+  <text x="28" y="34" class="h">CÂY QUYẾT ĐỊNH MỤC ĐÍCH: -(으)려고 vs -기 위해(서) vs -도록</text>
+  <text x="28" y="54" class="s">Kiểm tra 2 tiêu chí (Chủ ngữ S1/S2 &amp; Câu mệnh lệnh vế 2) để chọn đúng 100% không bị bẫy</text>
+
+  <rect x="28" y="138" width="174" height="76" rx="12" fill="#edf4fb" stroke="#3d6b99" stroke-width="2"/>
+  <text x="115" y="170" text-anchor="middle" class="b">CHỦ NGỮ &amp; VẾ 2</text>
+  <text x="115" y="192" text-anchor="middle" fill="#2b5580" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">S1 = S2 hay S1 ≠ S2?</text>
+
+  <rect x="268" y="76" width="286" height="104" rx="11" fill="#eaf6f3" stroke="#1f7a6c" stroke-width="1.8"/>
+  <text x="286" y="102" fill="#166054" font-size="13" font-weight="800" font-family="Inter,sans-serif">✅ S1 = S2 &amp; Vế 2 Trần thuật</text>
+  <text x="286" y="126" class="b">-(으)려고 · -기 위해(서)</text>
+  <text x="286" y="148" class="c">한국어를 배우려고 유학을 왔어요.</text>
+  <text x="286" y="166" fill="#a34232" font-size="11" font-weight="700" font-family="Inter,sans-serif">⚠ -(으)려고 CẤM mệnh lệnh -(으)세요!</text>
+
+  <rect x="268" y="196" width="286" height="108" rx="11" fill="#fdefec" stroke="#c85a48" stroke-width="1.8"/>
+  <text x="286" y="222" fill="#a34232" font-size="13" font-weight="800" font-family="Inter,sans-serif">🔥 S1 ≠ S2 hoặc Phủ định / Mệnh lệnh</text>
+  <text x="286" y="246" class="b">-도록 · -지 않도록 · -기 위해(서)</text>
+  <text x="286" y="268" class="c">아기가 깨지 않도록 조용히 걸으세요.</text>
+  <text x="286" y="288" class="c">합격하기 위해서 열심히 공부하세요.</text>
+
+  <rect x="598" y="76" width="294" height="228" rx="11" fill="#f3effa" stroke="#6b5b95" stroke-width="1.8"/>
+  <text x="616" y="102" fill="#524278" font-size="13" font-weight="800" font-family="Inter,sans-serif">🌟 TRẠNG THÁI &amp; THÓI QUEN KÈM THEO</text>
+  <text x="616" y="132" class="b">• -게 되다 (V) vs -아/어지다 (A)</text>
+  <text x="616" y="150" class="c">  서울에서 살게 됐다 / 날씨가 따뜻해졌다</text>
+  <text x="616" y="178" class="b">• -아/어 놓다·두다 (Làm sẵn để đó)</text>
+  <text x="616" y="196" class="c">  창문을 열어 놓았어요 (mở sẵn để đó)</text>
+  <text x="616" y="224" class="b">• -곤 하다 (Thói quen lặp lại)</text>
+  <text x="616" y="242" class="c">  주말마다 공원에 가곤 했어요</text>
+  <text x="616" y="270" class="b">• -기 마련이다 · -는 법이다</text>
+  <text x="616" y="288" class="c">  노력하면 성공하기 마련이다</text>
+
+  <line x1="202" y1="158" x2="262" y2="128" stroke="#1f7a6c" stroke-width="2.4" marker-end="url(#aG)"/>
+  <line x1="202" y1="194" x2="262" y2="246" stroke="#c85a48" stroke-width="2.4" marker-end="url(#aR)"/>
+  <line x1="554" y1="128" x2="592" y2="128" stroke="#1f7a6c" stroke-width="2" marker-end="url(#aG)"/>
+  <line x1="554" y1="248" x2="592" y2="248" stroke="#c85a48" stroke-width="2" marker-end="url(#aR)"/>
+</svg>

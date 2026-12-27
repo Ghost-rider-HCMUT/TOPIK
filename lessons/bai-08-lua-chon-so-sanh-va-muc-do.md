@@ -23,7 +23,9 @@ Nhóm ngữ pháp **So sánh & Mức độ** là "vũ khí chủ lực" của b�
 
 ---
 
-## 2. Giải phẫu 7 Cấu trúc Lựa chọn, So sánh & Mức độ
+## 2. Giải phẫu 8 Cấu trúc Lựa chọn, So sánh, Mức độ & Đánh giá
+
+![Bản đồ so sánh mức độ và lựa chọn cho Câu 53 TOPIK II](./assets/bai08-comparison-degree-scale.svg)
 
 <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; border:1px solid #334155;">
   <thead>
@@ -71,12 +73,32 @@ Nhóm ngữ pháp **So sánh & Mức độ** là "vũ khí chủ lực" của b�
       <td style="padding:9px 12px; border:1px solid #334155;">Cả 2 lựa chọn đều không thích lắm, nhưng <strong>thà chọn vế 2 còn hơn</strong> chịu vế 1!</td>
       <td style="padding:9px 12px; border:1px solid #334155;">그렇게 대충 할 <strong>바에야</strong> 차라리 안 하는 게 나아요.<br/><em>(Làm qua loa thế thì thà đừng làm còn hơn.)</em></td>
     </tr>
+    <tr>
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>7. -(으)ㄴ/는 셈이다</strong><br/><em>(Tính ra coi như là...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V quá khứ / A: <code>-(으)ㄴ 셈이다</code><br/>V hiện tại: <code>-는 셈이다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Đánh giá quy đổi về mặt thực tế ("tính đi tính lại thì coi như là...").</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">할인 쿠폰을 써서 반값에 산 <strong>셈이에요</strong>.<br/><em>(Dùng mã giảm giá tính ra coi như mua được nửa giá.)</em></td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:9px 12px; border:1px solid #334155;"><strong>8. -는 / -(으)ㄴ 척하다</strong><br/><em>(Giả vờ như là...)</em></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">V: <code>-는 / -(으)ㄴ 척하다</code><br/>A: <code>-(으)ㄴ 척하다</code> · N: <code>-인 척하다</code></td>
+      <td style="padding:9px 12px; border:1px solid #334155;">Làm ra vẻ bề ngoài trái với sự thật bên trong (hay ra Nghe/Đọc truyện ngắn!).</td>
+      <td style="padding:9px 12px; border:1px solid #334155;">민망해서 못 들은 <strong>척했어요</strong>.<br/><em>(Ngại quá nên tôi giả vờ như không nghe thấy.)</em></td>
+    </tr>
   </tbody>
 </table>
 
 ---
 
-## 3. Bài tập Active Recall
+## 3. 💬 Hội thoại Thực chiến (대화 연습)
+
+> **Tình huống (So sánh nhà ở & Lựa chọn — `-는 대신에` / `-(으)ㄹ 바에야` / `-(으)ㄴ 셈이다`):**
+> - **A:** 새로 이사한 집은 어때요? *(Nhà mới chuyển tới thế nào?)*
+> - **B:** 이전 집**에 비해** 조금 좁은 **대신에** 지하철역에서 3분 거리예요. 매일 2시간씩 길에서 버리**느니** 차라리 작은 집에서 편하게 사는 게 낫죠. 출퇴근 시간이 줄어 하루에 1시간을 번 **셈이에요**! *(So với nhà cũ hơi hẹp nhưng bù lại cách ga 3 phút. Thà ở nhà nhỏ thoải mái còn hơn mất 2 tiếng ngoài đường. Giảm giờ đi lại tính ra coi như lãi thêm 1 tiếng mỗi ngày!)*
+
+---
+
+## 4. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chọn đáp án đúng nhất:
    - (1) 연령이 높(__________) 디지털 기기 사용에 어려움을 겪는 비율이 높다.
@@ -85,24 +107,33 @@ Nhóm ngữ pháp **So sánh & Mức độ** là "vũ khí chủ lực" của b�
      - ① 는 대신에 ② 느니 ③ 을 정도로 ④ 만큼
    - (3) 눈을 뜰 수 없(__________) 바람이 세게 불었다.
      - ① 을 정도로 ② 에 비해 ③ 을 바에야 ④ 느니
+   - (4) 3년 동안 매일 30분씩 공부했으니 벌써 500시간 넘게 공부한 (__________).
+     - ① 셈이다 ② 척한다 ③ 바에야 ④ 대신에
+   - (5) 사실은 아주 긴장했는데 면접관 앞에서는 침착한 (__________) 대답했다.
+     - ① 척하며 ② 셈 치고 ③ 만큼 ④ 에 비해
+   - (6) 내가 요리할 테니까 그 (__________) 설거지는 네가 맡아 줄래?
+     - ① 대신에 ② 바에야 ③ 정도로 ④ 수록
 
 ---
 
-## 4. Checklist Tự đánh giá
+## 5. Checklist Tự đánh giá
 
 - [ ] Dùng thành thạo `N에 비해`, `-(으)ㄹ수록` và `-(으)ㄹ 정도로` trong câu phân tích số liệu Câu 53.
 - [ ] Nhận diện ngay từ khóa `차라리` ("thà rằng") → `-(으)ㄹ 바에야` hoặc `-느니`.
-- [ ] Biết dùng `-만큼` với cả 2 nghĩa: ngang bằng & tương xứng ("kỳ vọng lớn bao nhiêu, thất vọng lớn bấy nhiêu").
+- [ ] Dùng tự nhiên `-(으)ㄴ/는 셈이다` và `-는/-(으)ㄴ 척하다` trong Nghe & Đọc hiểu.
 
 ---
 
-## 5. Đáp án Chi tiết
+## 6. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1</summary>
+<summary>✅ Xem đáp án Bài tập 1 (6 câu)</summary>
 
-1. **① 을수록** — Tương quan tỷ lệ thuận: "Tuổi càng cao thì tỷ lệ gặp khó khăn dùng thiết bị số càng cao".
+1. **① 을수록** — Tương quan tỷ lệ thuận: "Tuổi càng cao thì tỷ lệ gặp khó khăn càng cao".
 2. **② 느니** — Có từ khóa vàng `차라리` ("thà sang quán khác còn hơn đứng xếp hàng 2 tiếng").
-3. **① 을 정도로** — "Gió thổi mạnh đến mức không thể mở nổi mắt".
+3. **① 을 정도로** — "Gió thổi mạnh đến mức không mở nổi mắt".
+4. **① 셈이다** — "Tính ra coi như đã học hơn 500 tiếng rồi".
+5. **① 척하며** — "Thực ra rất hồi hộp nhưng trước mặt người phỏng vấn giả vờ bình tĩnh".
+6. **① 대신에** — Trao đổi/thay thế ("Tôi nấu ăn, đổi lại cậu rửa bát nhé?").
 
 </details>

@@ -79,32 +79,44 @@ Trích dẫn gián tiếp (간접화법) là **chuyên đề sống còn của T
 
 ---
 
-## 4. Bài tập Active Recall
+## 4. 💬 Hội thoại Thực chiến (대화 연습 — Nghe TOPIK II)
+
+> **Tình huống (Truyền đạt tin nhắn đủ 4 dạng rút gọn `-대요 / -냬요 / -래요 / -재요`):**
+> - **A:** 방금 팀장님한테 전화 왔는데 뭐라고 하셨어요? *(Vừa nãy trưởng nhóm gọi điện, anh ấy bảo gì thế?)*
+> - **B:** 오후 회의가 3시로 미뤄졌**대요**. 그리고 민수 씨한테 어제 만든 자료 준비됐**냬요**. 회의 시작 전에 이메일로 먼저 보내 **달래요**. 끝나고 저녁에 다 같이 삼겹살 먹으러 가**재요**! *(Anh ấy bảo cuộc họp chiều dời sang 3 giờ. Rồi hỏi Minsu tài liệu hôm qua đã chuẩn bị xong chưa. Bảo gửi email trước cho anh ấy trước giờ họp. Xong việc rủ tối nay cả nhóm đi ăn thịt nướng chung!)*
+
+---
+
+## 5. Bài tập Active Recall (6 Câu chuẩn Đề thi)
 
 1. Chuyển các câu sau sang **gián tiếp rút gọn** (`-대요/-냬요/-래요/-재요`):
    - (1) 민수: "어제 영화가 정말 재미있었어요." → 민수가 어제 영화가 정말 __________.
    - (2) 엄마 → 나: "방 좀 청소해." → 엄마가 나한테 방 좀 __________.
    - (3) 친구 → 나: "나한테 펜 좀 빌려줘." → 친구가 나한테 펜 좀 __________.
    - (4) 지수: "오늘 저녁에 같이 김치찌개 먹자." → 지수가 오늘 저녁에 같이 김치찌개 __________.
+   - (5) 선생님 → 나: "수진 씨에게 이 책을 전해 주세요." → 선생님께서 수진 씨에게 이 책을 __________.
+   - (6) 형: "너 요즘 운동 열심히 해?" → 형이 나한테 요즘 운동 열심히 __________.
 
 ---
 
-## 5. Checklist Tự đánh giá
+## 6. Checklist Tự đánh giá
 
 - [ ] Chuyển nhanh 4 loại câu sang dạng đầy đủ và dạng rút gọn trong dưới 3 giây.
 - [ ] Không bao giờ nhầm `달라고` (cho chính người ra lệnh) vs `주라고` (cho người thứ ba).
-- [ ] Dùng mượt `-다는 생각/소식/사실` trong bài viết TOPIK II.
+- [ ] Dùng mượt `-다면서요?` và `-다는 생각/소식/사실` trong Nghe, Đọc và Viết TOPIK II.
 
 ---
 
-## 6. Đáp án Chi tiết
+## 7. Đáp án Chi tiết
 
 <details>
-<summary>✅ Xem đáp án Bài tập 1</summary>
+<summary>✅ Xem đáp án Bài tập 1 (6 câu chuyển đổi)</summary>
 
 1. **`재미있었대요`** (Trần thuật quá khứ: `-았/었다고 해요` → `-았/었대요`).
 2. **`청소하래요`** (Mệnh lệnh: `-(으)라고 해요` → `-(으)래요`).
-3. **`빌려 달래요`** (BẪY! Bạn yêu cầu đưa cho CHÍNH người nói câu gốc → phải đổi `주다` thành **`달라고/달래요`**!).
+3. **`빌려 달래요`** (BẪY! Bạn yêu cầu đưa cho CHÍNH người nói câu gốc → đổi `주다` thành **`달래요`**!).
 4. **`먹재요`** (Thỉnh dụ: `-자고 해요` → `-재요`).
+5. **`전해 주래요`** (BẪY! Thầy yêu cầu đưa cho người thứ 3 là Sujin → giữ **`주래요`**, KHÔNG dùng `달래요`!).
+6. **`하냬요`** (Câu hỏi: `-냐고 해요` → `-냬요`).
 
 </details>
