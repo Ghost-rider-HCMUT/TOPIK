@@ -1,0 +1,10 @@
+# Large local PDF textbooks (never push to GitHub)
+*.pdf
+
+# Generated static site output (built by GitHub Actions on push)
+dist/
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db

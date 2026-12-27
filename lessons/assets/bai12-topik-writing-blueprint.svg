@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <marker id="aW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <style>
+      .h { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
+      .s { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #94a3b8; }
+      .b { font: 800 13.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
+      .c { font: 500 11.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #cbd5e1; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="336" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="h">BẢN ĐỒ CHIẾN LƯỢC PHẦN VIẾT TOPIK II (쓰기 100 ĐIỂM · 50 PHÚT)</text>
+  <text x="28" y="54" class="s">Phân bổ thời gian vàng &amp; công thức ngữ pháp bắt buộc cho từng câu 51 → 54</text>
+
+  <rect x="28" y="82" width="194" height="224" rx="12" fill="#172554" fill-opacity="0.7" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="125" y="108" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800" font-family="Inter,sans-serif">5 PHÚT · 10 ĐIỂM</text>
+  <text x="125" y="130" text-anchor="middle" class="b">CÂU 51 · Thực dụng</text>
+  <text x="42" y="160" class="c">• Email, thông báo, thư</text>
+  <text x="42" y="182" class="c">• Bắt buộc đuôi lịch sự:</text>
+  <text x="42" y="200" fill="#7dd3fc" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">  -습니다 / -ㅂ니다</text>
+  <text x="42" y="224" class="c">• Mẫu tủ: -(으)ㄹ 수</text>
+  <text x="42" y="242" class="c">  있는지, -(으)면 좋겠...</text>
+  <text x="42" y="268" class="c">• Ưu tiên: Đúng kính ngữ</text>
+
+  <line x1="222" y1="194" x2="246" y2="194" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aW)"/>
+
+  <rect x="252" y="82" width="194" height="224" rx="12" fill="#451a03" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="349" y="108" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800" font-family="Inter,sans-serif">5 PHÚT · 10 ĐIỂM</text>
+  <text x="349" y="130" text-anchor="middle" class="b">CÂU 52 · Giải thích</text>
+  <text x="266" y="160" class="c">• Đoạn khoa học ngắn</text>
+  <text x="266" y="182" class="c">• Đuôi văn viết chuẩn:</text>
+  <text x="266" y="200" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">  -는다 / -ㄴ다 / -기 때문</text>
+  <text x="266" y="224" class="c">• Tìm từ đối xứng hoặc</text>
+  <text x="266" y="242" class="c">  nguyên nhân ở câu trước</text>
+  <text x="266" y="268" class="c">• Không thêm ý bịa!</text>
+
+  <line x1="446" y1="194" x2="470" y2="194" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aW)"/>
+
+  <rect x="476" y="82" width="198" height="224" rx="12" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.8"/>
+  <text x="575" y="108" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" font-family="Inter,sans-serif">12 PHÚT · 30 ĐIỂM</text>
+  <text x="575" y="130" text-anchor="middle" class="b">CÂU 53 · Biểu đồ</text>
+  <text x="490" y="160" class="c">• 200–300 chữ (ăn dễ!)</text>
+  <text x="490" y="182" class="c">• 4 bước: Chủ đề → Số</text>
+  <text x="490" y="200" class="c">  liệu → Nguyên nhân →</text>
+  <text x="490" y="218" class="c">  Triển vọng/Giải pháp</text>
+  <text x="490" y="244" fill="#6ee7b7" font-size="11.3" font-weight="700" font-family="Inter,sans-serif">  -에 따르면 · -에 비해</text>
+  <text x="490" y="266" fill="#6ee7b7" font-size="11.3" font-weight="700" font-family="Inter,sans-serif">  -는 것으로 나타났다</text>
+
+  <line x1="674" y1="194" x2="698" y2="194" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#aW)"/>
+
+  <rect x="704" y="82" width="188" height="224" rx="12" fill="#2e1065" fill-opacity="0.52" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="798" y="108" text-anchor="middle" fill="#ddd6fe" font-size="12" font-weight="800" font-family="Inter,sans-serif">28 PHÚT · 50 ĐIỂM</text>
+  <text x="798" y="130" text-anchor="middle" class="b">CÂU 54 · Nghị luận</text>
+  <text x="718" y="160" class="c">• 600–700 chữ (4 đoạn)</text>
+  <text x="718" y="182" class="c">• Trả lời ĐỦ 3 câu hỏi</text>
+  <text x="718" y="200" class="c">  gợi ý trong đề bài!</text>
+  <text x="718" y="224" class="c">• Mở bài (120) → Thân 1</text>
+  <text x="718" y="242" class="c">  &amp; 2 (420) → Kết (120)</text>
+  <text x="718" y="268" fill="#ddd6fe" font-size="11.3" font-weight="700" font-family="Inter,sans-serif">  -아야/어야 할 것이다</text>
+</svg>

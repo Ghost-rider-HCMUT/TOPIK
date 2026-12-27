@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390">
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      .t-head { font: 800 17px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
+      .t-sub  { font: 600 12px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #94a3b8; }
+      .t-box  { font: 800 13.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #f8fafc; }
+      .t-code { font: 600 11.5px 'Inter','Noto Sans KR','Segoe UI',sans-serif; fill: #cbd5e1; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="916" height="386" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="t-head">BẢN ĐỒ 7 BẤT QUY TẮC (불규칙) QUYẾT ĐỊNH CHIA ĐUÔI TRUNG CẤP</text>
+  <text x="28" y="54" class="t-sub">Phân nhóm theo điều kiện kích hoạt để không bao giờ chia sai -(으)면, -아/어요, -(으)ㄴ/ㄹ</text>
+
+  <!-- Central Node -->
+  <rect x="28" y="158" width="188" height="86" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2.2"/>
+  <text x="122" y="188" text-anchor="middle" class="t-box">GỐC ĐỘNG / TÍNH TỪ</text>
+  <text x="122" y="209" text-anchor="middle" class="t-code">Kiểm tra 받침 cuối cùng</text>
+  <text x="122" y="227" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" font-family="Inter,sans-serif">Trước nguyên âm / ㄴ·ㅂ·ㅅ</text>
+
+  <!-- Group 1: Gặp Nguyên âm (아/어, 으) -->
+  <rect x="275" y="74" width="275" height="145" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="#34d399" stroke-width="1.8"/>
+  <text x="292" y="98" fill="#6ee7b7" font-size="12.5" font-weight="800" font-family="Inter,sans-serif">NHÓM A · GẶP NGUYÊN ÂM (아/어 · 으)</text>
+  <text x="292" y="122" class="t-code">1. ㅂ → 우/오 : 춥다 → 추워요 · 추울</text>
+  <text x="292" y="144" class="t-code">2. ㄷ → ㄹ : 듣다 → 들어요 · 들으면</text>
+  <text x="292" y="166" class="t-code">3. ㅅ → ∅ : 낫다 → 나아요 · 나으면</text>
+  <text x="292" y="188" class="t-code">4. ㅎ → ∅ (A): 빨갛다 → 빨개요 · 빨간</text>
+  <text x="292" y="208" fill="#94a3b8" font-size="10.8" font-family="Inter,sans-serif">* Ngoại lệ quy tắc: 입다, 닫다, 웃다, 좋다</text>
+
+  <!-- Group 2: Gặp 아/어 -->
+  <rect x="275" y="236" width="275" height="128" rx="12" fill="#451a03" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="292" y="260" fill="#fde68a" font-size="12.5" font-weight="800" font-family="Inter,sans-serif">NHÓM B · GẶP ĐUÔI -아/어</text>
+  <text x="292" y="286" class="t-code">5. ㅡ → ∅ : 쓰다 → 써요 · 바쁘다 → 바빠요</text>
+  <text x="292" y="310" class="t-code">6. 르 → ㄹ+라/러 : 모르다 → 몰라요</text>
+  <text x="292" y="334" class="t-code">   빠르다 → 빨라요 · 부르다 → 불러요</text>
+  <text x="292" y="354" fill="#fde68a" font-size="10.8" font-family="Inter,sans-serif">* Bẫy: 따르다 → 따라요 (theo nhóm ㅡ!)</text>
+
+  <!-- Group 3: ㄹ 탈락 -->
+  <rect x="615" y="74" width="275" height="145" rx="12" fill="#2e1065" fill-opacity="0.48" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="632" y="98" fill="#ddd6fe" font-size="12.5" font-weight="800" font-family="Inter,sans-serif">NHÓM C · LƯỢC BỎ ㄹ (ㄹ 탈락)</text>
+  <text x="632" y="124" class="t-code">7. Gặp ㄴ, ㅂ, ㅅ → Mất ㄹ ngay lập tức!</text>
+  <text x="632" y="148" class="t-code">   살다 + -는 → 사는 | + -세요 → 사세요</text>
+  <text x="632" y="170" class="t-code">   만들다 + -ㅂ니다 → 만듭니다</text>
+  <text x="632" y="192" class="t-code">   Gặp -(으)면 / -(으)ㄹ: Bỏ 으 → 살면, 살</text>
+
+  <!-- Output Tip -->
+  <rect x="615" y="236" width="275" height="128" rx="12" fill="#4c0519" fill-opacity="0.45" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="632" y="260" fill="#fda4af" font-size="12.5" font-weight="800" font-family="Inter,sans-serif">🎯 MẸO ĂN ĐIỂM TOPIK II</text>
+  <text x="632" y="286" class="t-code">• 90% lỗi chia đuôi ở Câu 51–54 đến</text>
+  <text x="632" y="305" class="t-code">  từ ㅂ, ㄷ, 르 và ㄹ 탈락.</text>
+  <text x="632" y="328" class="t-code">• Luôn thử kiểm tra với 3 đuôi vàng:</text>
+  <text x="632" y="347" fill="#fda4af" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">  -아/어요 | -(으)면 | -(으)ㄴ/는/(으)ㄹ</text>
+
+  <!-- Arrows -->
+  <line x1="216" y1="184" x2="270" y2="148" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  <line x1="216" y1="218" x2="270" y2="288" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+  <line x1="550" y1="146" x2="610" y2="146" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="550" y1="300" x2="610" y2="300" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+</svg>
