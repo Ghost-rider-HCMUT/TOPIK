@@ -960,6 +960,10 @@
           const strongEl = krCell.querySelector('strong') || krCell.querySelector('code');
           const phrase = (strongEl ? strongEl.textContent : krCell.textContent).trim();
           const krOnly = (phrase.match(/[\uAC00-\uD7AF\s/~·]+/g) || []).join(' ').trim();
+          krCell.classList.add('kr-main-cell');
+          if (krCell.textContent.trim().length <= 18) {
+            krCell.classList.add('is-nowrap');
+          }
           if (krOnly.length >= 2) {
             const btn = document.createElement('button');
             btn.type = 'button';
