@@ -942,12 +942,33 @@
   };
 
   const PALETTE = {
-    blue:    { fill: '#edf4fb', stroke: '#3d6b99', title: '#1c2432', text: '#2e557c', dot: '#3d6b99' },
-    emerald: { fill: '#eaf6f3', stroke: '#1f7a6c', title: '#162c28', text: '#186256', dot: '#1f7a6c' },
-    amber:   { fill: '#fdf5e6', stroke: '#b87c1e', title: '#33240d', text: '#8f5e12', dot: '#b87c1e' },
-    rose:    { fill: '#fdefec', stroke: '#c85a48', title: '#361915', text: '#a34435', dot: '#c85a48' },
-    violet:  { fill: '#f3effa', stroke: '#6b5b95', title: '#241d36', text: '#56477d', dot: '#6b5b95' },
+    blue:    { fill: 'var(--pastel-sky-bg)',      stroke: 'var(--indigo)',  title: 'var(--text-strong)', text: 'var(--indigo)',  dot: 'var(--indigo)' },
+    emerald: { fill: 'var(--pastel-sage-bg)',     stroke: 'var(--emerald)', title: 'var(--text-strong)', text: 'var(--emerald)', dot: 'var(--emerald)' },
+    amber:   { fill: 'var(--pastel-honey-bg)',    stroke: 'var(--amber)',   title: 'var(--text-strong)', text: 'var(--amber)',   dot: 'var(--amber)' },
+    rose:    { fill: 'var(--pastel-peach-bg)',    stroke: 'var(--rose)',    title: 'var(--text-strong)', text: 'var(--rose)',    dot: 'var(--rose)' },
+    violet:  { fill: 'var(--pastel-lavender-bg)', stroke: 'var(--violet)',  title: 'var(--text-strong)', text: 'var(--violet)',  dot: 'var(--violet)' },
   };
+
+  function clipToBox(a, b, halfW, halfH) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    if (dx === 0 && dy === 0) return { x: a.x, y: a.y };
+    const tx = dx !== 0 ? halfW / Math.abs(dx) : Infinity;
+    const ty = dy !== 0 ? halfH / Math.abs(dy) : Infinity;
+    const t = Math.min(tx, ty);
+    return { x: a.x + dx * t, y: a.y + dy * t };
+  }
+
+  function extractHangulForSpeech(str) {
+    if (!str) return '';
+    const cleaned = String(str)
+      .replace(/^[A-Z0-9\s\-–—_/]+:\s*/u, '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/[→↔·•|]/g, ', ');
+    const matches = cleaned.match(/[가-힣0-9\s,.?!~'-]+/g);
+    if (!matches) return '';
+    return matches.map((s) => s.trim()).filter((s) => /[가-힣]/.test(s)).join('. ');
+  }
 
   function mountFlowLab() {
     const container = document.getElementById('interactiveFlowLab');
@@ -957,71 +978,97 @@
     if (!config) return;
 
     let scenarioIdx = 0;
-    let stepIdx = 0;
-    let isPlaying = true;
-    let timer = null;
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) isPlaying = false;
+    let activeStepIdx = -1; // -1 = hiển thị trọn vẹn tất cả nhánh, click vào mục 1..N để nhấn mạnh nhánh tương ứng
 
     function render() {
       const sc = config.scenarios[scenarioIdx];
-      const st = sc.steps[stepIdx];
       const nodeMap = new Map(sc.nodes.map((n) => [n.id, n]));
-      const fromNode = nodeMap.get(st.from);
-      const toNode = nodeMap.get(st.to);
-      const stepPalette = PALETTE[st.color] || PALETTE.blue;
+      const hasFocus = activeStepIdx >= 0 && activeStepIdx < sc.steps.length;
+      const activeStep = hasFocus ? sc.steps[activeStepIdx] : null;
 
-      const edgeKeys = new Set();
-      const bgEdges = [];
+      // Detect duplicate / reverse edge pairs so curves fan out cleanly without overlap
+      const pairCounts = new Map();
+      const pairSeen = new Map();
       sc.steps.forEach((s) => {
-        const key = `${s.from}->${s.to}`;
-        if (edgeKeys.has(key)) return;
-        edgeKeys.add(key);
-        const a = nodeMap.get(s.from);
-        const b = nodeMap.get(s.to);
-        if (!a || !b) return;
-        bgEdges.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#cfc6b6" stroke-width="2" stroke-dasharray="5,5" />`);
+        const key = [s.from, s.to].sort().join('::');
+        pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
       });
 
-      const dx = toNode.x - fromNode.x;
-      const dy = toNode.y - fromNode.y;
-      const mx = (fromNode.x + toNode.x) / 2;
-      const my = (fromNode.y + toNode.y) / 2 + (dx < 0 ? -42 : dy === 0 ? -24 : 0);
-      const pathD = `M ${fromNode.x} ${fromNode.y} Q ${mx} ${my} ${toNode.x} ${toNode.y}`;
-      const labelX = (fromNode.x + 2 * mx + toNode.x) / 4;
-      const labelY = (fromNode.y + 2 * my + toNode.y) / 4 - 12;
+      const markerDefs = sc.steps
+        .map((s, idx) => {
+          const p = PALETTE[s.color] || PALETTE.blue;
+          return `<marker id="flArr-${idx}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${p.dot}" />
+          </marker>`;
+        })
+        .join('');
+
+      const edgesSvg = sc.steps
+        .map((s, idx) => {
+          const a = nodeMap.get(s.from);
+          const b = nodeMap.get(s.to);
+          if (!a || !b) return '';
+          const p = PALETTE[s.color] || PALETTE.blue;
+          const isFocused = !hasFocus || idx === activeStepIdx;
+          const opacity = isFocused ? '1' : '0.24';
+          const strokeW = hasFocus && idx === activeStepIdx ? '2.8' : '2.1';
+
+          const start = clipToBox(a, b, 73, 31);
+          const end = clipToBox(b, a, 75, 33);
+
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const nx = -dy / dist;
+          const ny = dx / dist;
+
+          const pairKey = [s.from, s.to].sort().join('::');
+          const totalSame = pairCounts.get(pairKey) || 1;
+          const seenIdx = pairSeen.get(pairKey) || 0;
+          pairSeen.set(pairKey, seenIdx + 1);
+
+          let bend = 0;
+          if (totalSame > 1) {
+            bend = (seenIdx - (totalSame - 1) / 2) * 34;
+          } else if (dx < -40) {
+            bend = -34;
+          } else if (Math.abs(dy) < 8 && dist > 180) {
+            bend = -14;
+          }
+
+          const mx = (start.x + end.x) / 2 + nx * bend;
+          const my = (start.y + end.y) / 2 + ny * bend;
+          const pathD = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
+
+          // Quadratic midpoint at t = 0.5
+          const midX = (start.x + 2 * mx + end.x) / 4;
+          const midY = (start.y + 2 * my + end.y) / 4;
+          const badgeY = Math.max(16, Math.min(214, midY));
+          const badgeX = Math.max(16, Math.min(884, midX));
+
+          return `
+            <g class="fl-edge-group" data-fl-focus="${idx}" opacity="${opacity}" role="button" tabindex="0" aria-label="Nhấn mạnh bước ${idx + 1}: ${s.label}">
+              <path d="${pathD}" fill="none" stroke="${p.dot}" stroke-width="${strokeW}" marker-end="url(#flArr-${idx})" />
+              <circle cx="${badgeX.toFixed(1)}" cy="${badgeY.toFixed(1)}" r="12" fill="${p.dot}" stroke="var(--bg-soft)" stroke-width="2.2" />
+              <text x="${badgeX.toFixed(1)}" y="${(badgeY + 4).toFixed(1)}" text-anchor="middle" fill="var(--fl-num-ink)" font-size="11.5" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${idx + 1}</text>
+            </g>`;
+        })
+        .join('');
 
       const nodesSvg = sc.nodes
         .map((n) => {
           const p = PALETTE[n.color] || PALETTE.blue;
-          const isActive = n.id === st.from || n.id === st.to;
-          const isTarget = n.id === st.to;
-          const glowFilter = isActive ? ` filter="url(#flGlow)"` : '';
-          const strokeW = isActive ? 2.6 : 1.5;
-          const ring = isTarget && !reducedMotion
-            ? `<rect x="${n.x - 76}" y="${n.y - 34}" width="152" height="68" rx="14" fill="none" stroke="${p.stroke}" stroke-width="2" opacity="0.65">
-                 <animate attributeName="opacity" values="0.75;0.1;0.75" dur="1.4s" repeatCount="indefinite" />
-               </rect>`
-            : '';
+          const isRelated = !hasFocus || n.id === activeStep.from || n.id === activeStep.to;
+          const opacity = isRelated ? '1' : '0.45';
+          const strokeW = hasFocus && isRelated ? 2.5 : 1.7;
           return `
-            <g class="fl-node ${isActive ? 'is-active' : ''}">
-              ${ring}
-              <rect x="${n.x - 70}" y="${n.y - 28}" width="140" height="56" rx="12" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${strokeW}"${glowFilter} />
+            <g class="fl-node" opacity="${opacity}">
+              <rect x="${n.x - 70}" y="${n.y - 28}" width="140" height="56" rx="12" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${strokeW}" />
               <text x="${n.x}" y="${n.y - 4}" text-anchor="middle" fill="${p.title}" font-size="12" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.title}</text>
               <text x="${n.x}" y="${n.y + 15}" text-anchor="middle" fill="${p.text}" font-size="10.4" font-weight="600" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${n.sub}</text>
             </g>`;
         })
         .join('');
-
-      const packetAnim = reducedMotion
-        ? ''
-        : `
-          <circle r="7.5" fill="${stepPalette.dot}" opacity="0.28">
-            <animateMotion dur="1.45s" repeatCount="indefinite" path="${pathD}" />
-          </circle>
-          <circle r="4.5" fill="#ffffff" stroke="${stepPalette.dot}" stroke-width="2.2">
-            <animateMotion dur="1.45s" repeatCount="indefinite" path="${pathD}" />
-          </circle>`;
 
       const scenarioTabs = config.scenarios.length > 1
         ? `<div class="fl-scenarios">
@@ -1034,63 +1081,59 @@
           </div>`
         : '';
 
-      const stepPills = sc.steps
-        .map(
-          (_, idx) =>
-            `<button type="button" class="fl-step-dot ${idx === stepIdx ? 'active' : idx < stepIdx ? 'done' : ''}" data-fl-step="${idx}" aria-label="Bước ${idx + 1}">${idx + 1}</button>`
-        )
+      const notesHtml = sc.steps
+        .map((s, idx) => {
+          const p = PALETTE[s.color] || PALETTE.blue;
+          const isFocused = idx === activeStepIdx;
+          const speakText = extractHangulForSpeech(s.telemetry) || extractHangulForSpeech(s.headline);
+          const ttsBtn = speakText
+            ? `<button type="button" class="fl-note-tts" data-fl-speak="${speakText.replace(/"/g, '&quot;')}" title="Nghe phát âm tiếng Hàn" aria-label="Nghe ví dụ tiếng Hàn">🔊</button>`
+            : '';
+          return `
+            <div class="fl-note-card ${isFocused ? 'is-focused' : ''}" data-fl-focus="${idx}" style="border-left-color:${p.dot};">
+              <div class="fl-note-head">
+                <span class="fl-note-num" style="background:${p.dot};">${idx + 1}</span>
+                <span class="fl-note-tag" style="background:${p.fill};color:${p.text};border:1px solid ${p.stroke};">${s.label}</span>
+                <strong class="fl-note-title">${s.headline}</strong>
+              </div>
+              <p class="fl-note-detail">${s.detail}</p>
+              <div class="fl-note-sample">
+                <code>💡 ${s.telemetry}</code>
+                ${ttsBtn}
+              </div>
+            </div>`;
+        })
         .join('');
+
+      const headerRight = hasFocus
+        ? `<button type="button" class="fl-reset-btn" data-fl-reset>✕ Hiện toàn bộ sơ đồ</button>`
+        : `<span class="fl-hint-pill">📌 Nhấn mục 1–${sc.steps.length} để làm nổi nhánh</span>`;
 
       container.innerHTML = `
         <div class="fl-card">
           <div class="fl-header">
             <div>
-              <div class="fl-kicker">✨ SƠ ĐỒ TƯ DUY TƯƠNG TÁC TỪNG BƯỚC</div>
+              <div class="fl-kicker">🗺️ SƠ ĐỒ TƯ DUY &amp; GHI CHÚ GIẢI THÍCH</div>
               <h3 class="fl-title">${config.title}</h3>
               <p class="fl-sub">${config.subtitle}</p>
             </div>
-            <div class="fl-controls">
-              <button type="button" class="fl-ctrl-btn" data-fl-prev title="Bước trước">◀</button>
-              <button type="button" class="fl-ctrl-btn primary" data-fl-play>${isPlaying ? '⏸ Tạm dừng' : '▶ Chạy tự động'}</button>
-              <button type="button" class="fl-ctrl-btn" data-fl-next title="Bước tiếp">▶</button>
-            </div>
+            ${headerRight}
           </div>
 
           ${scenarioTabs}
 
           <div class="fl-stage">
             <svg viewBox="0 0 900 230" width="100%" height="auto" role="img" aria-label="${config.title}">
-              <defs>
-                <filter id="flGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="${stepPalette.dot}" flood-opacity="0.55" />
-                </filter>
-                <marker id="flArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="${stepPalette.dot}" />
-                </marker>
-              </defs>
-              <rect x="1" y="1" width="898" height="228" rx="14" fill="#fdfbf7" stroke="#e5ddd0" stroke-width="1.6" />
-              ${bgEdges.join('')}
-              <path d="${pathD}" fill="none" stroke="${stepPalette.dot}" stroke-width="3" stroke-dasharray="8,6" marker-end="url(#flArr)" class="fl-active-path" />
+              <defs>${markerDefs}</defs>
+              <rect x="1" y="1" width="898" height="228" rx="14" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5" />
+              ${edgesSvg}
               ${nodesSvg}
-              <g>
-                <rect x="${Math.max(12, Math.min(750, labelX - 70))}" y="${Math.max(8, labelY - 12)}" width="140" height="24" rx="12" fill="${stepPalette.dot}" />
-                <text x="${Math.max(82, Math.min(820, labelX))}" y="${Math.max(24, labelY + 4)}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Inter, Noto Sans KR, Segoe UI, sans-serif">${st.label}</text>
-              </g>
-              ${packetAnim}
             </svg>
           </div>
           <div class="fl-swipe-hint">← Vuốt ngang sơ đồ để xem rõ toàn bộ luồng →</div>
 
-          <div class="fl-footer">
-            <div class="fl-step-info">
-              <div class="fl-step-meta">
-                <span class="fl-badge" style="border-color:${stepPalette.dot};color:${stepPalette.text};background:${stepPalette.fill};">${st.badge}</span>
-                <div class="fl-steps-bar">${stepPills}</div>
-              </div>
-              <div class="fl-headline">${st.headline}</div>
-              <p class="fl-detail">${st.detail}</p>
-              <div class="fl-telemetry"><code>💡 ${st.telemetry}</code></div>
-            </div>
+          <div class="fl-notes-list">
+            ${notesHtml}
           </div>
         </div>
       `;
@@ -1098,73 +1141,46 @@
       container.querySelectorAll('[data-fl-scenario]').forEach((btn) => {
         btn.addEventListener('click', () => {
           scenarioIdx = Number(btn.dataset.flScenario);
-          stepIdx = 0;
+          activeStepIdx = -1;
           render();
-          resetTimer();
         });
       });
-      container.querySelectorAll('[data-fl-step]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stepIdx = Number(btn.dataset.flStep);
+
+      container.querySelectorAll('[data-fl-focus]').forEach((el) => {
+        const toggle = () => {
+          const idx = Number(el.dataset.flFocus);
+          activeStepIdx = activeStepIdx === idx ? -1 : idx;
           render();
-          resetTimer();
+        };
+        el.addEventListener('click', toggle);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
         });
       });
-      const prevBtn = container.querySelector('[data-fl-prev]');
-      const nextBtn = container.querySelector('[data-fl-next]');
-      const playBtn = container.querySelector('[data-fl-play]');
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          const total = config.scenarios[scenarioIdx].steps.length;
-          stepIdx = (stepIdx - 1 + total) % total;
-          render();
-          resetTimer();
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          const total = config.scenarios[scenarioIdx].steps.length;
-          stepIdx = (stepIdx + 1) % total;
-          render();
-          resetTimer();
-        });
-      }
-      if (playBtn) {
-        playBtn.addEventListener('click', () => {
-          isPlaying = !isPlaying;
-          render();
-          resetTimer();
-        });
-      }
-    }
 
-    function resetTimer() {
-      clearInterval(timer);
-      if (isPlaying && isVisible && !document.hidden) {
-        timer = setInterval(() => {
-          if (document.hidden || !isVisible) return;
-          const total = config.scenarios[scenarioIdx].steps.length;
-          stepIdx = (stepIdx + 1) % total;
+      const resetBtn = container.querySelector('[data-fl-reset]');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeStepIdx = -1;
           render();
-        }, 3800);
+        });
       }
-    }
 
-    let isVisible = true;
-    if ('IntersectionObserver' in window) {
-      const visObserver = new IntersectionObserver(
-        (entries) => {
-          isVisible = entries[0] ? entries[0].isIntersecting : true;
-          resetTimer();
-        },
-        { threshold: 0.1 }
-      );
-      visObserver.observe(container);
+      container.querySelectorAll('[data-fl-speak]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const txt = btn.dataset.flSpeak;
+          if (window.TOPIK_TTS && typeof window.TOPIK_TTS.speak === 'function') {
+            window.TOPIK_TTS.speak(txt, btn);
+          }
+        });
+      });
     }
-    document.addEventListener('visibilitychange', resetTimer);
 
     render();
-    resetTimer();
   }
 
   if (document.readyState === 'loading') {
