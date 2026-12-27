@@ -1,7 +1,7 @@
 (function () {
   const STORAGE_DONE = 'topik_completed_lessons_v1';
   const STORAGE_CHECKS = 'topik_checklist_v1';
-  const STORAGE_THEME = 'topik_theme_v1';
+  const STORAGE_THEME = 'topik_theme_v2';
   const STORAGE_LAST_GRAMMAR = 'topik_last_grammar_v1';
   const STORAGE_LAST_VOCAB = 'topik_last_vocab_v1';
   const STORAGE_FONT = 'topik_font_size_v1';
@@ -27,7 +27,8 @@
     } catch {}
   }
 
-  // 1. Theme toggle (Warm Hanji Paper Light by default — toggleable to Cozy Dark)
+  // 1. Theme toggle (Eye-friendly Warm Sepia Paper by default — toggleable to Low-Glare Charcoal Dark)
+  try { localStorage.removeItem('topik_theme_v1'); } catch {}
   const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
@@ -35,8 +36,8 @@
   function syncThemeIcon() {
     if (!themeBtn) return;
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    themeBtn.textContent = isLight ? '🌙' : '☀️';
-    themeBtn.title = isLight ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng';
+    themeBtn.textContent = isLight ? '🌙' : '🌿';
+    themeBtn.title = isLight ? 'Chuyển sang chế độ Đêm dịu mắt' : 'Chuyển sang chế độ Giấy kem dịu mắt';
   }
   syncThemeIcon();
   if (themeBtn) {

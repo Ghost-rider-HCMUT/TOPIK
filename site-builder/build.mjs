@@ -11,6 +11,7 @@ const VOCAB_DIR = path.join(ROOT_DIR, 'vocab-lessons');
 const DOCS_DIR = path.join(ROOT_DIR, 'docs');
 const ASSETS_SRC = path.join(GRAMMAR_DIR, 'assets');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const ASSET_VER = String(Date.now());
 
 const GRAMMAR_PARTS = [
   {
@@ -987,12 +988,12 @@ function buildPageShell({
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/app-icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="${rootPrefix}assets/apple-touch-icon.png" />
   <link rel="manifest" href="${rootPrefix}manifest.webmanifest" />
-  <meta name="theme-color" content="#faf8f4" />
+  <meta name="theme-color" content="#f5f2eb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TOPIK Study" />
-  <link rel="stylesheet" href="${rootPrefix}static/styles.css" />
+  <link rel="stylesheet" href="${rootPrefix}static/styles.css?v=${ASSET_VER}" />
 </head>
 <body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}" class="${studyBar ? 'has-study-bar' : ''}">
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
@@ -1151,10 +1152,10 @@ node site-builder/build.mjs</code></pre>
   </script>`
       : ''
   }
-  <script src="${rootPrefix}static/search-index.js"></script>
-  ${lessonId && book === 'vocab' ? `<script src="${rootPrefix}static/vocab-cards.js"></script>` : ''}
-  ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js"></script>` : ''}
-  <script src="${rootPrefix}static/app.js"></script>
+  <script src="${rootPrefix}static/search-index.js?v=${ASSET_VER}"></script>
+  ${lessonId && book === 'vocab' ? `<script src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
+  ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js?v=${ASSET_VER}"></script>` : ''}
+  <script src="${rootPrefix}static/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
