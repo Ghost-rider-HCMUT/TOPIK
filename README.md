@@ -1,6 +1,6 @@
 # TOPIK II Academy — Ngữ pháp Tiếng Hàn Trung cấp & TOPIK in 30 Days
 
-Web học tĩnh (Zero-dependency Node.js SSG + PWA + Offline ZIP) biên soạn theo cấu trúc 2 cuốn sách cốt lõi luyện thi **TOPIK II (Cấp 3–6)**:
+Web học tĩnh (Zero-dependency Node.js SSG + PWA) biên soạn theo cấu trúc 2 cuốn sách cốt lõi luyện thi **TOPIK II (Cấp 3–6)**:
 
 1. **Cuốn 1 — Ngữ Pháp Tiếng Hàn Thông Dụng Trung Cấp (*Korean Grammar in Use: Intermediate*):**
    - **12 Bài học chuyên sâu A–Z** chia 4 phần (7 Bất quy tắc, Phỏng đoán, Tương phản, Nguyên nhân, Điều kiện, Mục đích, Thời gian, So sánh, Trích dẫn gián tiếp, Bị động/Sai khiến, Hồi tưởng & Văn viết TOPIK II).
@@ -16,7 +16,7 @@ Web học tĩnh (Zero-dependency Node.js SSG + PWA + Offline ZIP) biên soạn t
 - **22 Interactive Labs** (12 Grammar Labs + 10 Vocab Labs) mô phỏng trực quan từng bước.
 - **Tìm kiếm toàn thư viện (`Ctrl + K`)** có lọc theo từng cuốn sách.
 - **Lưu tiến độ học tập & Checklist** tách biệt cho từng cuốn bằng `localStorage`.
-- **Dark / Light Theme**, chỉnh cỡ chữ `A− / A+`, cài thành **App (PWA)** trên điện thoại & tải gói **Offline `.zip`**.
+- **Dark / Light Theme**, chỉnh cỡ chữ `A− / A+`, cài thành **App (PWA)** trên điện thoại & nút hướng dẫn **Kéo về học Local**.
 - **Tự động build & deploy lên GitHub Pages** qua `.github/workflows/deploy-pages.yml` mỗi khi push lên `main`.
 
 ## Build cục bộ

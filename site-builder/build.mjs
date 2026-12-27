@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { generateAppIconPng } from './png-icon.mjs';
 
@@ -867,7 +866,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
           ${showFlowToggle ? '<button type="button" class="icon-btn" id="flowToggleBtn" title="Bật/Tắt hiệu ứng Flow SVG" aria-label="Bật hoặc tắt hiệu ứng Flow trên sơ đồ SVG" aria-pressed="true">✨</button>' : ''}
         </div>
         <button type="button" class="btn btn-primary" data-pwa-install style="display:none;margin-bottom:8px;">📲 Cài thành App điện thoại</button>
-        <a class="btn btn-secondary" href="${rootPrefix}downloads/TOPIK-II-Academy-Offline.zip" download="TOPIK-II-Academy-Offline.zip" data-offline-download>⬇ Tải bản Offline (.zip)</a>
+        <button type="button" class="btn btn-secondary" data-local-guide>💻 Kéo về học Local</button>
       </div>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -1059,6 +1058,58 @@ function buildPageShell({
 
   <button type="button" class="back-to-top" id="backToTopBtn" title="Lên đầu trang" aria-label="Quay lên đầu trang">↑</button>
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Local Clone & Run Guide Modal -->
+  <div class="modal-overlay" id="localGuideModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn kéo repo về máy học Local">
+    <div class="pwa-modal" style="max-width:560px;">
+      <div class="pwa-modal-head">
+        <div class="pwa-modal-brand">
+          <img src="${rootPrefix}assets/icon-192.png" alt="TOPIK Study Icon" />
+          <div>
+            <strong style="display:block;color:var(--text-strong);font-size:15.5px;">Kéo về máy tính học Local (100% Offline)</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);">Chỉ cần Git + Node.js — không cần cài thêm thư viện nào</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="localGuideCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="pwa-modal-body">
+        <ol class="pwa-steps">
+          <li>
+            <span class="pwa-step-num">1</span>
+            <div style="flex:1;min-width:0;">
+              <strong>Kéo (clone) repo về máy:</strong>
+              <div class="code-block-wrap" style="margin:8px 0 0;">
+                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
+                <pre><code>git clone https://github.com/Ghost-rider-HCMUT/TOPIK.git
+cd TOPIK</code></pre>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="pwa-step-num">2</span>
+            <div style="flex:1;min-width:0;">
+              <strong>Build trang web tĩnh vào thư mục <code>dist/</code>:</strong>
+              <div class="code-block-wrap" style="margin:8px 0 0;">
+                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
+                <pre><code>node site-builder/build.mjs</code></pre>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="pwa-step-num">3</span>
+            <div style="flex:1;min-width:0;">
+              <strong>Mở học ngay không cần mạng:</strong> Nhấp đúp mở file <code>dist/index.html</code> bằng Chrome / Edge / Firefox. Sau này khi có bài mới chỉ cần chạy:
+              <div class="code-block-wrap" style="margin:8px 0 0;">
+                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
+                <pre><code>git pull
+node site-builder/build.mjs</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
   <!-- PWA Install Guide Modal -->
   <div class="modal-overlay" id="pwaInstallModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn cài thành ứng dụng">
@@ -1791,7 +1842,7 @@ function build() {
         <a class="btn btn-primary" id="continueLearningBtn" href="./lessons/${enrichedGrammar[0].outHtmlName}">▶ Bắt đầu học Bài 1</a>
         <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">📖 Từ điển 100+ Ngữ pháp</a>
         <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">⚖️ 25 Cặp Dễ nhầm</a>
-        <a class="btn btn-secondary" href="./downloads/TOPIK-II-Academy-Offline.zip" download="TOPIK-II-Academy-Offline.zip" data-offline-download>⬇ Tải bản Offline (.zip)</a>
+        <button type="button" class="btn btn-secondary" data-local-guide>💻 Kéo về học Local</button>
       </div>
     </section>
 
@@ -1892,11 +1943,11 @@ function build() {
     </section>
 
     <div class="portal-footer-bar">
-      <span>📲 Cài icon ra màn hình chính để học như App, mở PDF cục bộ trên máy, hoặc tải bản Offline (.zip).</span>
+      <span>📲 Cài icon ra màn hình chính để học như App, mở PDF cục bộ, hoặc kéo repo về máy học offline.</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" style="display:none;padding:7px 14px;font-size:13px;" data-pwa-install>📲 Cài thành App</button>
         <a class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" href="./vocab/reader.html">📕 Đọc PDF trên máy</a>
-        <a class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" href="./downloads/TOPIK-II-Academy-Offline.zip" download="TOPIK-II-Academy-Offline.zip" data-offline-download>⬇ Tải Offline (.zip)</a>
+        <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" data-local-guide>💻 Kéo về học Local</button>
       </div>
     </div>
   `;
@@ -2009,37 +2060,7 @@ self.addEventListener('fetch', (event) => {
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sw.js'), swJs, 'utf8');
 
-  // 8. Build Self-Contained Offline ZIP Bundle
-  const zipFiles = collectFilesRecursive(DIST_DIR, DIST_DIR).filter(
-    (rel) => !rel.startsWith('downloads/') && rel !== '.nojekyll' && rel !== 'sw.js'
-  );
-  const zipEntries = zipFiles.map((rel) => ({
-    name: `TOPIK-II-Academy/${rel}`,
-    data: fs.readFileSync(path.join(DIST_DIR, rel)),
-  }));
-  zipEntries.push({
-    name: 'TOPIK-II-Academy/HUONG-DAN-MO-NHANH.txt',
-    data: Buffer.from(
-      [
-        'TOPIK II ACADEMY — BẢN HỌC OFFLINE TRÊN MÁY TÍNH',
-        '================================================',
-        '1. Giải nén thư mục TOPIK-II-Academy vào 1 vị trí cố định.',
-        '2. Nhấp đúp file "index.html" để mở bằng Chrome / Edge / Firefox.',
-        '3. Học trọn bộ 12 Bài Ngữ pháp Trung cấp, 10 Chặng TOPIK in 30 Days,',
-        '   Từ điển 100+ mẫu ngữ pháp, Sổ tay Hán-Hàn và Tìm kiếm (Ctrl+K) 100% offline!',
-        '',
-      ].join('\r\n'),
-      'utf8'
-    ),
-  });
-
-  const downloadsDir = path.join(DIST_DIR, 'downloads');
-  fs.mkdirSync(downloadsDir, { recursive: true });
-  const zipPath = path.join(downloadsDir, 'TOPIK-II-Academy-Offline.zip');
-  const zipBuf = createZipBuffer(zipEntries);
-  fs.writeFileSync(zipPath, zipBuf);
-
-  // 9. Post-build integrity check
+  // 8. Post-build integrity check
   const htmlFiles = [
     path.join(DIST_DIR, 'index.html'),
     path.join(DIST_DIR, 'grammar.html'),
@@ -2073,12 +2094,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   const elapsed = Date.now() - startMs;
-  const zipSizeKb = (zipBuf.length / 1024).toFixed(1);
   console.log(`✅ Built TOPIK II Academy (Grammar + TOPIK in 30 Days) into dist/ in ${elapsed}ms`);
   console.log(`   Pages: ${htmlFiles.length} HTML files (Library + Grammar Hub/12 Lessons/3 Docs + Vocab Hub/10 Units/Glossary/Reader)`);
   console.log(`   Assets: ${copiedSvgs} SVG files (${animatedCount} animated flow)`);
   console.log(`   Search Index: ${searchIndex.length} searchable sections across both books`);
-  console.log(`   Offline ZIP: dist/downloads/TOPIK-II-Academy-Offline.zip (${zipSizeKb} KB, ${zipEntries.length} files)`);
 
   if (brokenImgs.length > 0) {
     console.error('❌ Broken image references found:', brokenImgs);
@@ -2089,102 +2108,6 @@ self.addEventListener('fetch', (event) => {
     process.exit(1);
   }
   console.log('✅ Integrity check passed: 0 broken images, 0 broken internal links.');
-}
-
-function collectFilesRecursive(dir, baseDir) {
-  const results = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...collectFilesRecursive(full, baseDir));
-    } else {
-      results.push(path.relative(baseDir, full).replace(/\\/g, '/'));
-    }
-  }
-  return results;
-}
-
-const CRC32_TABLE = (() => {
-  const table = new Uint32Array(256);
-  for (let i = 0; i < 256; i++) {
-    let c = i;
-    for (let k = 0; k < 8; k++) {
-      c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    }
-    table[i] = c >>> 0;
-  }
-  return table;
-})();
-
-function crc32(buf) {
-  let crc = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) {
-    crc = CRC32_TABLE[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function createZipBuffer(entries) {
-  const localParts = [];
-  const centralParts = [];
-  let offset = 0;
-
-  for (const entry of entries) {
-    const nameBuf = Buffer.from(entry.name, 'utf8');
-    const raw = entry.data;
-    const compressed = zlib.deflateRawSync(raw, { level: 6 });
-    const checksum = crc32(raw);
-
-    const localHeader = Buffer.alloc(30);
-    localHeader.writeUInt32LE(0x04034b50, 0);
-    localHeader.writeUInt16LE(20, 4);
-    localHeader.writeUInt16LE(0x0800, 6);
-    localHeader.writeUInt16LE(8, 8);
-    localHeader.writeUInt16LE(0, 10);
-    localHeader.writeUInt16LE(0x5999, 12);
-    localHeader.writeUInt32LE(checksum, 14);
-    localHeader.writeUInt32LE(compressed.length, 18);
-    localHeader.writeUInt32LE(raw.length, 22);
-    localHeader.writeUInt16LE(nameBuf.length, 26);
-    localHeader.writeUInt16LE(0, 28);
-
-    localParts.push(localHeader, nameBuf, compressed);
-
-    const centralHeader = Buffer.alloc(46);
-    centralHeader.writeUInt32LE(0x02014b50, 0);
-    centralHeader.writeUInt16LE(20, 4);
-    centralHeader.writeUInt16LE(20, 6);
-    centralHeader.writeUInt16LE(0x0800, 8);
-    centralHeader.writeUInt16LE(8, 10);
-    centralHeader.writeUInt16LE(0, 12);
-    centralHeader.writeUInt16LE(0x5999, 14);
-    centralHeader.writeUInt32LE(checksum, 16);
-    centralHeader.writeUInt32LE(compressed.length, 20);
-    centralHeader.writeUInt32LE(raw.length, 24);
-    centralHeader.writeUInt16LE(nameBuf.length, 28);
-    centralHeader.writeUInt16LE(0, 30);
-    centralHeader.writeUInt16LE(0, 32);
-    centralHeader.writeUInt16LE(0, 34);
-    centralHeader.writeUInt16LE(0, 36);
-    centralHeader.writeUInt32LE(0, 38);
-    centralHeader.writeUInt32LE(offset, 42);
-
-    centralParts.push(centralHeader, nameBuf);
-    offset += localHeader.length + nameBuf.length + compressed.length;
-  }
-
-  const centralDirSize = centralParts.reduce((s, b) => s + b.length, 0);
-  const eocd = Buffer.alloc(22);
-  eocd.writeUInt32LE(0x06054b50, 0);
-  eocd.writeUInt16LE(0, 4);
-  eocd.writeUInt16LE(0, 6);
-  eocd.writeUInt16LE(entries.length, 8);
-  eocd.writeUInt16LE(entries.length, 10);
-  eocd.writeUInt32LE(centralDirSize, 12);
-  eocd.writeUInt32LE(offset, 16);
-  eocd.writeUInt16LE(0, 20);
-
-  return Buffer.concat([...localParts, ...centralParts, eocd]);
 }
 
 build();

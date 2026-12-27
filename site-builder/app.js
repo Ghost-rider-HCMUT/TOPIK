@@ -584,10 +584,11 @@
       closeLightbox();
       closeSidebar();
       closePwaGuide();
+      closeLocalGuide();
     }
   });
 
-  // 12. Toast helper & Download Offline feedback
+  // 12. Toast helper & Local Clone Guide Modal
   const toastEl = document.getElementById('toastBanner');
   let toastTimer = null;
   function showToast(htmlMsg, duration = 6000) {
@@ -598,13 +599,23 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
   }
 
-  document.querySelectorAll('[data-offline-download]').forEach((el) => {
-    el.addEventListener('click', () => {
-      showToast(
-        '<strong>⬇ Đang tải TOPIK-II-Academy-Offline.zip</strong><br/>Giải nén xong mở thẳng file <code>index.html</code> là học ngay 100% offline (đủ 12 bài Ngữ pháp, 10 chặng 30 Ngày Từ vựng, Sơ đồ SVG &amp; Tìm kiếm <code>Ctrl+K</code>)!'
-      );
-    });
+  const localGuideModal = document.getElementById('localGuideModal');
+  const localGuideCloseBtn = document.getElementById('localGuideCloseBtn');
+  function openLocalGuide() {
+    if (localGuideModal) localGuideModal.classList.add('open');
+  }
+  function closeLocalGuide() {
+    if (localGuideModal) localGuideModal.classList.remove('open');
+  }
+  document.querySelectorAll('[data-local-guide]').forEach((el) => {
+    el.addEventListener('click', openLocalGuide);
   });
+  if (localGuideCloseBtn) localGuideCloseBtn.addEventListener('click', closeLocalGuide);
+  if (localGuideModal) {
+    localGuideModal.addEventListener('click', (e) => {
+      if (e.target === localGuideModal) closeLocalGuide();
+    });
+  }
 
   // 13. PWA Install App + Guided iOS/Android Sheet + Service Worker
   let deferredInstallPrompt = null;
