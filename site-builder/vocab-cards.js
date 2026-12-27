@@ -173,16 +173,17 @@
     } catch {}
   }
 
-  function speakKorean(text) {
+  function speakKorean(text, btn) {
+    if (window.TOPIK_TTS && typeof window.TOPIK_TTS.speak === 'function') {
+      window.TOPIK_TTS.speak(text, btn);
+      return;
+    }
     if (!('speechSynthesis' in window) || !text) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ', '));
       utter.lang = 'ko-KR';
       utter.rate = 0.92;
-      const voices = window.speechSynthesis.getVoices();
-      const krVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
-      if (krVoice) utter.voice = krVoice;
       window.speechSynthesis.speak(utter);
     } catch {}
   }
@@ -444,7 +445,7 @@
       host.querySelectorAll('[data-vc-speak]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          speakKorean(btn.dataset.vcSpeak);
+          speakKorean(btn.dataset.vcSpeak, btn);
         });
       });
 
@@ -452,7 +453,8 @@
       if (scene) {
         scene.addEventListener('click', () => {
           isFlipped = !isFlipped;
-          render();
+          const cardEl = scene.querySelector('.vc-card3d');
+          if (cardEl) cardEl.classList.toggle('is-flipped', isFlipped);
         });
       }
 
@@ -586,8 +588,12 @@
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           e.preventDefault();
           isFlipped = !isFlipped;
-          render();
+          const cardEl = host.querySelector('#vcFlipScene .vc-card3d');
+          if (cardEl) cardEl.classList.toggle('is-flipped', isFlipped);
         }
+      } else if (e.key.toLowerCase() === 'a' && !e.ctrlKey && !e.metaKey) {
+        const card = activeList[idx];
+        if (card) speakKorean(isFlipped ? card.exKr : card.kr);
       } else if (e.key === 'ArrowRight') {
         idx = (idx + 1) % activeList.length;
         isFlipped = false;

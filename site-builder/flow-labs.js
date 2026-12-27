@@ -1140,14 +1140,28 @@
 
     function resetTimer() {
       clearInterval(timer);
-      if (isPlaying) {
+      if (isPlaying && isVisible && !document.hidden) {
         timer = setInterval(() => {
+          if (document.hidden || !isVisible) return;
           const total = config.scenarios[scenarioIdx].steps.length;
           stepIdx = (stepIdx + 1) % total;
           render();
         }, 3800);
       }
     }
+
+    let isVisible = true;
+    if ('IntersectionObserver' in window) {
+      const visObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+          resetTimer();
+        },
+        { threshold: 0.1 }
+      );
+      visObserver.observe(container);
+    }
+    document.addEventListener('visibilitychange', resetTimer);
 
     render();
     resetTimer();

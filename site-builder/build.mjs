@@ -983,7 +983,7 @@ function buildPageShell({
   <title>${escapeHtml(title)} — TOPIK II Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="192x192" href="${rootPrefix}assets/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/app-icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="${rootPrefix}assets/apple-touch-icon.png" />
@@ -993,6 +993,7 @@ function buildPageShell({
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TOPIK Study" />
+  <script>(function(){try{var t=localStorage.getItem('topik_theme_v2')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="${rootPrefix}static/styles.css?v=${ASSET_VER}" />
 </head>
 <body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}" class="${studyBar ? 'has-study-bar' : ''}">
@@ -1153,11 +1154,10 @@ node site-builder/build.mjs</code></pre>
   </script>`
       : ''
   }
-  <script src="${rootPrefix}static/search-index.js?v=${ASSET_VER}"></script>
-  ${lessonId && book === 'vocab' ? `<script src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
-  ${lessonId && book === 'grammar' ? `<script src="${rootPrefix}static/grammar-cards.js?v=${ASSET_VER}"></script>` : ''}
-  ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js?v=${ASSET_VER}"></script>` : ''}
-  <script src="${rootPrefix}static/app.js?v=${ASSET_VER}"></script>
+  <script defer src="${rootPrefix}static/app.js?v=${ASSET_VER}"></script>
+  ${lessonId && book === 'vocab' ? `<script defer src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
+  ${lessonId && book === 'grammar' ? `<script defer src="${rootPrefix}static/grammar-cards.js?v=${ASSET_VER}"></script>` : ''}
+  ${lessonId ? `<script defer src="${rootPrefix}static/flow-labs.js?v=${ASSET_VER}"></script>` : ''}
 </body>
 </html>`;
 }
@@ -1261,6 +1261,15 @@ function enhanceSvgWithFlowAnimation(svgText) {
   return enhanced;
 }
 
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>~])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
 function cleanAndPrepareDist() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST_DIR, 'lessons'), { recursive: true });
@@ -1270,7 +1279,8 @@ function cleanAndPrepareDist() {
   fs.mkdirSync(path.join(DIST_DIR, 'assets-static'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'static'), { recursive: true });
 
-  fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(DIST_DIR, 'static', 'styles.css'));
+  const rawCss = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'static', 'styles.css'), minifyCss(rawCss), 'utf8');
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
   fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
   fs.copyFileSync(path.join(__dirname, 'vocab-cards.js'), path.join(DIST_DIR, 'static', 'vocab-cards.js'));
@@ -2031,12 +2041,6 @@ const PRECACHE_URLS = [
   './index.html',
   './grammar.html',
   './vocab/index.html',
-  './static/styles.css',
-  './static/app.js',
-  './static/flow-labs.js',
-  './static/vocab-cards.js',
-  './static/grammar-cards.js',
-  './static/search-index.js',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
@@ -2056,9 +2060,26 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('.zip') || url.pathname.endsWith('.pdf')) return;
+  if (url.pathname.endsWith('.pdf')) return;
+  // Cache-first for versioned immutable static assets (?v=...)
+  if (url.pathname.includes('/static/') && url.searchParams.has('v')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+  // Network-first for HTML & JSON
   event.respondWith(
-    fetch(event.request, { cache: 'no-store' })
+    fetch(event.request)
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();

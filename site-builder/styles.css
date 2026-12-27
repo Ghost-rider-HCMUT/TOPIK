@@ -1491,6 +1491,21 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   color: var(--text-muted);
 }
 
+.search-result-item mark {
+  background: var(--pastel-honey-bg);
+  color: var(--text-strong);
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.vc-tts-btn.is-speaking,
+.inline-tts-btn.is-speaking {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #ffffff;
+}
+
 .search-empty {
   padding: 28px;
   text-align: center;
@@ -1916,26 +1931,25 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   padding: 22px;
 }
 
-/* 3D Flip Deck */
+/* 3D Flip Deck (CSS Grid 1/1 auto-heights both faces — zero overflow on mobile!) */
 .vc-deck-wrap {
-  max-width: 600px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
 .vc-scene {
   perspective: 1200px;
   width: 100%;
-  min-height: 290px;
   cursor: pointer;
   user-select: none;
 }
 
 .vc-card3d {
-  position: relative;
+  display: grid;
   width: 100%;
-  min-height: 290px;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .vc-card3d.is-flipped {
@@ -1943,15 +1957,16 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 }
 
 .vc-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  min-height: 276px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 20px;
-  padding: 24px 26px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 12px;
   border: 1.5px solid var(--border-strong);
   box-shadow: var(--shadow);
 }

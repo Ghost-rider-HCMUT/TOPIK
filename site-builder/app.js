@@ -27,7 +27,46 @@
     } catch {}
   }
 
-  // 1. Theme toggle (Eye-friendly Warm Sepia Paper by default — toggleable to Low-Glare Charcoal Dark)
+  // 0. Shared Korean TTS Engine (used by tables, vocab-cards & grammar-cards)
+  let activeTtsBtn = null;
+  function speakKoreanGlobal(text, triggerBtn) {
+    if (!text) return;
+    if (!('speechSynthesis' in window)) {
+      showToast('🔇 Trình duyệt này chưa hỗ trợ đọc giọng nói TTS.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      if (activeTtsBtn) activeTtsBtn.classList.remove('is-speaking');
+      const clean = String(text)
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/[0-9]+\./g, '')
+        .replace(/[↔≈·]/g, ', ')
+        .replace(/\s*\/\s*/g, ', ')
+        .trim();
+      if (!clean) return;
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'ko-KR';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const krVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
+      if (krVoice) utter.voice = krVoice;
+      if (triggerBtn) {
+        activeTtsBtn = triggerBtn;
+        triggerBtn.classList.add('is-speaking');
+        const clear = () => {
+          triggerBtn.classList.remove('is-speaking');
+          if (activeTtsBtn === triggerBtn) activeTtsBtn = null;
+        };
+        utter.onend = clear;
+        utter.onerror = clear;
+      }
+      window.speechSynthesis.speak(utter);
+    } catch {}
+  }
+  window.TOPIK_TTS = { speak: speakKoreanGlobal };
+
+  // 1. Theme toggle (already applied in <head> to avoid FOWT; sync button state here)
   try { localStorage.removeItem('topik_theme_v1'); } catch {}
   const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -65,15 +104,69 @@
     backdrop.addEventListener('click', closeSidebar);
   }
 
-  // 3. Reading Progress Bar
+  // 3. Consolidated rAF-throttled Scroll Handler (Progress Bar + Cached TOC ScrollSpy + Back-to-Top)
   const readBar = document.getElementById('readProgress');
-  if (readBar) {
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const tocLinks = Array.from(document.querySelectorAll('.toc-item a'));
+  let cachedHeadings = [];
+
+  function refreshHeadingOffsets() {
+    if (!tocLinks.length) return;
+    cachedHeadings = tocLinks
+      .map((a) => {
+        const el = document.getElementById(a.getAttribute('href').slice(1));
+        return el ? { id: el.id, top: el.getBoundingClientRect().top + window.scrollY } : null;
+      })
+      .filter(Boolean);
+  }
+
+  let scrollRafPending = false;
+  function onScrollFrame() {
+    scrollRafPending = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (readBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       readBar.style.width = pct.toFixed(1) + '%';
-    }, { passive: true });
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollTop > 420);
+    }
+    if (cachedHeadings.length > 0) {
+      let currentId = cachedHeadings[0].id;
+      const pos = scrollTop + 115;
+      for (let i = 0; i < cachedHeadings.length; i++) {
+        if (cachedHeadings[i].top <= pos) currentId = cachedHeadings[i].id;
+        else break;
+      }
+      tocLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollRafPending) {
+      scrollRafPending = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    refreshHeadingOffsets();
+    onScrollFrame();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    refreshHeadingOffsets();
+    onScrollFrame();
+  });
+  refreshHeadingOffsets();
+  onScrollFrame();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   // 4. Completed lessons tracking (Dual-Book: Grammar 12 + Vocab 30 Days 10)
@@ -388,26 +481,7 @@
     });
   }
 
-  // 9. Right-side TOC ScrollSpy
-  const tocLinks = Array.from(document.querySelectorAll('.toc-item a'));
-  if (tocLinks.length > 0) {
-    const headings = tocLinks
-      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
-      .filter(Boolean);
-
-    function updateActiveToc() {
-      let currentId = headings[0] ? headings[0].id : '';
-      const scrollPos = window.scrollY + 110;
-      for (const h of headings) {
-        if (h.offsetTop <= scrollPos) currentId = h.id;
-      }
-      tocLinks.forEach((a) => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
-      });
-    }
-    window.addEventListener('scroll', updateActiveToc, { passive: true });
-    updateActiveToc();
-  }
+  // 9. (TOC ScrollSpy consolidated into rAF scroll handler #3 for zero layout thrashing)
 
   // 10. Glossary Live Table Filter
   const glossaryInput = document.getElementById('glossaryFilterInput');
@@ -428,30 +502,65 @@
     });
   }
 
-  // 11. Global Search Modal (Ctrl + K)
+  // 11. Global Search Modal (Ctrl + K) — Lazy-loaded & Pre-indexed for instant speed!
   const searchModal = document.getElementById('searchModal');
   const searchInput = document.getElementById('globalSearchInput');
   const searchResults = document.getElementById('globalSearchResults');
   const searchBtn = document.getElementById('searchTrigger');
   let searchIndex = null;
+  let searchIndexPromise = null;
 
-  async function loadSearchIndex() {
-    if (searchIndex) return searchIndex;
+  function normalizeSearchData(raw) {
+    return (Array.isArray(raw) ? raw : []).map((item) => ({
+      ...item,
+      _titleLow: (item.title || '').toLowerCase(),
+      _textLow: (item.text || '').toLowerCase(),
+    }));
+  }
+
+  function loadSearchIndex() {
+    if (searchIndex) return Promise.resolve(searchIndex);
+    if (searchIndexPromise) return searchIndexPromise;
     if (Array.isArray(window.TOPIK_SEARCH_INDEX) && window.TOPIK_SEARCH_INDEX.length > 0) {
-      searchIndex = window.TOPIK_SEARCH_INDEX;
+      searchIndex = normalizeSearchData(window.TOPIK_SEARCH_INDEX);
+      return Promise.resolve(searchIndex);
+    }
+    searchIndexPromise = (async () => {
+      try {
+        if (location.protocol !== 'file:') {
+          const res = await fetch(rootPath + 'search-index.json');
+          if (res.ok) {
+            searchIndex = normalizeSearchData(await res.json());
+            return searchIndex;
+          }
+        }
+      } catch {}
+      // Offline file:// fallback via dynamic script tag injection
+      await new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = rootPath + 'static/search-index.js';
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+      searchIndex = normalizeSearchData(window.TOPIK_SEARCH_INDEX || []);
       return searchIndex;
-    }
-    try {
-      const res = await fetch(rootPath + 'search-index.json');
-      searchIndex = await res.json();
-    } catch {
-      searchIndex = [];
-    }
-    return searchIndex;
+    })();
+    return searchIndexPromise;
   }
 
   function escapeHtml(s) {
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function highlightTokens(text, tokens) {
+    let safe = escapeHtml(text);
+    for (const t of tokens) {
+      if (t.length < 1) continue;
+      const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      safe = safe.replace(re, '<mark>$1</mark>');
+    }
+    return safe;
   }
 
   let searchScope = currentBook === 'library' ? 'all' : currentBook;
@@ -484,8 +593,8 @@
     const scored = [];
     for (const item of data) {
       if (searchScope !== 'all' && item.book && item.book !== searchScope) continue;
-      const titleLow = item.title.toLowerCase();
-      const textLow = item.text.toLowerCase();
+      const titleLow = item._titleLow;
+      const textLow = item._textLow;
       let score = 0;
       let matchedAll = true;
       for (const t of tokens) {
@@ -508,14 +617,14 @@
     }
     searchResults.innerHTML = top
       .map(({ item }) => {
-        const idx = item.text.toLowerCase().indexOf(tokens[0]);
+        const idx = item._textLow.indexOf(tokens[0]);
         const start = Math.max(0, idx - 55);
         const rawSnippet = item.text.slice(start, start + 165).trim();
-        const snippet = (start > 0 ? '…' : '') + escapeHtml(rawSnippet) + (start + 165 < item.text.length ? '…' : '');
+        const snippet = (start > 0 ? '…' : '') + highlightTokens(rawSnippet, tokens) + (start + 165 < item.text.length ? '…' : '');
         return `
           <a class="search-result-item" href="${rootPath}${item.url}">
             <div class="search-result-meta">${escapeHtml(item.category)}</div>
-            <div class="search-result-title">${escapeHtml(item.title)}</div>
+            <div class="search-result-title">${highlightTokens(item.title, tokens)}</div>
             <div class="search-result-snippet">${snippet}</div>
           </a>`;
       })
@@ -552,10 +661,12 @@
     }
   }
 
+  let searchDebounce = null;
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       selectedSearchIdx = -1;
-      runSearch(searchInput.value);
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => runSearch(searchInput.value), 100);
     });
     searchInput.addEventListener('keydown', (e) => {
       const items = Array.from(searchResults.querySelectorAll('.search-result-item'));
@@ -772,16 +883,7 @@
     });
   }
 
-  // 16. Back-to-top button
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      backToTopBtn.classList.toggle('visible', window.scrollY > 420);
-    }, { passive: true });
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+  // 16. (Back-to-top button consolidated into rAF scroll handler #3)
 
   // 17. Subtle Scroll Reveal on Cards & Diagram Figures
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -832,36 +934,27 @@
     el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/70 thẻ mẫu`;
   });
 
-  // 20. Universal Korean TTS Helper + Auto Active-Recall Table Enhancer (Che nghĩa / Che Hàn + 🔊)
-  function speakKr(text) {
-    if (!('speechSynthesis' in window) || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      const clean = text.replace(/\([^)]*\)/g, ' ').replace(/[0-9]+\./g, '').replace(/[↔≈·]/g, ', ').trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'ko-KR';
-      u.rate = 0.92;
-      const vs = window.speechSynthesis.getVoices();
-      const kr = vs.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
-      if (kr) u.voice = kr;
-      window.speechSynthesis.speak(u);
-    } catch {}
-  }
-
+  // 20. Auto Active-Recall Table Enhancer (Smart Semantic Columns + Inline Korean TTS 🔊)
   const HANGUL_RE = /[\uAC00-\uD7AF]{2,}/;
   document.querySelectorAll('.article-body .table-wrap').forEach((wrap) => {
     const tbl = wrap.querySelector('table');
     if (!tbl) return;
     const rows = Array.from(tbl.querySelectorAll('tbody tr'));
     if (rows.length < 3) return;
+    const headers = Array.from(tbl.querySelectorAll('thead th')).map((th) => th.textContent.trim().toLowerCase());
+    if (!headers.length) return;
+    // Skip non-study schedule/roadmap tables
+    if (headers[0].includes('tuần')) return;
+
     const hasHangul = rows.some((r) => HANGUL_RE.test(r.textContent));
     if (!hasHangul) return;
 
-    // Detect which column holds Korean main term (usually col 0 or col 1 if col 0 is '#')
-    const firstHeader = (tbl.querySelector('thead th')?.textContent || '').trim();
-    const krColIdx = firstHeader === '#' ? 1 : 0;
-    const meaningColIdx = firstHeader === '#' ? 3 : 1;
+    // Semantically identify Korean column & Meaning/Explanation column
+    let krColIdx = headers.findIndex((h) => /(mẫu|cấu trúc|từ vựng|cặp|thành ngữ|gốc hàn|văn nói|tiền|xu hướng)/.test(h));
+    if (krColIdx === -1) krColIdx = headers[0] === '#' ? 1 : 0;
+
+    let meaningColIdx = headers.findIndex((h, i) => i !== krColIdx && /(nghĩa|điểm khác|sắc thái|văn viết|động từ chuẩn|quy tắc)/.test(h));
+    if (meaningColIdx === -1) meaningColIdx = Math.min(headers.length - 1, krColIdx + 1);
 
     // Attach subtle inline 🔊 speaker buttons on Korean main column cells
     rows.forEach((tr) => {
@@ -880,7 +973,7 @@
           btn.setAttribute('aria-label', `Phát âm ${krOnly}`);
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            speakKr(krOnly);
+            speakKoreanGlobal(krOnly, btn);
           });
           krCell.appendChild(btn);
         }
@@ -894,7 +987,7 @@
       <span class="recall-label">👁️ Tự kiểm tra bảng này:</span>
       <div class="recall-btns">
         <button type="button" class="recall-btn active" data-recall="off">Hiện đầy đủ</button>
-        <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Nghĩa</button>
+        <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Đáp án/Nghĩa</button>
         <button type="button" class="recall-btn" data-recall="hide-kr">🙈 Che cột Tiếng Hàn</button>
       </div>
       <span class="recall-hint">Chạm vào ô mờ để mở đáp án</span>

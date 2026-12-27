@@ -219,16 +219,17 @@
     } catch {}
   }
 
-  function speakKorean(text) {
+  function speakKorean(text, btn) {
+    if (window.TOPIK_TTS && typeof window.TOPIK_TTS.speak === 'function') {
+      window.TOPIK_TTS.speak(text, btn);
+      return;
+    }
     if (!('speechSynthesis' in window) || !text) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'ko-KR';
       utter.rate = 0.92;
-      const voices = window.speechSynthesis.getVoices();
-      const kr = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
-      if (kr) utter.voice = kr;
       window.speechSynthesis.speak(utter);
     } catch {}
   }
@@ -245,6 +246,7 @@
     if (!data) return;
 
     let tab = 'deck'; // 'deck' | 'drill' | 'wall'
+    let filterUnknown = false;
     let cardIdx = 0;
     let isFlipped = false;
 
@@ -254,43 +256,62 @@
     let dAnswered = false;
     let dPicked = -1;
 
+    function getActiveCards() {
+      const known = readKnown();
+      return filterUnknown ? data.cards.filter((c) => !known.has(c.id)) : data.cards;
+    }
+
     function render() {
       const known = readKnown();
       const knownCount = data.cards.filter((c) => known.has(c.id)).length;
+      const activeCards = getActiveCards();
+      if (cardIdx >= activeCards.length) cardIdx = Math.max(0, activeCards.length - 1);
       let bodyHtml = '';
 
       if (tab === 'deck') {
-        const c = data.cards[cardIdx];
+        if (activeCards.length === 0) {
+          bodyHtml = `
+            <div style="text-align:center;padding:30px 14px;">
+              <div style="font-size:38px;margin-bottom:8px;">🎉</div>
+              <strong style="display:block;font-size:17px;color:var(--text-strong);margin-bottom:6px;">Bạn đã thuộc toàn bộ ${data.cards.length} mẫu ngữ pháp của bài này!</strong>
+              <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px;">Chuyển ngay sang tab Luyện bẫy TOPIK để kiểm tra phản xạ nhé.</p>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" data-gr-tab="drill">⚡ Làm Luyện bẫy TOPIK</button>
+                <button type="button" class="btn btn-secondary" data-gr-filter-off>Xem lại đủ ${data.cards.length} thẻ</button>
+              </div>
+            </div>`;
+        } else {
+        const c = activeCards[cardIdx];
         const isKnown = known.has(c.id);
         bodyHtml = `
           <div class="vc-deck-wrap">
-            <div class="vc-scene" id="grFlipScene" title="Chạm vào thẻ để lật xem quy tắc & ví dụ">
+            <div class="vc-scene" id="grFlipScene" title="Chạm vào thẻ hoặc nhấn Space để lật xem quy tắc & ví dụ">
               <div class="vc-card3d ${isFlipped ? 'is-flipped' : ''}">
                 <div class="vc-face vc-face-front" style="background:linear-gradient(155deg, var(--pastel-sage-bg) 0%, var(--bg-card) 58%, var(--pastel-sky-bg) 100%);border-color:var(--pastel-sage-bd);">
                   <div class="vc-face-top">
                     <span class="vc-day-tag" style="color:var(--emerald);">${esc(c.tag)}</span>
-                    <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Thẻ ${cardIdx + 1}/${data.cards.length}</span>
+                    <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Thẻ ${cardIdx + 1}/${activeCards.length}</span>
                   </div>
                   <div class="vc-word-center">
-                    <div class="vc-kr-word" style="font-size:31px;">${esc(c.pattern)}</div>
+                    <div class="vc-kr-word" style="font-size:30px;">${esc(c.pattern)}</div>
                     <span class="vc-hanja-hint">${esc(c.meaning)}</span>
                   </div>
-                  <div class="vc-flip-hint">👆 Chạm thẻ để xem <strong>Quy tắc cấm kỵ</strong> &amp; <strong>Câu ví dụ phát âm 🔊</strong></div>
+                  <div class="vc-flip-hint">👆 Chạm thẻ (hoặc nhấn <code>Space</code>) xem <strong>Quy tắc cấm kỵ</strong> &amp; <strong>Câu mẫu 🔊</strong></div>
                 </div>
 
                 <div class="vc-face vc-face-back" style="background:linear-gradient(155deg, var(--pastel-honey-bg) 0%, var(--bg-card) 60%, var(--pastel-sage-bg) 100%);border-color:var(--pastel-honey-bd);">
                   <div class="vc-face-top">
                     <span class="vc-day-tag" style="color:var(--amber);">⚡ QUY TẮC VÀNG</span>
-                    <button type="button" class="vc-tts-btn" data-gr-speak="${esc(c.exKr)}">🔊 Đọc câu mẫu</button>
+                    <button type="button" class="vc-tts-btn" data-gr-speak="${esc(c.exKr)}">🔊 Đọc câu mẫu (A)</button>
                   </div>
                   <div>
-                    <div style="font-size:14.5px;font-weight:700;color:var(--text-strong);margin:8px 0 10px;line-height:1.5;">${esc(c.rule)}</div>
+                    <div style="font-size:14.5px;font-weight:700;color:var(--text-strong);margin:6px 0 10px;line-height:1.5;">${esc(c.rule)}</div>
                     <div class="vc-example-box">
                       <div class="vc-example-kr">${esc(c.exKr)}</div>
                       <div class="vc-example-vi">${esc(c.exVi)}</div>
                     </div>
                   </div>
-                  <div class="vc-flip-hint">Bấm lại để úp thẻ · Dùng mũi tên để chuyển mẫu tiếp theo</div>
+                  <div class="vc-flip-hint">Bấm lại để úp thẻ · Dùng <code>←</code> / <code>→</code> chuyển mẫu · <code>A</code> nghe đọc</div>
                 </div>
               </div>
             </div>
@@ -298,7 +319,7 @@
             <div class="vc-deck-actions">
               <div class="vc-nav-group">
                 <button type="button" class="vc-mini-btn" data-gr-prev>← Trước</button>
-                <span class="vc-counter">${cardIdx + 1} / ${data.cards.length}</span>
+                <span class="vc-counter">${cardIdx + 1} / ${activeCards.length}</span>
                 <button type="button" class="vc-mini-btn" data-gr-next>Sau →</button>
               </div>
               <button type="button" class="vc-know-btn ${isKnown ? 'is-known' : ''}" data-gr-toggle-known="${c.id}">
@@ -306,6 +327,7 @@
               </button>
             </div>
           </div>`;
+        }
       } else if (tab === 'drill') {
         if (dIdx >= data.drills.length) {
           const pct = Math.round((dScore / data.drills.length) * 100);
@@ -407,6 +429,13 @@
               <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">⚡ Luyện bẫy TOPIK (${data.drills.length} câu)</button>
               <button type="button" class="vc-mode-btn ${tab === 'wall' ? 'active' : ''}" style="${tab === 'wall' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="wall">🧩 Tóm tắt 30 giây</button>
             </div>
+            ${
+              tab === 'deck'
+                ? `<div class="vc-filter-row">
+                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>${filterUnknown ? '🔍 Đang lọc: Chưa thuộc' : '🔍 Chỉ ôn mẫu chưa thuộc'}</button>
+                   </div>`
+                : ''
+            }
           </div>
 
           <div class="vc-body">${bodyHtml}</div>
@@ -424,7 +453,7 @@
       host.querySelectorAll('[data-gr-speak]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          speakKorean(btn.dataset.grSpeak);
+          speakKorean(btn.dataset.grSpeak, btn);
         });
       });
 
@@ -432,14 +461,20 @@
       if (scene) {
         scene.addEventListener('click', () => {
           isFlipped = !isFlipped;
-          render();
+          const cardEl = scene.querySelector('.vc-card3d');
+          if (cardEl) cardEl.classList.toggle('is-flipped', isFlipped);
         });
       }
 
+      const fToggle = host.querySelector('[data-gr-filter-toggle]');
+      if (fToggle) fToggle.addEventListener('click', () => { filterUnknown = !filterUnknown; cardIdx = 0; isFlipped = false; render(); });
+      const fOff = host.querySelector('[data-gr-filter-off]');
+      if (fOff) fOff.addEventListener('click', () => { filterUnknown = false; cardIdx = 0; isFlipped = false; render(); });
+
       const prev = host.querySelector('[data-gr-prev]');
       const next = host.querySelector('[data-gr-next]');
-      if (prev) prev.addEventListener('click', () => { cardIdx = (cardIdx - 1 + data.cards.length) % data.cards.length; isFlipped = false; render(); });
-      if (next) next.addEventListener('click', () => { cardIdx = (cardIdx + 1) % data.cards.length; isFlipped = false; render(); });
+      if (prev) prev.addEventListener('click', () => { cardIdx = (cardIdx - 1 + activeCards.length) % activeCards.length; isFlipped = false; render(); });
+      if (next) next.addEventListener('click', () => { cardIdx = (cardIdx + 1) % activeCards.length; isFlipped = false; render(); });
 
       host.querySelectorAll('[data-gr-toggle-known]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -449,7 +484,7 @@
           if (set.has(id)) set.delete(id);
           else {
             set.add(id);
-            if (tab === 'deck' && cardIdx < data.cards.length - 1) cardIdx++;
+            if (!filterUnknown && tab === 'deck' && cardIdx < activeCards.length - 1) cardIdx++;
           }
           saveKnown(set);
           isFlipped = false;
@@ -473,6 +508,34 @@
       const dReset = host.querySelector('[data-gr-drill-reset]');
       if (dReset) dReset.addEventListener('click', () => { dIdx = 0; dScore = 0; dAnswered = false; dPicked = -1; render(); });
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (tab !== 'deck') return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const activeCards = getActiveCards();
+      if (!activeCards.length) return;
+      if (e.code === 'Space' && !e.ctrlKey && !e.metaKey) {
+        const rect = host.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          e.preventDefault();
+          isFlipped = !isFlipped;
+          const cardEl = host.querySelector('#grFlipScene .vc-card3d');
+          if (cardEl) cardEl.classList.toggle('is-flipped', isFlipped);
+        }
+      } else if (e.key.toLowerCase() === 'a' && !e.ctrlKey && !e.metaKey) {
+        const c = activeCards[cardIdx];
+        if (c) speakKorean(c.exKr);
+      } else if (e.key === 'ArrowRight') {
+        cardIdx = (cardIdx + 1) % activeCards.length;
+        isFlipped = false;
+        render();
+      } else if (e.key === 'ArrowLeft') {
+        cardIdx = (cardIdx - 1 + activeCards.length) % activeCards.length;
+        isFlipped = false;
+        render();
+      }
+    });
 
     render();
   }
