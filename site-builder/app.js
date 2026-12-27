@@ -72,9 +72,11 @@
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   const themeBtn = document.getElementById('themeToggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   function syncThemeIcon() {
-    if (!themeBtn) return;
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f5f2eb' : '#1d1f26');
+    if (!themeBtn) return;
     themeBtn.textContent = isLight ? '🌙' : '🌿';
     themeBtn.title = isLight ? 'Chuyển sang chế độ Đêm dịu mắt' : 'Chuyển sang chế độ Giấy kem dịu mắt';
   }
@@ -152,16 +154,22 @@
     }
   }, { passive: true });
 
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
-    refreshHeadingOffsets();
-    onScrollFrame();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      refreshHeadingOffsets();
+      onScrollFrame();
+    }, 150);
   }, { passive: true });
   window.addEventListener('load', () => {
     refreshHeadingOffsets();
     onScrollFrame();
   });
-  refreshHeadingOffsets();
-  onScrollFrame();
+  requestAnimationFrame(() => {
+    refreshHeadingOffsets();
+    onScrollFrame();
+  });
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -483,22 +491,29 @@
 
   // 9. (TOC ScrollSpy consolidated into rAF scroll handler #3 for zero layout thrashing)
 
-  // 10. Glossary Live Table Filter
+  // 10. Glossary Live Table Filter (Pre-indexed & Debounced)
   const glossaryInput = document.getElementById('glossaryFilterInput');
   const glossaryCount = document.getElementById('glossaryFilterCount');
   if (glossaryInput) {
-    const rows = Array.from(document.querySelectorAll('.article-body tbody tr'));
+    const rows = Array.from(document.querySelectorAll('.article-body tbody tr')).map((tr) => ({
+      tr,
+      hay: tr.textContent.toLowerCase(),
+    }));
     const total = rows.length;
     if (glossaryCount) glossaryCount.textContent = `${total} mục`;
+    let glossaryTimer = null;
     glossaryInput.addEventListener('input', () => {
-      const q = glossaryInput.value.trim().toLowerCase();
-      let shown = 0;
-      rows.forEach((tr) => {
-        const match = !q || tr.textContent.toLowerCase().includes(q);
-        tr.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
-      if (glossaryCount) glossaryCount.textContent = `${shown}/${total} mục`;
+      clearTimeout(glossaryTimer);
+      glossaryTimer = setTimeout(() => {
+        const q = glossaryInput.value.trim().toLowerCase();
+        let shown = 0;
+        for (let i = 0; i < rows.length; i++) {
+          const match = !q || rows[i].hay.includes(q);
+          rows[i].tr.style.display = match ? '' : 'none';
+          if (match) shown++;
+        }
+        if (glossaryCount) glossaryCount.textContent = `${shown}/${total} mục`;
+      }, 60);
     });
   }
 
@@ -873,6 +888,7 @@
       currentFont = Math.max(13, currentFont - 1);
       localStorage.setItem(STORAGE_FONT, String(currentFont));
       applyFontSize();
+      requestAnimationFrame(refreshHeadingOffsets);
     });
   }
   if (fontIncBtn) {
@@ -880,31 +896,11 @@
       currentFont = Math.min(20, currentFont + 1);
       localStorage.setItem(STORAGE_FONT, String(currentFont));
       applyFontSize();
+      requestAnimationFrame(refreshHeadingOffsets);
     });
   }
 
-  // 16. (Back-to-top button consolidated into rAF scroll handler #3)
-
-  // 17. Subtle Scroll Reveal on Cards & Diagram Figures
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const targets = document.querySelectorAll('.lesson-card, .diagram-figure, .fl-card');
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    targets.forEach((el) => {
-      el.classList.add('reveal-ready');
-      io.observe(el);
-    });
-  }
+  // 16 & 17. Instant First Paint (zero opacity-0 reveal hiding above-the-fold cards)
 
   // 18. Focus Reader Mode Toggle (hides sidebars for distraction-free study)
   const focusBtn = document.getElementById('focusModeToggle');
@@ -921,6 +917,7 @@
       document.body.classList.toggle('focus-mode');
       localStorage.setItem('topik_focus_mode_v1', document.body.classList.contains('focus-mode') ? 'on' : 'off');
       syncFocusBtn();
+      requestAnimationFrame(refreshHeadingOffsets);
     });
   }
 
@@ -936,85 +933,112 @@
     el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/${total} thẻ mẫu`;
   });
 
-  // 20. Auto Active-Recall Table Enhancer (Smart Semantic Columns + Inline Korean TTS 🔊)
-  const HANGUL_RE = /[\uAC00-\uD7AF]{2,}/;
-  document.querySelectorAll('.article-body .table-wrap').forEach((wrap) => {
-    const tbl = wrap.querySelector('table');
-    if (!tbl) return;
-    const rows = Array.from(tbl.querySelectorAll('tbody tr'));
-    if (rows.length < 3) return;
-    const headers = Array.from(tbl.querySelectorAll('thead th')).map((th) => th.textContent.trim().toLowerCase());
-    if (!headers.length) return;
-    // Skip non-study schedule/roadmap tables
-    if (headers[0].includes('tuần')) return;
+  // 20. Auto Active-Recall Table Enhancer (Deferred via requestIdleCallback + Event Delegation)
+  const runIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 16));
+  runIdle(() => {
+    const HANGUL_RE = /[\uAC00-\uD7AF]{2,}/;
+    document.querySelectorAll('.article-body .table-wrap').forEach((wrap) => {
+      const tbl = wrap.querySelector('table');
+      if (!tbl) return;
+      const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+      if (rows.length < 3) return;
+      const headers = Array.from(tbl.querySelectorAll('thead th')).map((th) => th.textContent.trim().toLowerCase());
+      if (!headers.length || headers[0].includes('tuần')) return;
 
-    const hasHangul = rows.some((r) => HANGUL_RE.test(r.textContent));
-    if (!hasHangul) return;
+      const hasHangul = rows.some((r) => HANGUL_RE.test(r.textContent));
+      if (!hasHangul) return;
 
-    // Semantically identify Korean column & Meaning/Explanation column
-    let krColIdx = headers.findIndex((h) => /(mẫu|cấu trúc|từ vựng|cặp|thành ngữ|gốc hàn|văn nói|tiền|xu hướng)/.test(h));
-    if (krColIdx === -1) krColIdx = headers[0] === '#' ? 1 : 0;
+      let krColIdx = headers.findIndex((h) => /(mẫu|cấu trúc|từ vựng|cặp|thành ngữ|gốc hàn|văn nói|tiền|xu hướng)/.test(h));
+      if (krColIdx === -1) krColIdx = headers[0] === '#' ? 1 : 0;
 
-    let meaningColIdx = headers.findIndex((h, i) => i !== krColIdx && /(nghĩa|điểm khác|sắc thái|văn viết|động từ chuẩn|quy tắc)/.test(h));
-    if (meaningColIdx === -1) meaningColIdx = Math.min(headers.length - 1, krColIdx + 1);
+      let meaningColIdx = headers.findIndex((h, i) => i !== krColIdx && /(nghĩa|điểm khác|sắc thái|văn viết|động từ chuẩn|quy tắc)/.test(h));
+      if (meaningColIdx === -1) meaningColIdx = Math.min(headers.length - 1, krColIdx + 1);
 
-    // Attach subtle inline 🔊 speaker buttons on Korean main column cells
-    rows.forEach((tr) => {
-      const cells = tr.querySelectorAll('td');
-      const krCell = cells[krColIdx];
-      if (krCell && HANGUL_RE.test(krCell.textContent) && !krCell.querySelector('.inline-tts-btn')) {
-        const strongEl = krCell.querySelector('strong') || krCell.querySelector('code');
-        const phrase = (strongEl ? strongEl.textContent : krCell.textContent).trim();
-        const krOnly = (phrase.match(/[\uAC00-\uD7AF\s/~·]+/g) || []).join(' ').trim();
-        if (krOnly.length >= 2) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'inline-tts-btn';
-          btn.textContent = '🔊';
-          btn.title = `Nghe phát âm: ${krOnly}`;
-          btn.setAttribute('aria-label', `Phát âm ${krOnly}`);
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            speakKoreanGlobal(krOnly, btn);
-          });
-          krCell.appendChild(btn);
-        }
-      }
-    });
-
-    // Inject compact Active Recall Blur Bar right above the table
-    const bar = document.createElement('div');
-    bar.className = 'recall-bar';
-    bar.innerHTML = `
-      <span class="recall-label">👁️ Tự kiểm tra bảng này:</span>
-      <div class="recall-btns">
-        <button type="button" class="recall-btn active" data-recall="off">Hiện đầy đủ</button>
-        <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Đáp án/Nghĩa</button>
-        <button type="button" class="recall-btn" data-recall="hide-kr">🙈 Che cột Tiếng Hàn</button>
-      </div>
-      <span class="recall-hint">Chạm vào ô mờ để mở đáp án</span>
-    `;
-    wrap.parentNode.insertBefore(bar, wrap);
-
-    function applyRecall(mode) {
-      bar.querySelectorAll('.recall-btn').forEach((b) => b.classList.toggle('active', b.dataset.recall === mode));
       rows.forEach((tr) => {
-        const cells = tr.querySelectorAll('td');
-        cells.forEach((td, ci) => {
-          td.classList.remove('recall-blur', 'is-revealed');
-          if (mode === 'hide-vi' && ci === meaningColIdx) td.classList.add('recall-blur');
-          if (mode === 'hide-kr' && ci === krColIdx) td.classList.add('recall-blur');
-        });
+        const krCell = tr.cells[krColIdx];
+        if (krCell && HANGUL_RE.test(krCell.textContent) && !krCell.querySelector('.inline-tts-btn')) {
+          const strongEl = krCell.querySelector('strong') || krCell.querySelector('code');
+          const phrase = (strongEl ? strongEl.textContent : krCell.textContent).trim();
+          const krOnly = (phrase.match(/[\uAC00-\uD7AF\s/~·]+/g) || []).join(' ').trim();
+          if (krOnly.length >= 2) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'inline-tts-btn';
+            btn.textContent = '🔊';
+            btn.dataset.tts = krOnly;
+            btn.title = `Nghe phát âm: ${krOnly}`;
+            btn.setAttribute('aria-label', `Phát âm ${krOnly}`);
+            krCell.appendChild(btn);
+          }
+        }
       });
-    }
 
-    bar.querySelectorAll('.recall-btn').forEach((b) => {
-      b.addEventListener('click', () => applyRecall(b.dataset.recall));
-    });
+      const bar = document.createElement('div');
+      bar.className = 'recall-bar';
+      bar.innerHTML = `
+        <span class="recall-label">👁️ Tự kiểm tra bảng này:</span>
+        <div class="recall-btns">
+          <button type="button" class="recall-btn active" data-recall="off">Hiện đầy đủ</button>
+          <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Đáp án/Nghĩa</button>
+          <button type="button" class="recall-btn" data-recall="hide-kr">🙈 Che cột Tiếng Hàn</button>
+        </div>
+        <span class="recall-hint">Chạm vào ô mờ để mở đáp án</span>
+      `;
+      wrap.parentNode.insertBefore(bar, wrap);
 
-    tbl.addEventListener('click', (e) => {
-      const td = e.target.closest('td.recall-blur');
-      if (td) td.classList.toggle('is-revealed');
+      function applyRecall(mode) {
+        bar.querySelectorAll('.recall-btn').forEach((b) => b.classList.toggle('active', b.dataset.recall === mode));
+        rows.forEach((tr) => {
+          for (let ci = 0; ci < tr.cells.length; ci++) {
+            const td = tr.cells[ci];
+            td.classList.remove('recall-blur', 'is-revealed');
+            if (mode === 'hide-vi' && ci === meaningColIdx) td.classList.add('recall-blur');
+            if (mode === 'hide-kr' && ci === krColIdx) td.classList.add('recall-blur');
+          }
+        });
+      }
+
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('.recall-btn');
+        if (b) applyRecall(b.dataset.recall);
+      });
+
+      tbl.addEventListener('click', (e) => {
+        const ttsBtn = e.target.closest('.inline-tts-btn');
+        if (ttsBtn) {
+          e.stopPropagation();
+          speakKoreanGlobal(ttsBtn.dataset.tts, ttsBtn);
+          return;
+        }
+        const td = e.target.closest('td.recall-blur');
+        if (td) td.classList.toggle('is-revealed');
+      });
     });
   });
+
+  // 21. Speculative Hover/Focus Link Prefetching for Instant Page Transitions
+  if (/^https?:$/.test(location.protocol) && !(navigator.connection && navigator.connection.saveData)) {
+    const prefetched = new Set();
+    function prefetchHref(href) {
+      if (!href || prefetched.size >= 12) return;
+      try {
+        const url = new URL(href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname || !url.pathname.endsWith('.html')) return;
+        const clean = url.origin + url.pathname;
+        if (prefetched.has(clean)) return;
+        prefetched.add(clean);
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.as = 'document';
+        link.href = clean;
+        document.head.appendChild(link);
+      } catch {}
+    }
+    const onIntent = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) prefetchHref(a.getAttribute('href'));
+    };
+    document.addEventListener('pointerenter', onIntent, { capture: true, passive: true });
+    document.addEventListener('focusin', onIntent, { passive: true });
+  }
 })();

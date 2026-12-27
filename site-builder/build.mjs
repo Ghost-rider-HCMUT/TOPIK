@@ -660,7 +660,7 @@ function parseMarkdown(mdText, options) {
               `<span class="diagram-badge">✨ Sơ đồ Tư duy SVG #${imgCount}</span>` +
               `<button type="button" class="diagram-zoom-btn">🔍 Phóng to toàn màn hình</button>` +
             `</div>` +
-            `<div class="diagram-stage"><img src="${escapeHtml(src)}" data-anim-src="${escapeHtml(src)}" data-static-src="${escapeHtml(staticSrc)}" alt="${escapeHtml(alt)}" loading="lazy" /></div>` +
+            `<div class="diagram-stage"><img src="${escapeHtml(src)}" data-anim-src="${escapeHtml(src)}" data-static-src="${escapeHtml(staticSrc)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" /></div>` +
             `<figcaption class="diagram-caption">${escapeHtml(alt)}</figcaption>` +
           `</figure>`
         );
@@ -756,7 +756,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
   const showFlowToggle = book === 'grammar';
 
   if (book === 'vocab') {
-    progressLabel = 'Tiến độ TOPIK 30 Ngày';
+    progressLabel = 'Tiến độ học';
     progressInit = '0/10 chặng (0%)';
     const stagesHtml = VOCAB_STAGES.map((st) => {
       const items = st.units
@@ -796,7 +796,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
       ${stagesHtml}
     `;
   } else {
-    progressLabel = 'Tiến độ Ngữ pháp Trung cấp';
+    progressLabel = 'Tiến độ học';
     progressInit = '0/12 bài (0%)';
     const partsHtml = GRAMMAR_PARTS.map((part) => {
       const items = part.lessons
@@ -944,7 +944,7 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về chọn sách">←<span class="back-label"> Đổi sách</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}vocab/index.html">
-        <span class="brand-mark" style="background:#c85a48;">30</span>
+        <span class="brand-mark" style="background:#b85c4c;">30</span>
         <span>TOPIK in 30 Days</span>
       </a>
     `;
@@ -956,7 +956,7 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về chọn sách">←<span class="back-label"> Đổi sách</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}grammar.html">
-        <span class="brand-mark" style="background:#1f7a6c;">문</span>
+        <span class="brand-mark" style="background:#286e62;">문</span>
         <span>Ngữ pháp Trung cấp</span>
       </a>
     `;
@@ -983,7 +983,8 @@ function buildPageShell({
   <title>${escapeHtml(title)} — TOPIK II Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/png" sizes="192x192" href="${rootPrefix}assets/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/app-icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="${rootPrefix}assets/apple-touch-icon.png" />
@@ -993,7 +994,7 @@ function buildPageShell({
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TOPIK Study" />
-  <script>(function(){try{var t=localStorage.getItem('topik_theme_v2')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('topik_theme_v2')||'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#1d1f26':'#f5f2eb');}catch(e){}})();</script>
   <link rel="stylesheet" href="${rootPrefix}static/styles.css?v=${ASSET_VER}" />
 </head>
 <body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}" class="${studyBar ? 'has-study-bar' : ''}">
@@ -1270,6 +1271,25 @@ function minifyCss(css) {
     .trim();
 }
 
+function compactJs(js) {
+  // Safe line-based compaction: strips full-line // comments & leading indentation while leaving template literals intact
+  let inTemplate = false;
+  const out = [];
+  for (const rawLine of js.split(/\r?\n/)) {
+    const t = rawLine.trim();
+    if (!inTemplate) {
+      if (!t || t.startsWith('//')) continue;
+      out.push(t);
+    } else {
+      out.push(rawLine);
+    }
+    // Count unescaped backticks to track multi-line template literals safely
+    const ticks = (rawLine.match(/(?<!\\)`/g) || []).length;
+    if (ticks % 2 === 1) inTemplate = !inTemplate;
+  }
+  return out.join('\n');
+}
+
 function cleanAndPrepareDist() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST_DIR, 'lessons'), { recursive: true });
@@ -1281,10 +1301,10 @@ function cleanAndPrepareDist() {
 
   const rawCss = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'static', 'styles.css'), minifyCss(rawCss), 'utf8');
-  fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
-  fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
-  fs.copyFileSync(path.join(__dirname, 'vocab-cards.js'), path.join(DIST_DIR, 'static', 'vocab-cards.js'));
-  fs.copyFileSync(path.join(__dirname, 'grammar-cards.js'), path.join(DIST_DIR, 'static', 'grammar-cards.js'));
+  for (const jsFile of ['app.js', 'flow-labs.js', 'vocab-cards.js', 'grammar-cards.js']) {
+    const rawJs = fs.readFileSync(path.join(__dirname, jsFile), 'utf8');
+    fs.writeFileSync(path.join(DIST_DIR, 'static', jsFile), compactJs(rawJs), 'utf8');
+  }
 
   let copiedSvgs = 0;
   let animatedCount = 0;
@@ -2041,6 +2061,8 @@ const PRECACHE_URLS = [
   './index.html',
   './grammar.html',
   './vocab/index.html',
+  './static/styles.css?v=${ASSET_VER}',
+  './static/app.js?v=${ASSET_VER}',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
@@ -2077,17 +2099,20 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  // Network-first for HTML & JSON
+  // Stale-While-Revalidate for instant HTML/SVG/JSON navigation with background refresh
   event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(event.request))
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });
 `;
