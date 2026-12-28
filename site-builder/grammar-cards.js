@@ -432,7 +432,7 @@
             ${
               tab === 'deck'
                 ? `<div class="vc-filter-row">
-                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>${filterUnknown ? '🔍 Đang lọc: Chưa thuộc' : '🔍 Chỉ ôn mẫu chưa thuộc'}</button>
+                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>🔍 Chưa thuộc</button>
                    </div>`
                 : ''
             }

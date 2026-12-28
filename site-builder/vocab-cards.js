@@ -380,7 +380,7 @@
             ${
               mode !== 'quiz'
                 ? `<div class="vc-filter-row">
-                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-vc-filter-toggle>${filterUnknown ? '🔍 Đang lọc: Chưa thuộc' : '🔍 Chỉ ôn từ chưa thuộc'}</button>
+                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-vc-filter-toggle>🔍 Chưa thuộc</button>
                      <button type="button" class="vc-mini-btn" data-vc-shuffle>🔀 Xáo trộn</button>
                    </div>`
                 : ''

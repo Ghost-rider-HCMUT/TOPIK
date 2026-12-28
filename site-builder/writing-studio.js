@@ -518,7 +518,7 @@
               <button type="button" class="vc-mode-btn ${mode === 'wongoji' ? 'active' : ''}" data-wr-mode="wongoji" style="${mode === 'wongoji' ? 'background:var(--violet);border-color:var(--violet);' : ''}">📝 Tập viết Lưới 원고지 + Bắt lỗi (${deck.prompts.length} đề)</button>
               <button type="button" class="vc-mode-btn ${mode === 'wall' ? 'active' : ''}" data-wr-mode="wall" style="${mode === 'wall' ? 'background:var(--violet);border-color:var(--violet);' : ''}">📋 Bảng Công thức 30s</button>
             </div>
-            ${mode === 'cards' ? `<button type="button" class="vc-mini-btn ${onlyUnknown ? 'active' : ''}" data-wr-filter>${onlyUnknown ? '🔍 Đang lọc: Chưa thuộc' : '👁️ Lọc thẻ chưa thuộc'}</button>` : ''}
+            ${mode === 'cards' ? `<button type="button" class="vc-mini-btn ${onlyUnknown ? 'active' : ''}" data-wr-filter>🔍 Chưa thuộc</button>` : ''}
           </div>
 
           <div class="vc-body">${bodyHtml}</div>

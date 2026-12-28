@@ -1633,25 +1633,25 @@
 
       ctrlEl.innerHTML = `
         <div class="ex-arena-group">
-          <span class="ex-arena-label">1. Chọn Cuốn sách (chọn 1 hoặc ghép nhiều cuốn):</span>
+          <span class="ex-arena-label">1. Chọn Cuốn sách:</span>
           <div class="ex-arena-pills">
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">📘 Cuốn 1: Ngữ pháp (72)</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">🗓️ Cuốn 2: Từ vựng 30 Ngày (60)</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">✍️ Cuốn 3: Viết 51–54 (72)</button>
-            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>🔁 Chỉ Sổ Câu Sai (${wsCount})</button>
-            ${!wrongOnly ? `<button type="button" class="ex-mini-btn ${showLessonPicker || selectedLessons.size ? 'active' : ''}" data-arena-toggle-lessons>📑 ${selectedLessons.size ? `Đang lọc ${selectedLessons.size} bài ▾` : 'Chọn bài cụ thể ▾'}</button>` : ''}
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">📘 Ngữ pháp (72)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">🗓️ Từ vựng (60)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">✍️ Viết 51–54 (72)</button>
+            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>🔁 Sổ Câu Sai (${wsCount})</button>
+            <button type="button" class="ex-mini-btn ${!wrongOnly && (showLessonPicker || selectedLessons.size) ? 'active' : ''}" data-arena-toggle-lessons ${wrongOnly ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>📑 Chọn bài (${selectedLessons.size || 'Tất cả'}) ▾</button>
           </div>
         </div>
         ${lessonPickerHtml}
         <div class="ex-arena-group">
-          <span class="ex-arena-label">2. Dạng câu thi TOPIK II:</span>
+          <span class="ex-arena-label">2. Dạng câu TOPIK II:</span>
           <div class="ex-arena-pills">
             <button type="button" class="ex-mini-btn ${selectedType === 'all' ? 'active' : ''}" data-arena-type="all">Tất cả dạng</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c12' ? 'active' : ''}" data-arena-type="c12">Đọc Câu 1–2 (Ngữ pháp/Từ vựng)</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c34' ? 'active' : ''}" data-arena-type="c34">Đọc Câu 3–4 (Đồng nghĩa/Thành ngữ)</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c1618' ? 'active' : ''}" data-arena-type="c1618">Đọc Câu 16–18 (Mạch văn)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c12' ? 'active' : ''}" data-arena-type="c12">Câu 1–2 (Ngữ pháp/Từ vựng)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c34' ? 'active' : ''}" data-arena-type="c34">Câu 3–4 (Đồng nghĩa)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c1618' ? 'active' : ''}" data-arena-type="c1618">Câu 16–18 (Mạch văn)</button>
             <button type="button" class="ex-mini-btn ${selectedType === 'c5152' ? 'active' : ''}" data-arena-type="c5152">Viết Câu 51–52</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c5354' ? 'active' : ''}" data-arena-type="c5354">Viết Câu 53–54 (Biểu đồ &amp; Văn viết)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c5354' ? 'active' : ''}" data-arena-type="c5354">Viết Câu 53–54</button>
           </div>
         </div>
         <div class="ex-arena-group">
@@ -1660,14 +1660,17 @@
             <button type="button" class="ex-mini-btn ${selectedLevel === 'all' ? 'active' : ''}" data-arena-lvl="all">Mọi cấp</button>
             <button type="button" class="ex-mini-btn ${selectedLevel === '34' ? 'active' : ''}" data-arena-lvl="34">Cấp 3–4</button>
             <button type="button" class="ex-mini-btn ${selectedLevel === '56' ? 'active' : ''}" data-arena-lvl="56">Cấp 5–6</button>
-            <span style="width:1px;height:20px;background:var(--border-strong);margin:0 4px;"></span>
+            <span style="width:1px;height:18px;background:var(--border-strong);margin:0 3px;"></span>
             <button type="button" class="ex-mini-btn ${selectedCount === 10 ? 'active' : ''}" data-arena-count="10">10 câu</button>
             <button type="button" class="ex-mini-btn ${selectedCount === 18 ? 'active' : ''}" data-arena-count="18">18 câu</button>
             <button type="button" class="ex-mini-btn ${selectedCount === 30 ? 'active' : ''}" data-arena-count="30">30 câu</button>
             <button type="button" class="ex-mini-btn ${selectedCount === 50 ? 'active' : ''}" data-arena-count="50">50 câu</button>
-            <button type="button" class="ex-mini-btn ${selectedCount === 999 ? 'active' : ''}" data-arena-count="999">Toàn bộ (${pool.length})</button>
+            <button type="button" class="ex-mini-btn ${selectedCount === 999 ? 'active' : ''}" data-arena-count="999">Tất cả (${pool.length})</button>
           </div>
-          <button type="button" class="btn btn-primary" style="margin-left:auto;padding:8px 16px;font-size:13px;" data-arena-launch>🚀 Tạo đề mới (${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)}/${pool.length} câu khớp)</button>
+        </div>
+        <div class="ex-arena-footer">
+          <span class="ex-arena-summary">Đang khớp <strong>${pool.length} câu hỏi</strong> · Mỗi lượt trộn ngẫu nhiên <strong>${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)} câu</strong> &amp; đảo 4 đáp án</span>
+          <button type="button" class="btn btn-primary" style="padding:8px 16px;font-size:13px;" data-arena-launch>🚀 Tạo đề mới ngay</button>
         </div>
       `;
 

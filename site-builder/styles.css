@@ -498,11 +498,12 @@ a:hover {
   border-radius: 10px;
   color: var(--text);
   font-size: 13.2px;
+  font-weight: 500;
   line-height: 1.42;
   text-decoration: none !important;
   margin-bottom: 2px;
   border: 1px solid transparent;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .sidebar-link > span:last-child {
@@ -517,8 +518,8 @@ a:hover {
 .sidebar-link.active {
   background: var(--accent-dim);
   border-color: var(--accent);
-  color: var(--text-strong);
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .lesson-dot {
@@ -623,6 +624,7 @@ a:hover {
   display: block;
   padding: 5px 8px;
   font-size: 12.5px;
+  font-weight: 500;
   line-height: 1.42;
   color: var(--text-muted);
   border-left: 2px solid transparent;
@@ -644,7 +646,7 @@ a:hover {
   color: var(--accent);
   border-left-color: var(--accent);
   background: var(--accent-dim);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Hero / Hub Dashboard */
@@ -783,6 +785,8 @@ a:hover {
   background: var(--emerald-dim);
   border-color: var(--emerald);
   color: var(--emerald) !important;
+  min-width: 232px;
+  flex-shrink: 0;
 }
 
 .btn-success.is-done {
@@ -1687,12 +1691,17 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 .fl-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding: 18px 22px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
+}
+
+.fl-header > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .fl-kicker {
@@ -1944,30 +1953,32 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   flex-shrink: 0;
 }
 
-.fl-hint-pill {
+.fl-hint-pill,
+.fl-reset-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 215px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fl-hint-pill {
   color: var(--text-muted);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 11px;
-  flex-shrink: 0;
 }
 
 .fl-reset-btn {
   background: var(--accent-dim);
   color: var(--accent);
   border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 700;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .fl-reset-btn:hover {
@@ -2161,6 +2172,7 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   color: var(--text);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -2365,6 +2377,11 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 
 .vc-know-btn {
   padding: 8px 15px;
+  min-width: 186px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   border-radius: 10px;
   border: 1.5px solid var(--emerald);
   background: var(--emerald-dim);
@@ -2428,9 +2445,14 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 
 .vc-tile-head {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+
+.vc-tile-head > div {
+  flex-shrink: 0;
 }
 
 .vc-tile-kr {
@@ -3124,7 +3146,7 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 8px 12px;
   padding: 9px 14px;
   margin: 16px 0 -10px;
   background: var(--bg-soft);
@@ -3144,6 +3166,7 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 .recall-label {
   font-weight: 800;
   color: var(--text-strong);
+  white-space: nowrap;
 }
 
 .recall-btns {
@@ -3177,8 +3200,7 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 }
 
 .recall-hint {
-  font-size: 11.5px;
-  color: var(--text-muted);
+  display: none;
 }
 
 td.recall-blur {
@@ -3264,23 +3286,52 @@ body.focus-mode .content-container {
 }
 
 .ex-arena-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
 }
 
 .ex-arena-label {
-  font-size: 12.8px;
+  font-size: 12.6px;
   font-weight: 800;
   color: var(--text-strong);
+  padding-top: 6px;
   white-space: nowrap;
 }
 
 .ex-arena-pills {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 7px;
+}
+
+.ex-arena-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border);
+}
+
+.ex-arena-summary {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 780px) {
+  .ex-arena-group {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ex-arena-label {
+    padding-top: 0;
+  }
 }
 
 .ex-studio {
@@ -3556,7 +3607,7 @@ body.focus-mode .content-container {
   color: var(--text-strong);
   font-family: "Noto Sans KR", var(--font-sans);
   font-size: 14.2px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
   word-break: keep-all;
@@ -3579,7 +3630,7 @@ body.focus-mode .content-container {
   border-color: var(--emerald);
   background: var(--pastel-sage-bg);
   color: var(--emerald);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .ex-opt.is-wrong {
