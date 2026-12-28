@@ -33,7 +33,7 @@
   function speakKoreanGlobal(text, triggerBtn) {
     if (!text) return;
     if (!('speechSynthesis' in window)) {
-      showToast('🔇 Trình duyệt này chưa hỗ trợ đọc giọng nói TTS.');
+      showToast('Trình duyệt hiện tại không hỗ trợ đọc giọng nói tiếng Hàn.');
       return;
     }
     try {
@@ -78,8 +78,8 @@
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f5f2eb' : '#1d1f26');
     if (!themeBtn) return;
-    themeBtn.textContent = isLight ? '🌙' : '🌿';
-    themeBtn.title = isLight ? 'Chuyển sang chế độ Đêm dịu mắt' : 'Chuyển sang chế độ Giấy kem dịu mắt';
+    themeBtn.textContent = isLight ? '◐' : '☀';
+    themeBtn.title = isLight ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng';
   }
   syncThemeIcon();
   if (themeBtn) {
@@ -374,7 +374,7 @@
       if (localPdfPlaceholder) localPdfPlaceholder.style.display = 'none';
       if (localPdfStatus) {
         const mb = (file.size / (1024 * 1024)).toFixed(1);
-        localPdfStatus.textContent = `📕 Đang mở: ${file.name} (${mb} MB) — đọc cục bộ trên máy, không tải lên mạng`;
+        localPdfStatus.textContent = `Đang mở: ${file.name} (${mb} MB) — xử lý trực tiếp trên thiết bị, không tải lên máy chủ`;
       }
     });
   }
@@ -758,54 +758,54 @@
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     closePwaGuide();
-    showToast('<strong>✅ Đã cài biểu tượng App TOPIK Study ra màn hình chính!</strong>');
+    showToast('<strong>Đã cài ứng dụng TOPIK Study ra màn hình chính.</strong>');
   });
 
   const PWA_GUIDES = {
     ios: `
-      <p class="pwa-desc">Trên <strong>iPhone / iPad (trình duyệt Safari)</strong>, làm 3 bước đơn giản:</p>
+      <p class="pwa-desc">Trên <strong>iPhone / iPad (Safari)</strong>, thực hiện 3 bước sau:</p>
       <ol class="pwa-steps">
-        <li><span class="pwa-step-num">1</span><span>Mở trang web này bằng <strong>Safari</strong> (nếu đang mở từ Zalo/Facebook, bấm nút <strong>⋯ → Mở bằng Safari</strong>).</span></li>
-        <li><span class="pwa-step-num">2</span><span>Chạm nút <strong>Chia sẻ (⬆️)</strong> ở thanh dưới màn hình Safari, sau đó cuộn xuống chọn <strong>"Thêm vào MH chính"</strong> <em>(Add to Home Screen)</em>.</span></li>
-        <li><span class="pwa-step-num">3</span><span>Bấm <strong>"Thêm" (Add)</strong> ở góc trên phải → Icon <strong>TOPIK Study</strong> sẽ hiện ngoài màn hình chính, mở toàn màn hình như App thật!</span></li>
+        <li><span class="pwa-step-num">1</span><span>Mở trang này bằng <strong>Safari</strong> (nếu đang mở từ Zalo hoặc Facebook, chọn <strong>⋯ → Mở bằng Safari</strong>).</span></li>
+        <li><span class="pwa-step-num">2</span><span>Chạm nút <strong>Chia sẻ (Share)</strong> ở thanh công cụ dưới cùng, sau đó chọn <strong>Thêm vào MH chính</strong> <em>(Add to Home Screen)</em>.</span></li>
+        <li><span class="pwa-step-num">3</span><span>Chọn <strong>Thêm (Add)</strong> ở góc trên bên phải để đặt biểu tượng TOPIK Study ngoài màn hình chính.</span></li>
       </ol>`,
     android: `
-      <p class="pwa-desc">Trên <strong>Android (Google Chrome / Microsoft Edge)</strong>, làm 3 bước nhanh:</p>
+      <p class="pwa-desc">Trên <strong>Android (Chrome / Edge)</strong>, thực hiện 3 bước sau:</p>
       <ol class="pwa-steps">
-        <li><span class="pwa-step-num">1</span><span>Mở trang web bằng trình duyệt <strong>Google Chrome</strong> hoặc <strong>Edge</strong>.</span></li>
-        <li><span class="pwa-step-num">2</span><span>Chạm biểu tượng <strong>⋮ (3 chấm dọc)</strong> ở góc trên bên phải thanh địa chỉ.</span></li>
-        <li><span class="pwa-step-num">3</span><span>Chọn <strong>"Cài đặt ứng dụng"</strong> <em>(Install app)</em> hoặc <strong>"Thêm vào màn hình chính"</strong> → Bấm <strong>Cài đặt</strong> để đưa App ra màn hình chính!</span></li>
+        <li><span class="pwa-step-num">1</span><span>Mở trang web bằng trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong>.</span></li>
+        <li><span class="pwa-step-num">2</span><span>Chạm biểu tượng <strong>⋮</strong> ở góc trên bên phải thanh địa chỉ.</span></li>
+        <li><span class="pwa-step-num">3</span><span>Chọn <strong>Cài đặt ứng dụng</strong> <em>(Install app)</em> hoặc <strong>Thêm vào màn hình chính</strong>, sau đó xác nhận <strong>Cài đặt</strong>.</span></li>
       </ol>`,
     laptop: `
-      <p class="pwa-desc">Trên <strong>Laptop / PC (Windows &amp; macOS)</strong>, cài thành ứng dụng cửa sổ riêng:</p>
+      <p class="pwa-desc">Trên <strong>Laptop / PC (Windows &amp; macOS)</strong>, cài như ứng dụng độc lập:</p>
       <ol class="pwa-steps">
-        <li><span class="pwa-step-num">1</span><span><strong>Chrome / Microsoft Edge:</strong> Nhìn góc phải thanh địa chỉ URL, bấm biểu tượng <strong>Cài đặt (🖥️↓)</strong> → chọn <strong>Cài đặt (Install)</strong>.</span></li>
-        <li><span class="pwa-step-num">2</span><span>Nếu không thấy icon trên thanh URL: bấm menu <strong>⋮</strong> (hoặc <strong>⋯</strong>) → chọn <strong>Truyền, lưu và chia sẻ / Ứng dụng</strong> → <strong>Cài đặt TOPIK Study</strong>.</span></li>
-        <li><span class="pwa-step-num">3</span><span><strong>Safari trên macOS (Sonoma+):</strong> Trên thanh menu trên cùng chọn <strong>Tệp (File)</strong> → <strong>Thêm vào Dock (Add to Dock)</strong> → bấm <strong>Thêm</strong>.</span></li>
+        <li><span class="pwa-step-num">1</span><span><strong>Chrome / Edge:</strong> Bấm biểu tượng <strong>Cài đặt</strong> nằm ở góc phải thanh địa chỉ URL, sau đó chọn <strong>Cài đặt (Install)</strong>.</span></li>
+        <li><span class="pwa-step-num">2</span><span>Nếu không thấy biểu tượng trên thanh URL: mở menu <strong>⋮</strong> (hoặc <strong>⋯</strong>) → <strong>Truyền, lưu và chia sẻ / Ứng dụng</strong> → <strong>Cài đặt TOPIK Study</strong>.</span></li>
+        <li><span class="pwa-step-num">3</span><span><strong>Safari trên macOS:</strong> Trên thanh menu chọn <strong>Tệp (File)</strong> → <strong>Thêm vào Dock (Add to Dock)</strong> → <strong>Thêm</strong>.</span></li>
       </ol>`,
   };
 
   function renderPwaModal() {
     if (!pwaModalBody) return;
     const warnHtml = isInAppBrowser
-      ? `<div class="pwa-inapp-warn">⚠️ Bạn đang mở link bên trong Zalo/Facebook. Hãy bấm <strong>⋯ → Mở bằng ${isIOS ? 'Safari' : 'Chrome'}</strong> trước khi cài App nhé!</div>`
+      ? `<div class="pwa-inapp-warn">Bạn đang mở trang trong trình duyệt tích hợp (Zalo/Facebook). Hãy chọn <strong>⋯ → Mở bằng ${isIOS ? 'Safari' : 'Chrome'}</strong> trước khi cài đặt.</div>`
       : '';
     const oneClickHtml = deferredInstallPrompt && !isStandalone
       ? `<div class="pwa-oneclick-box">
-           <div><strong>⚡ Trình duyệt hỗ trợ cài 1 chạm!</strong><span>Nhấn nút bên phải để cài trực tiếp ngay lập tức.</span></div>
-           <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px;" id="pwaNativeInstallBtn">📲 Cài ngay</button>
+           <div><strong>Trình duyệt hỗ trợ cài trực tiếp</strong><span>Nhấn nút bên phải để thêm biểu tượng ra màn hình chính ngay.</span></div>
+           <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px;" id="pwaNativeInstallBtn">Cài ngay</button>
          </div>`
       : isStandalone
-      ? `<div class="pwa-oneclick-box"><div><strong>✅ Bạn đang mở TOPIK Study ở chế độ App!</strong><span>Có thể xem lại hướng dẫn cài cho các thiết bị khác bên dưới.</span></div></div>`
+      ? `<div class="pwa-oneclick-box"><div><strong>Đang sử dụng chế độ Ứng dụng</strong><span>Bạn có thể xem lại hướng dẫn cài đặt cho thiết bị khác bên dưới.</span></div></div>`
       : '';
 
     pwaModalBody.innerHTML = `
       ${warnHtml}
       ${oneClickHtml}
       <div class="pwa-tabs" role="tablist">
-        <button type="button" class="pwa-tab ${activePwaTab === 'ios' ? 'active' : ''}" data-pwa-tab="ios">🍎 iOS (iPhone/iPad)</button>
-        <button type="button" class="pwa-tab ${activePwaTab === 'android' ? 'active' : ''}" data-pwa-tab="android">🤖 Android</button>
-        <button type="button" class="pwa-tab ${activePwaTab === 'laptop' ? 'active' : ''}" data-pwa-tab="laptop">💻 Laptop / PC</button>
+        <button type="button" class="pwa-tab ${activePwaTab === 'ios' ? 'active' : ''}" data-pwa-tab="ios">iOS (iPhone/iPad)</button>
+        <button type="button" class="pwa-tab ${activePwaTab === 'android' ? 'active' : ''}" data-pwa-tab="android">Android</button>
+        <button type="button" class="pwa-tab ${activePwaTab === 'laptop' ? 'active' : ''}" data-pwa-tab="laptop">Laptop / PC</button>
       </div>
       <div class="pwa-tab-panel">${PWA_GUIDES[activePwaTab]}</div>
     `;
@@ -824,7 +824,7 @@
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
         if (outcome === 'accepted') {
-          showToast('<strong>✅ Đang cài App TOPIK Study ra màn hình chính!</strong>');
+          showToast('<strong>Đang cài đặt ứng dụng TOPIK Study...</strong>');
           closePwaGuide();
         }
         deferredInstallPrompt = null;
@@ -871,8 +871,8 @@
     });
     if (flowToggleBtn) {
       flowToggleBtn.setAttribute('aria-pressed', String(flowEnabled));
-      flowToggleBtn.textContent = flowEnabled ? '✨' : '⏸';
-      flowToggleBtn.title = flowEnabled ? 'Hiệu ứng Flow SVG: Đang BẬT (bấm để tắt)' : 'Hiệu ứng Flow SVG: Đang TẮT (bấm để bật)';
+      flowToggleBtn.textContent = flowEnabled ? '◉' : '○';
+      flowToggleBtn.title = flowEnabled ? 'Chuyển động sơ đồ: Đang bật (nhấn để tắt)' : 'Chuyển động sơ đồ: Đang tắt (nhấn để bật)';
     }
   }
   applySvgFlowMode();
@@ -881,7 +881,7 @@
       flowEnabled = !flowEnabled;
       localStorage.setItem(STORAGE_FLOW, flowEnabled ? 'on' : 'off');
       applySvgFlowMode();
-      showToast(flowEnabled ? '✨ Đã <strong>BẬT</strong> hiệu ứng dòng chảy trên toàn bộ sơ đồ SVG.' : '⏸ Đã <strong>TẠM DỪNG</strong> hiệu ứng động trên sơ đồ SVG.', 3000);
+      showToast(flowEnabled ? 'Đã <strong>bật</strong> chuyển động trên sơ đồ minh họa.' : 'Đã <strong>tạm dừng</strong> chuyển động trên sơ đồ minh họa.', 3000);
     });
   }
 
@@ -938,15 +938,15 @@
   const knownWritingCount = readJson('topik_known_writing_cards_v1', []).length;
   document.querySelectorAll('[data-mastery-vocab]').forEach((el) => {
     const total = el.dataset.total || '600';
-    el.textContent = `🎴 Thuộc ${knownVocabCount}/${total} thẻ`;
+    el.textContent = `Thuộc ${knownVocabCount}/${total} thẻ`;
   });
   document.querySelectorAll('[data-mastery-grammar]').forEach((el) => {
     const total = el.dataset.total || '70';
-    el.textContent = `🃏 Thuộc ${knownGrammarCount}/${total} thẻ`;
+    el.textContent = `Thuộc ${knownGrammarCount}/${total} thẻ`;
   });
   document.querySelectorAll('[data-mastery-writing]').forEach((el) => {
     const total = el.dataset.total || '72';
-    el.textContent = `🃏 Thuộc ${knownWritingCount}/${total} mẫu`;
+    el.textContent = `Thuộc ${knownWritingCount}/${total} mẫu`;
   });
 
   // 20. Auto Active-Recall Table Enhancer (Deferred via requestIdleCallback + Event Delegation)
@@ -996,13 +996,13 @@
       const bar = document.createElement('div');
       bar.className = 'recall-bar';
       bar.innerHTML = `
-        <span class="recall-label">👁️ Tự kiểm tra bảng này:</span>
+        <span class="recall-label">Tự kiểm tra:</span>
         <div class="recall-btns">
           <button type="button" class="recall-btn active" data-recall="off">Hiện đầy đủ</button>
-          <button type="button" class="recall-btn" data-recall="hide-vi">🙈 Che cột Đáp án/Nghĩa</button>
-          <button type="button" class="recall-btn" data-recall="hide-kr">🙈 Che cột Tiếng Hàn</button>
+          <button type="button" class="recall-btn" data-recall="hide-vi">Che cột nghĩa</button>
+          <button type="button" class="recall-btn" data-recall="hide-kr">Che tiếng Hàn</button>
         </div>
-        <span class="recall-hint">Chạm vào ô mờ để mở đáp án</span>
+        <span class="recall-hint">Chạm vào ô mờ để hiện đáp án</span>
       `;
       wrap.parentNode.insertBefore(bar, wrap);
 

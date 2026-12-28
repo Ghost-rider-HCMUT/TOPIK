@@ -204,11 +204,10 @@
         if (activeList.length === 0) {
           bodyHtml = `
             <div style="text-align:center;padding:32px 16px;">
-              <div style="font-size:40px;margin-bottom:8px;">🎉</div>
-              <strong style="display:block;font-size:17px;color:var(--text-strong);margin-bottom:6px;">Xuất sắc! Bạn đã thuộc 100% thẻ trong bộ lọc hiện tại!</strong>
-              <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px;">Thử ngay Trắc nghiệm 10 câu để kiểm tra phản xạ phòng thi nhé.</p>
+              <strong style="display:block;font-size:17px;color:var(--text-strong);margin-bottom:6px;">Đã thuộc 100% thẻ trong bộ lọc hiện tại</strong>
+              <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px;">Chuyển sang Trắc nghiệm 10 câu để kiểm tra tốc độ phản xạ.</p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" data-vc-mode="quiz">⚡ Trắc nghiệm 10 câu</button>
+                <button type="button" class="btn btn-primary" data-vc-mode="quiz">Trắc nghiệm 10 câu</button>
                 <button type="button" class="btn btn-secondary" data-vc-filter-off>Xem lại tất cả thẻ</button>
               </div>
             </div>`;
@@ -228,7 +227,7 @@
                       <div class="vc-kr-word">${escapeHtml(card.kr)}</div>
                       <span class="vc-hanja-hint">${escapeHtml(card.hanja)}</span>
                     </div>
-                    <div class="vc-flip-hint">👆 Chạm thẻ (hoặc nhấn <code>Space</code>) để lật · <code>←</code>/<code>→</code> chuyển thẻ</div>
+                    <div class="vc-flip-hint">Chạm thẻ hoặc nhấn <code>Space</code> để lật · <code>←</code>/<code>→</code> chuyển thẻ</div>
                   </div>
 
                   <div class="vc-face vc-face-back">
@@ -256,8 +255,8 @@
                   <button type="button" class="vc-mini-btn" data-vc-next>Sau →</button>
                 </div>
                 <div class="vc-nav-group">
-                  <button type="button" class="vc-review-btn" data-vc-mark="review">📌 Ôn lại sau</button>
-                  <button type="button" class="vc-know-btn ${isKnown ? 'is-known' : ''}" data-vc-mark="known">${isKnown ? '✓ Đã thuộc từ này' : '✅ Đánh dấu đã thuộc'}</button>
+                  <button type="button" class="vc-review-btn" data-vc-mark="review">Ôn lại sau</button>
+                  <button type="button" class="vc-know-btn ${isKnown ? 'is-known' : ''}" data-vc-mark="known">${isKnown ? '✓ Đã thuộc từ này' : '○ Đánh dấu đã thuộc'}</button>
                 </div>
               </div>
             </div>`;
@@ -266,7 +265,7 @@
         const list = activeList.length ? activeList : getPoolForDay();
         bodyHtml = `
           <p style="margin:0 0 14px;font-size:13.2px;color:var(--text-muted);">
-            💡 Đang hiển thị <strong>${list.length} thẻ từ vựng</strong> — bấm vào thẻ để mở câu ví dụ, bấm <strong>🔊</strong> nghe phát âm hoặc <strong>○/✓</strong> để đánh dấu thuộc.
+            Đang hiển thị <strong>${list.length} thẻ từ vựng</strong> — bấm vào thẻ để mở câu ví dụ, bấm <strong>🔊</strong> để nghe phát âm hoặc <strong>○/✓</strong> để đánh dấu đã thuộc.
           </p>
           <div class="vc-wall-grid">
             ${list
@@ -300,12 +299,11 @@
           const pct = Math.round((quizScore / quizList.length) * 100);
           bodyHtml = `
             <div class="vc-quiz-box" style="text-align:center;padding:24px 10px;">
-              <div style="font-size:44px;margin-bottom:8px;">${pct >= 80 ? '🏆' : '💪'}</div>
               <strong style="display:block;font-size:20px;color:var(--text-strong);margin-bottom:6px;">Kết quả: ${quizScore} / ${quizList.length} câu đúng (${pct}%)</strong>
-              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Phản xạ từ vựng rất chắc! Bạn có thể chọn Day tiếp theo hoặc làm thêm lượt mới.' : 'Lọc các từ chưa thuộc ở Thẻ 3D ôn lại 2 phút rồi kiểm tra lại nhé!'}</p>
+              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Tỷ lệ chính xác tốt. Bạn có thể chuyển sang ngày tiếp theo hoặc làm thêm lượt mới.' : 'Lọc các từ chưa thuộc ở mục Thẻ lật để ôn lại trước khi kiểm tra lại.'}</p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" data-vc-quiz-restart>🔄 Luyện 10 câu mới</button>
-                <button type="button" class="btn btn-secondary" data-vc-mode="deck">🎴 Quay lại Thẻ lật 3D</button>
+                <button type="button" class="btn btn-primary" data-vc-quiz-restart>↺ Luyện 10 câu mới</button>
+                <button type="button" class="btn btn-secondary" data-vc-mode="deck">Quay lại Thẻ lật</button>
               </div>
             </div>`;
         } else {
@@ -350,7 +348,7 @@
 
       const dayChipsHtml = dayGroups.length > 1
         ? `<div class="vc-filter-row" style="padding:8px 20px;background:var(--bg-card);border-bottom:1px solid var(--border);">
-             <span style="font-size:12px;font-weight:800;color:var(--text-muted);margin-right:4px;">📅 Chọn ngày:</span>
+             <span style="font-size:12px;font-weight:700;color:var(--text-muted);margin-right:4px;">Chọn ngày:</span>
              <button type="button" class="vc-mini-btn ${activeDay === 'ALL' ? 'active' : ''}" data-vc-day="ALL">Tất cả (${baseCards.length} từ)</button>
              ${dayGroups
                .map((dg) => {
@@ -365,23 +363,23 @@
         <div class="vc-studio">
           <div class="vc-top">
             <div>
-              <div class="vc-kicker">✨ THẺ HỌC TỪ VỰNG TƯƠNG TÁC · ĐỒNG BỘ 100% BẢNG TỪ 3 NGÀY</div>
-              <h3 class="vc-heading">Flashcards 3D &amp; Luyện Phản xạ (${baseCards.length} từ cốt lõi)</h3>
+              <div class="vc-kicker">THẺ TỪ VỰNG TƯƠNG TÁC · ĐỒNG BỘ BẢNG TỪ 3 NGÀY</div>
+              <h3 class="vc-heading">Flashcards &amp; Kiểm tra từ vựng (${baseCards.length} từ)</h3>
             </div>
             <span class="vc-mastery-pill">✓ Đã thuộc ${knownCount}/${baseCards.length} từ</span>
           </div>
 
           <div class="vc-mode-tabs">
             <div class="vc-tabs-left">
-              <button type="button" class="vc-mode-btn ${mode === 'deck' ? 'active' : ''}" data-vc-mode="deck">🎴 Thẻ lật 3D</button>
-              <button type="button" class="vc-mode-btn ${mode === 'wall' ? 'active' : ''}" data-vc-mode="wall">🗂️ Lưới thẻ màu</button>
-              <button type="button" class="vc-mode-btn ${mode === 'quiz' ? 'active' : ''}" data-vc-mode="quiz">⚡ Trắc nghiệm 10 câu</button>
+              <button type="button" class="vc-mode-btn ${mode === 'deck' ? 'active' : ''}" data-vc-mode="deck">Thẻ lật 3D</button>
+              <button type="button" class="vc-mode-btn ${mode === 'wall' ? 'active' : ''}" data-vc-mode="wall">Lưới thẻ từ</button>
+              <button type="button" class="vc-mode-btn ${mode === 'quiz' ? 'active' : ''}" data-vc-mode="quiz">Trắc nghiệm 10 câu</button>
             </div>
             ${
               mode !== 'quiz'
                 ? `<div class="vc-filter-row">
-                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-vc-filter-toggle>🔍 Chưa thuộc</button>
-                     <button type="button" class="vc-mini-btn" data-vc-shuffle>🔀 Xáo trộn</button>
+                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-vc-filter-toggle>Chưa thuộc</button>
+                     <button type="button" class="vc-mini-btn" data-vc-shuffle>Xáo trộn</button>
                    </div>`
                 : ''
             }

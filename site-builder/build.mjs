@@ -316,18 +316,18 @@ const WRITING_STAGES = [
 ];
 
 const WRITING_META = [
-  { num: 1, id: 'writing-01', qTag: 'CÂU 51 · DẠNG 1–5', file: 'bai-01-cau-51-nen-tang-va-5-dang-cong-vu.md', shortTitle: 'Câu 51: Nền tảng & 5 Dạng Công vụ – Thông báo', summary: '3 luật dấu câu ( ). ( )? ( ), kính ngữ -습니다/-습니까? và công thức cho Thông báo, Hỏi đáp, Cấm đoán, Xin lượng thứ, Thay đổi/Hủy.' },
-  { num: 2, id: 'writing-02', qTag: 'CÂU 51 · DẠNG 6–10', file: 'bai-02-cau-51-5-dang-ung-xu-va-de-du-doan.md', shortTitle: 'Câu 51: 5 Dạng Ứng xử Lịch sự & Đề Dự đoán', summary: 'Công thức mềm mại cho Nhờ vả, Từ chối khéo, Mời/Chúc mừng, Cảm ơn/Xin lỗi, Kiến nghị + 3 đề thực chiến giải chi tiết.' },
-  { num: 3, id: 'writing-03', qTag: 'CÂU 52 · MÔ HÌNH 1–4', file: 'bai-03-cau-52-nen-tang-va-4-mo-hinh-dau.md', shortTitle: 'Câu 52: Nền tảng Văn viết & 4 Mô hình Diễn dịch', summary: 'Chia chuẩn -는다/ㄴ다/다, khóa đuôi 왜냐하면~기 때문이다 và 4 mô hình Giải thích, Kết luận, Chuyển ngoặt, Ví dụ.' },
-  { num: 4, id: 'writing-04', qTag: 'CÂU 52 · MÔ HÌNH 5–7', file: 'bai-04-cau-52-3-mo-hinh-nang-cao-va-de-du-doan.md', shortTitle: 'Câu 52: 3 Mô hình Trích dẫn – So sánh & Đề Dự đoán', summary: 'Kỹ thuật soi gương đối xứng cho Trích dẫn tục ngữ, Ưu–Nhược điểm, So sánh 2 đối tượng + 3 đề thực chiến Câu 52.' },
-  { num: 5, id: 'writing-05', qTag: 'CÂU 53 · BIỂU ĐỒ', file: 'bai-05-cau-53-luat-wongoji-va-4-dang-bieu-do.md', shortTitle: 'Câu 53: 12 Luật 원고지, Mở bài & 4 Dạng Biểu đồ', summary: 'Quy tắc viết ô vuông 원고지 không mất điểm oan, Mở bài khảo sát và công thức cho 4 dạng biểu đồ xếp hạng & tăng/giảm.' },
-  { num: 6, id: 'writing-06', qTag: 'CÂU 53 · KẾT QUẢ', file: 'bai-06-cau-53-7-mo-dun-ket-qua-khao-sat.md', shortTitle: 'Câu 53: 7 Mô-đun Diễn giải Hộp Thông tin', summary: 'Biến gạch đầu dòng khô thành câu Cấp 5–6 cho 7 loại hộp: Nguyên nhân, Đối sách, Vấn đề/Hiệu quả, Ảnh hưởng, Triển vọng, Ví dụ, Ưu–Nhược.' },
-  { num: 7, id: 'writing-07', qTag: 'CÂU 53 · 300자 FULL', file: 'bai-07-cau-53-8-khuon-vang-300-chu.md', shortTitle: 'Câu 53: 8 Khuôn Vàng Ghép Bài 200–300 Chữ', summary: 'Khung lắp ghép 250–290 chữ cho đủ 8 dạng đề thật (Kỳ 47, 60, 64, 76, 83) + 3 bài mẫu 30/30 điểm phân tích màu từng câu.' },
-  { num: 8, id: 'writing-08', qTag: 'CÂU 54 · 문어체', file: 'bai-08-cau-54-chuyen-doi-van-viet-va-tu-noi.md', shortTitle: 'Câu 54: Chuyển đổi 25 Câu 문어체 & Từ nối Logic', summary: 'Bảng đầy đủ 25 câu chuyển 구어체→문어체 (trang 175 sách gốc) và hệ thống từ nối & từ chỉ thị 6 chức năng ăn trọn 26đ Ngôn ngữ.' },
-  { num: 9, id: 'writing-09', qTag: 'CÂU 54 · ĐOẠN 1–6', file: 'bai-09-cau-54-viet-doan-van-6-dang-dau.md', shortTitle: 'Câu 54: Viết Đoạn 200 Chữ (6 Dạng đầu)', summary: 'Công thức 3 lớp cho 1 đoạn văn & giải pháp 2 tầng (Cá nhân + Xã hội) áp dụng cho Vấn đề, Nguyên nhân, Giải pháp, Ví dụ, Điều kiện, Vai trò.' },
-  { num: 10, id: 'writing-10', qTag: 'CÂU 54 · MỞ & KẾT', file: 'bai-10-cau-54-5-dang-nang-cao-va-mo-ket-bai.md', shortTitle: 'Câu 54: 5 Dạng Đoạn Nâng cao + 4 Kiểu Mở & Kết bài', summary: 'Công thức Tầm quan trọng, Tính cần thiết, Tính 2 mặt, Quan điểm, Tán thành/Phản đối + 4 chiến thuật Mở bài trang 215.' },
-  { num: 11, id: 'writing-11', qTag: 'CÂU 54 · 700자 FULL', file: 'bai-11-cau-54-5-khuon-vang-700-chu.md', shortTitle: 'Câu 54: 5 Khuôn Vàng Nghị luận 600–700 Chữ', summary: 'Bản đồ phân bổ 90+180+180+200=650 chữ cho 5 dạng đề lớn + 2 bài văn mẫu Cấp 6 đề thật Kỳ 47 (Lời khen) & Kỳ 96 (Tập trung).' },
-  { num: 12, id: 'writing-12', qTag: '50 PHÚT · 5 ĐỀ FULL', file: 'bai-12-cau-54-chien-thuat-50-phut-va-5-de-full.md', shortTitle: 'Chiến thuật 50 Phút & 5 Đề Thi Thử Full (51–54)', summary: 'Nhịp độ thép 5+5+10+30 phút, Rubric tự chấm 100 điểm NIIED và 5 bộ đề thi thử trọn bộ Câu 51–54 kèm bài mẫu chi tiết.' },
+  { num: 1, id: 'writing-01', qTag: 'CÂU 51 · DẠNG 1–5', file: 'bai-01-cau-51-nen-tang-va-5-dang-cong-vu.md', shortTitle: 'Nền tảng Câu 51 & 5 Dạng Công vụ', summary: '3 luật dấu câu ( ). ( )? ( ), kính ngữ -습니다/-습니까? và cấu trúc cho Thông báo, Hỏi đáp, Cấm đoán, Xin lượng thứ, Thay đổi/Hủy.' },
+  { num: 2, id: 'writing-02', qTag: 'CÂU 51 · DẠNG 6–10', file: 'bai-02-cau-51-5-dang-ung-xu-va-de-du-doan.md', shortTitle: 'Câu 51 · 5 Dạng Ứng xử & Đề Dự đoán', summary: 'Mẫu câu lịch sự cho Nhờ vả, Từ chối khéo, Mời/Chúc mừng, Cảm ơn/Xin lỗi, Kiến nghị cùng 3 đề luyện giải chi tiết.' },
+  { num: 3, id: 'writing-03', qTag: 'CÂU 52 · MÔ HÌNH 1–4', file: 'bai-03-cau-52-nen-tang-va-4-mo-hinh-dau.md', shortTitle: 'Nền tảng Câu 52 & 4 Mô hình Diễn dịch', summary: 'Chia đuôi văn viết -는다/ㄴ다/다, cặp 왜냐하면~기 때문이다 và 4 mô hình Giải thích, Kết luận, Chuyển ngoặt, Ví dụ.' },
+  { num: 4, id: 'writing-04', qTag: 'CÂU 52 · MÔ HÌNH 5–7', file: 'bai-04-cau-52-3-mo-hinh-nang-cao-va-de-du-doan.md', shortTitle: 'Câu 52 · 3 Mô hình Trích dẫn & So sánh', summary: 'Kỹ thuật đối xứng từ khóa cho Trích dẫn tục ngữ, Ưu–Nhược điểm, So sánh 2 đối tượng cùng 3 đề luyện Câu 52.' },
+  { num: 5, id: 'writing-05', qTag: 'CÂU 53 · BIỂU ĐỒ', file: 'bai-05-cau-53-luat-wongoji-va-4-dang-bieu-do.md', shortTitle: 'Luật 원고지, Mở bài & 4 Dạng Biểu đồ', summary: 'Quy tắc viết giấy ô vuông 원고지, câu Mở bài khảo sát và mẫu câu cho 4 dạng biểu đồ xếp hạng, tăng giảm.' },
+  { num: 6, id: 'writing-06', qTag: 'CÂU 53 · KẾT QUẢ', file: 'bai-06-cau-53-7-mo-dun-ket-qua-khao-sat.md', shortTitle: '7 Dạng Diễn giải Kết quả Khảo sát', summary: 'Mở rộng cụm danh từ đề bài thành câu hoàn chỉnh cho 7 mục: Nguyên nhân, Đối sách, Kết quả, Ảnh hưởng, Triển vọng, Ví dụ, Ưu–Nhược.' },
+  { num: 7, id: 'writing-07', qTag: 'CÂU 53 · 300자', file: 'bai-07-cau-53-8-khuon-vang-300-chu.md', shortTitle: '8 Mẫu Ghép Bài Câu 53 (200–300 Chữ)', summary: 'Cấu trúc hoàn chỉnh 250–290 chữ cho đủ 8 dạng đề thi (Kỳ 47, 60, 64, 76, 83) kèm 3 bài mẫu phân tích từng câu.' },
+  { num: 8, id: 'writing-08', qTag: 'CÂU 54 · 문어체', file: 'bai-08-cau-54-chuyen-doi-van-viet-va-tu-noi.md', shortTitle: '25 Câu Chuyển 문어체 & Từ nối Logic', summary: 'Bảng 25 cặp chuyển 구어체 sang 문어체 (trang 175 sách gốc) và hệ thống từ nối, từ chỉ thị 6 chức năng.' },
+  { num: 9, id: 'writing-09', qTag: 'CÂU 54 · ĐOẠN 1–6', file: 'bai-09-cau-54-viet-doan-van-6-dang-dau.md', shortTitle: 'Viết Đoạn 200 Chữ (6 Dạng đầu)', summary: 'Cấu trúc 3 lớp cho một đoạn văn và giải pháp 2 tầng (Cá nhân + Xã hội) cho Vấn đề, Nguyên nhân, Giải pháp, Ví dụ, Điều kiện, Vai trò.' },
+  { num: 10, id: 'writing-10', qTag: 'CÂU 54 · MỞ & KẾT', file: 'bai-10-cau-54-5-dang-nang-cao-va-mo-ket-bai.md', shortTitle: '5 Dạng Đoạn Nâng cao + Mở & Kết bài', summary: 'Mẫu câu Tầm quan trọng, Tính cần thiết, Tính 2 mặt, Quan điểm, Tán thành/Phản đối cùng 4 cách Mở bài (trang 215).' },
+  { num: 11, id: 'writing-11', qTag: 'CÂU 54 · 700자', file: 'bai-11-cau-54-5-khuon-vang-700-chu.md', shortTitle: '5 Dạng Bài Nghị luận (600–700 Chữ)', summary: 'Phân bổ độ dài 4 đoạn (90+180+180+200) cho 5 dạng đề chính cùng 2 bài mẫu chuẩn đề Kỳ 47 (Lời khen) và Kỳ 96 (Tập trung).' },
+  { num: 12, id: 'writing-12', qTag: '50 PHÚT · 5 ĐỀ', file: 'bai-12-cau-54-chien-thuat-50-phut-va-5-de-full.md', shortTitle: 'Phân bổ 50 Phút & 5 Đề Thi Thử Full', summary: 'Kế hoạch làm bài 5+5+10+30 phút, bảng tự chấm 100 điểm và 5 đề thi thử trọn bộ Câu 51–54 kèm đáp án mẫu.' },
 ];
 
 const WRITING_GLOSSARY_META = {
@@ -603,8 +603,8 @@ function parseMarkdown(mdText, options) {
           out.push(
             `<figure class="diagram-figure mermaid-figure">` +
               `<div class="diagram-toolbar">` +
-                `<span class="diagram-badge">✨ Sơ đồ Tư duy Động #${imgCount}</span>` +
-                `<span style="font-size:12px;color:#94a3b8;">Đồ họa vector tự động</span>` +
+                `<span class="diagram-badge">Sơ đồ minh họa #${imgCount}</span>` +
+                `<span style="font-size:12px;color:var(--text-muted);">Đồ họa vector</span>` +
               `</div>` +
               `<div class="mermaid-stage"><pre class="mermaid">${escapeHtml(codeStr)}</pre></div>` +
             `</figure>`
@@ -625,8 +625,8 @@ function parseMarkdown(mdText, options) {
           firstDetailsInserted = true;
           out.push(
             `<div class="answers-toolbar">` +
-              `<button type="button" class="btn btn-secondary" id="expandAllDetails" style="padding:6px 12px;font-size:12.5px;">📂 Mở tất cả đáp án</button>` +
-              `<button type="button" class="btn btn-secondary" id="collapseAllDetails" style="padding:6px 12px;font-size:12.5px;">📁 Thu gọn tất cả</button>` +
+              `<button type="button" class="btn btn-secondary" id="expandAllDetails" style="padding:6px 12px;font-size:12.5px;">Mở tất cả đáp án</button>` +
+              `<button type="button" class="btn btn-secondary" id="collapseAllDetails" style="padding:6px 12px;font-size:12.5px;">Thu gọn tất cả</button>` +
             `</div>`
           );
         }
@@ -720,8 +720,8 @@ function parseMarkdown(mdText, options) {
         out.push(
           `<figure class="diagram-figure">` +
             `<div class="diagram-toolbar">` +
-              `<span class="diagram-badge">✨ Sơ đồ Tư duy SVG #${imgCount}</span>` +
-              `<button type="button" class="diagram-zoom-btn">🔍 Phóng to toàn màn hình</button>` +
+              `<span class="diagram-badge">Sơ đồ minh họa #${imgCount}</span>` +
+              `<button type="button" class="diagram-zoom-btn">Phóng to</button>` +
             `</div>` +
             `<div class="diagram-stage"><img src="${escapeHtml(src)}" data-anim-src="${escapeHtml(src)}" data-static-src="${escapeHtml(staticSrc)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" /></div>` +
             `<figcaption class="diagram-caption">${escapeHtml(alt)}</figcaption>` +
@@ -844,20 +844,20 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
     navBodyHtml = `
       <div class="sidebar-group">
         <a class="sidebar-link${activeId === 'writing-home' ? ' active' : ''}" href="${rootPrefix}writing/index.html">
-          <span class="lesson-dot">✍️</span>
-          <span>Tổng quan Viết TOPIK (12 Bài)</span>
+          <span class="lesson-dot">≡</span>
+          <span>Tổng quan Viết TOPIK (12 bài)</span>
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
-          <span class="lesson-dot">🎯</span>
-          <span>Phòng Tạo Đề 3 Cuốn (204 câu)</span>
+          <span class="lesson-dot">✓</span>
+          <span>Luyện đề 3 cuốn (204 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'so-tay-viet-topik' ? ' active' : ''}" href="${rootPrefix}writing/${WRITING_GLOSSARY_META.outSlug}">
-          <span class="lesson-dot">📖</span>
-          <span>Sổ tay Công thức &amp; Luật 원고지</span>
+          <span class="lesson-dot">A</span>
+          <span>Sổ tay Công thức &amp; 원고지</span>
         </a>
         <a class="sidebar-link${activeId === 'vocab-reader' ? ' active' : ''}" href="${rootPrefix}vocab/reader.html">
-          <span class="lesson-dot">📕</span>
-          <span>Đọc sách PDF trên máy</span>
+          <span class="lesson-dot">P</span>
+          <span>Mở sách PDF trên máy</span>
         </a>
       </div>
       ${stagesHtml}
@@ -888,20 +888,20 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
     navBodyHtml = `
       <div class="sidebar-group">
         <a class="sidebar-link${activeId === 'vocab-home' ? ' active' : ''}" href="${rootPrefix}vocab/index.html">
-          <span class="lesson-dot">🗓️</span>
-          <span>Tổng quan 30 Ngày (10 Chặng)</span>
+          <span class="lesson-dot">≡</span>
+          <span>Tổng quan 30 Ngày (10 chặng)</span>
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
-          <span class="lesson-dot">🎯</span>
-          <span>Phòng Tạo Đề 3 Cuốn (204 câu)</span>
+          <span class="lesson-dot">✓</span>
+          <span>Luyện đề 3 cuốn (204 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'tu-dien-han-han' ? ' active' : ''}" href="${rootPrefix}vocab/${VOCAB_GLOSSARY_META.outSlug}">
-          <span class="lesson-dot">📖</span>
+          <span class="lesson-dot">A</span>
           <span>Sổ tay Hán-Hàn &amp; Phó từ</span>
         </a>
         <a class="sidebar-link${activeId === 'vocab-reader' ? ' active' : ''}" href="${rootPrefix}vocab/reader.html">
-          <span class="lesson-dot">📕</span>
-          <span>Đọc sách PDF trên máy</span>
+          <span class="lesson-dot">P</span>
+          <span>Mở sách PDF trên máy</span>
         </a>
       </div>
       ${stagesHtml}
@@ -932,7 +932,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
     const docsHtml = DOCS_META.map((d) => {
       const href = `${rootPrefix}docs/${d.outSlug}`;
       const activeCls = activeId === d.id ? ' active' : '';
-      const icon = d.isGlossary ? '📖' : '🗺️';
+      const icon = d.isGlossary ? 'A' : '≡';
       return `
         <a class="sidebar-link${activeCls}" href="${href}">
           <span class="lesson-dot">${icon}</span>
@@ -943,16 +943,16 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
     navBodyHtml = `
       <div class="sidebar-group">
         <a class="sidebar-link${activeId === 'grammar-home' ? ' active' : ''}" href="${rootPrefix}grammar.html">
-          <span class="lesson-dot">🇰🇷</span>
-          <span>Tổng quan Ngữ pháp (12 Bài)</span>
+          <span class="lesson-dot">≡</span>
+          <span>Tổng quan Ngữ pháp (12 bài)</span>
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
-          <span class="lesson-dot">🎯</span>
-          <span>Phòng Tạo Đề 3 Cuốn (204 câu)</span>
+          <span class="lesson-dot">✓</span>
+          <span>Luyện đề 3 cuốn (204 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'vocab-reader' ? ' active' : ''}" href="${rootPrefix}vocab/reader.html">
-          <span class="lesson-dot">📕</span>
-          <span>Đọc sách PDF trên máy</span>
+          <span class="lesson-dot">P</span>
+          <span>Mở sách PDF trên máy</span>
         </a>
       </div>
       ${partsHtml}
@@ -979,9 +979,9 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
         <div class="sidebar-tools-row">
           <button type="button" class="icon-btn" id="fontDecBtn" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A−</button>
           <button type="button" class="icon-btn" id="fontIncBtn" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
-          ${showFlowToggle ? '<button type="button" class="icon-btn" id="flowToggleBtn" title="Bật/Tắt hiệu ứng Flow SVG" aria-label="Bật hoặc tắt hiệu ứng Flow trên sơ đồ SVG" aria-pressed="true">✨</button>' : ''}
+          ${showFlowToggle ? '<button type="button" class="icon-btn" id="flowToggleBtn" title="Bật/Tắt chuyển động sơ đồ" aria-label="Bật hoặc tắt chuyển động trên sơ đồ" aria-pressed="true">◉</button>' : ''}
         </div>
-        <button type="button" class="btn btn-primary" data-pwa-install>📲 Cài App (iOS · Android · PC)</button>
+        <button type="button" class="btn btn-primary" data-pwa-install>Cài ứng dụng</button>
       </div>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -1020,7 +1020,7 @@ function buildPageShell({
   const mobileTocHtml = hasToc
     ? `
       <details class="mobile-toc">
-        <summary><span>📑 Mục lục nhanh (${toc.length} phần)</span><span style="color:var(--accent);font-size:12px;">Bấm để mở ▾</span></summary>
+        <summary><span>Mục lục nhanh (${toc.length} phần)</span><span style="color:var(--accent);font-size:12px;">Mở ▾</span></summary>
         <ul class="mobile-toc-list">
           ${toc
             .map(
@@ -1134,12 +1134,12 @@ function buildPageShell({
     </div>
     <div class="topbar-right">
       <button type="button" class="search-trigger" id="searchTrigger" aria-label="Tìm kiếm">
-        <span>🔍 <span class="search-label">${isLibrary ? 'Tìm ngữ pháp, từ vựng...' : 'Tìm trong sách...'}</span></span>
+        <span style="display:inline-flex;align-items:center;gap:7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="search-label">${isLibrary ? 'Tìm ngữ pháp, từ vựng, viết...' : 'Tìm trong sách...'}</span></span>
         <span class="kbd">Ctrl K</span>
       </button>
       ${topbarRightExtra}
-      ${!isLibrary ? '<button type="button" class="icon-btn" id="focusModeToggle" aria-label="Bật chế độ Đọc tập trung" title="Chế độ Đọc tập trung (ẩn thanh bên)">📖</button>' : ''}
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      ${!isLibrary ? '<button type="button" class="icon-btn" id="focusModeToggle" aria-label="Chế độ đọc tập trung" title="Chế độ đọc tập trung (ẩn thanh bên)">◫</button>' : ''}
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">◐</button>
     </div>
   </header>
 
@@ -1162,7 +1162,7 @@ function buildPageShell({
   <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm">
     <div class="search-modal">
       <div class="search-input-row">
-        <span>🔍</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="globalSearchInput" placeholder="${searchPlaceholder}" autocomplete="off" />
         <span class="kbd">ESC</span>
       </div>
@@ -1447,11 +1447,11 @@ function build() {
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
-          <span class="meta-chip">📘 Bài ${meta.num} / 12</span>
-          <span class="meta-chip">🃏 Thẻ Công thức 3D + 🔊</span>
-          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">🎯 6 câu đề thi thật TOPIK II ↓</a>
-          ${imgCount > 0 ? `<span class="meta-chip">📐 ${imgCount} sơ đồ SVG</span>` : ''}
-          <span class="meta-chip">👁️ Bảng Che nghĩa tự kiểm tra</span>
+          <span class="meta-chip">Bài ${meta.num} / 12</span>
+          <span class="meta-chip">Thẻ công thức 3D</span>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">6 câu đề thi thật ↓</a>
+          ${imgCount > 0 ? `<span class="meta-chip">${imgCount} sơ đồ minh họa</span>` : ''}
+          <span class="meta-chip">Bảng che nghĩa tự ôn</span>
         </div>
       </section>
 
@@ -1540,7 +1540,7 @@ function build() {
     const glossaryBar = doc.isGlossary
       ? `
         <div class="glossary-filter-bar">
-          <span>🔎</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="glossaryFilterInput" placeholder="${escapeHtml(doc.filterPlaceholder || 'Lọc nhanh...')}" autocomplete="off" />
           <span class="glossary-count" id="glossaryFilterCount"></span>
         </div>`
@@ -1556,7 +1556,7 @@ function build() {
             <span>›</span>
             <span>${escapeHtml(doc.badge)}</span>
           </div>
-          <span class="meta-chip">📚 Sổ tay tra cứu</span>
+          <span class="meta-chip">Sổ tay tra cứu</span>
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <p style="margin:0;color:var(--text-muted);font-size:14.5px;">${escapeHtml(doc.desc)}</p>
@@ -1615,10 +1615,10 @@ function build() {
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
-          <span class="meta-chip">🗓️ Chặng ${meta.num} / 10 (${meta.days})</span>
-          <span class="meta-chip">🎴 60 Thẻ 3D (20 từ/ngày) + 🔊</span>
-          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">🎯 6 câu đề thi thật TOPIK II ↓</a>
-          <a class="meta-chip" href="./tu-dien-han-han.html">📖 Sổ tay Hán-Hàn</a>
+          <span class="meta-chip">Chặng ${meta.num} / 10 (${meta.days})</span>
+          <span class="meta-chip">60 thẻ từ (20 từ/ngày)</span>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">6 câu đề thi thật ↓</a>
+          <a class="meta-chip" href="./tu-dien-han-han.html">Sổ tay Hán-Hàn</a>
         </div>
       </section>
 
@@ -1712,13 +1712,13 @@ function build() {
             <span>›</span>
             <span>TRA CỨU NHANH</span>
           </div>
-          <span class="meta-chip">📖 Bảng lọc trực tiếp</span>
+          <span class="meta-chip">Bảng lọc trực tiếp</span>
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <p style="margin:0;color:var(--text-muted);font-size:14.5px;">${escapeHtml(VOCAB_GLOSSARY_META.desc)}</p>
       </section>
       <div class="glossary-filter-bar">
-        <span>🔎</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="glossaryFilterInput" placeholder="${escapeHtml(VOCAB_GLOSSARY_META.filterPlaceholder)}" autocomplete="off" />
         <span class="glossary-count" id="glossaryFilterCount"></span>
       </div>
@@ -1748,39 +1748,34 @@ function build() {
         <div class="breadcrumb">
           <a href="../index.html">Thư viện</a>
           <span>›</span>
-          <a href="./index.html">TOPIK in 30 Days</a>
-          <span>›</span>
-          <span>Trình đọc Sách PDF Cục bộ</span>
+          <span>Mở sách PDF trên máy</span>
         </div>
-        <a class="btn btn-secondary" href="./index.html">← Quay lại Lộ trình 30 Ngày</a>
+        <a class="btn btn-secondary" href="../index.html">← Quay lại Thư viện</a>
       </div>
-      <h1>📕 Trình đọc Sách PDF Cục bộ (Đọc song song ngay trên trình duyệt)</h1>
+      <h1>Mở sách PDF trên máy</h1>
       <p style="margin:0;color:var(--text-muted);font-size:14.5px;">
-        Hai cuốn PDF gốc (<em>Ngữ Pháp Tiếng Hàn Thông Dụng Trung Cấp</em> &amp; <em>TOPIK in 30 Days</em>) có dung lượng lớn nên không đẩy lên GitHub.
-        Bạn có thể bấm nút bên dưới để mở trực tiếp file PDF lưu trên máy tính ngay trong khung đọc này (<strong>100% xử lý cục bộ trên trình duyệt, không tải lên mạng</strong>).
+        Mở trực tiếp 3 cuốn giáo trình PDF đã lưu trên thiết bị của bạn (<em>Ngữ Pháp Tiếng Hàn Thông Dụng Trung Cấp</em>, <em>TOPIK in 30 Days</em> và <em>TOPIK 쓰기의 모든 것</em>) để đối chiếu song song ngay trên trình duyệt. Tài liệu chỉ xử lý cục bộ, không tải lên máy chủ.
       </p>
     </section>
 
     <div class="pdf-reader-shell">
       <div class="pdf-reader-toolbar">
         <div id="localPdfStatus" style="font-size:13.5px;font-weight:600;color:var(--text);">
-          📂 Chưa chọn file PDF nào từ máy
+          Chưa chọn tệp PDF nào
         </div>
         <label class="btn btn-primary" for="localPdfFileInput" style="padding:8px 14px;font-size:13px;cursor:pointer;">
-          📂 Chọn file PDF trên máy (.pdf)
+          Chọn tệp PDF (.pdf)
         </label>
         <input type="file" id="localPdfFileInput" accept="application/pdf" style="display:none;" />
       </div>
       <div id="localPdfPlaceholder" class="pdf-local-placeholder">
-        <div style="font-size:44px;">📚</div>
-        <strong>Chọn 1 trong 2 cuốn sách PDF đã lưu trong máy của bạn</strong>
-        <p style="margin:0;max-width:540px;font-size:13.8px;">
-          Ví dụ: <code>ngu-phap-tieng-han-thong-dung-trung-cap.pdf</code> hoặc <code>topikin30days-resize.pdf</code>.<br/>
-          File được mở thẳng bằng <code>URL.createObjectURL</code> cục bộ — cực nhanh, không tốn băng thông.
+        <strong>Chọn 1 trong 3 cuốn giáo trình PDF trên thiết bị của bạn</strong>
+        <p style="margin:0;max-width:520px;font-size:13.8px;">
+          Hỗ trợ mở trực tiếp giáo trình Ngữ pháp Trung cấp, TOPIK in 30 Days và TOPIK 쓰기의 모든 것 ngay trong khung đọc này mà không cần tải lên mạng.
         </p>
       </div>
       <div class="pdf-frame-wrap" style="display:none;" id="localPdfFrameWrap"></div>
-      <iframe id="localPdfFrame" title="Trình đọc PDF cục bộ" style="display:none;width:100%;height:78vh;min-height:580px;border:none;background:#0b1120;"></iframe>
+      <iframe id="localPdfFrame" title="Trình đọc PDF cục bộ" style="display:none;width:100%;height:78vh;min-height:580px;border:none;background:#1d1f26;"></iframe>
     </div>
   `;
 
@@ -1814,9 +1809,9 @@ function build() {
               <p>${escapeHtml(v.summary)}</p>
             </div>
             <div class="lesson-card-meta">
-              <span>🎴 60 Thẻ 3D + 🔊</span>
-              <span>📅 Lọc từng Day 1–3</span>
-              <span>⚡ Quiz 10 câu</span>
+              <span>60 thẻ từ · phát âm</span>
+              <span>Lọc theo ngày 1–3</span>
+              <span>6 câu đề thi thật</span>
             </div>
           </a>`;
       })
@@ -1837,34 +1832,34 @@ function build() {
 
   const vocabHubHtml = `
     <section class="hero-card">
-      <div class="hero-badge">🗓️ CUỐN 2 · TOPIK IN 30 DAYS (TỪ VỰNG TRUNG CẤP 30 NGÀY CHINH PHỤC TOPIK II)</div>
-      <h1>Lộ trình 30 Ngày Làm chủ Từ vựng TOPIK II</h1>
+      <div class="hero-badge">CUỐN 02 · TOPIK IN 30 DAYS (TỪ VỰNG TRUNG CẤP)</div>
+      <h1>Lộ trình 30 Ngày Từ vựng TOPIK II</h1>
       <p class="hero-lead">
-        Hệ thống hóa trọn bộ <strong>Day 01 → Day 30</strong> thành <strong>10 chặng học theo chủ đề thi thật</strong>, đi kèm <strong>10 Mô phỏng Mạng Từ vựng &amp; Gốc Hán-Hàn (Interactive Labs)</strong>, cụm từ kết hợp (Collocation), bẫy đồng nghĩa/trái nghĩa và bài luyện trắc nghiệm mở/đóng đáp án.
+        Hệ thống hóa trọn bộ <strong>Day 01 → Day 30</strong> thành <strong>10 chặng theo chủ đề đề thi</strong>, kết hợp sơ đồ mạng từ vựng, cụm từ kết hợp (collocation), đồng nghĩa/trái nghĩa và bài tập kiểm tra kèm giải thích chi tiết.
       </p>
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num">600 Từ lõi</div>
-          <div class="stat-label">20 từ/ngày × 30 ngày · full bảng &amp; thẻ 3D</div>
+          <div class="stat-num">600 Từ</div>
+          <div class="stat-label">20 từ/ngày × 30 ngày kèm thẻ lật</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">10 Labs</div>
-          <div class="stat-label">Mô phỏng mạng từ vựng &amp; gốc Hán-Hàn</div>
+          <div class="stat-num">10 Chặng</div>
+          <div class="stat-label">Sơ đồ mạng từ vựng &amp; gốc Hán-Hàn</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">60+ Gốc Hán</div>
-          <div class="stat-label">Sổ tay Hán-Hàn + Phó từ lọc tức thì</div>
+          <div class="stat-label">Sổ tay Hán-Hàn &amp; phó từ lọc nhanh</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">Đọc · Viết</div>
-          <div class="stat-label">Gắn trực tiếp Câu 1–50 &amp; Viết 53–54</div>
+          <div class="stat-num">60 Câu Đề</div>
+          <div class="stat-label">Trắc nghiệm chuẩn Kỳ 35–96</div>
         </div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedVocab[0].outHtmlName}">▶ Bắt đầu Chặng 1 (Day 01–03)</a>
-        <a class="btn btn-secondary" href="../exam.html">🎯 Phòng Tạo Đề 3 Cuốn (204 câu)</a>
-        <a class="btn btn-secondary" href="./tu-dien-han-han.html">📖 Mở Sổ tay Hán-Hàn &amp; Phó từ</a>
-        <a class="btn btn-secondary" href="./reader.html">📕 Mở Trình đọc PDF cục bộ</a>
+        <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedVocab[0].outHtmlName}">Bắt đầu Chặng 1</a>
+        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="./tu-dien-han-han.html">Sổ tay Hán-Hàn &amp; Phó từ</a>
+        <a class="btn btn-secondary" href="./reader.html">Mở sách PDF</a>
       </div>
     </section>
 
@@ -1901,9 +1896,9 @@ function build() {
               <p>${escapeHtml(l.summary)}</p>
             </div>
             <div class="lesson-card-meta">
-              <span>⏱ ~${l.readMin} phút</span>
-              ${l.imgCount > 0 ? `<span>📐 ${l.imgCount} sơ đồ SVG</span>` : '<span>🎬 Live Grammar Lab</span>'}
-              <span>🎯 Quiz + Đáp án</span>
+              <span>~${l.readMin} phút đọc</span>
+              <span>Sơ đồ &amp; Thẻ công thức</span>
+              <span>6 câu đề thi thật</span>
             </div>
           </a>`;
       })
@@ -1938,8 +1933,8 @@ function build() {
 
   const grammarHubHtml = `
     <section class="hero-card">
-      <div class="hero-badge">🇰🇷 CUỐN 1 · NGỮ PHÁP TIẾNG HÀN THÔNG DỤNG TRUNG CẤP (KOREAN GRAMMAR IN USE)</div>
-      <h1>Làm chủ Ngữ pháp Tiếng Hàn Trung cấp (TOPIK II)</h1>
+      <div class="hero-badge">CUỐN 01 · NGỮ PHÁP TIẾNG HÀN THÔNG DỤNG TRUNG CẤP</div>
+      <h1>Ngữ pháp Tiếng Hàn Trung cấp (TOPIK II)</h1>
       <p class="hero-lead">
         Trọn bộ <strong>12 chuyên đề ngữ pháp A–Z</strong> biên soạn theo cấu trúc cuốn <em>Ngữ Pháp Tiếng Hàn Thông Dụng Trung Cấp</em>: giải phẫu cách chia đuôi + bất quy tắc, so sánh sắc thái dễ nhầm, <strong>${copiedSvgs} sơ đồ tư duy SVG phóng to toàn màn hình</strong>, <strong>12 Mô phỏng tương tác</strong> và Từ điển tra cứu 100+ cấu trúc lọc tức thì.
       </p>
@@ -1962,10 +1957,10 @@ function build() {
         </div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="continueLearningBtn" href="./lessons/${enrichedGrammar[0].outHtmlName}">▶ Bắt đầu học Bài 1</a>
-        <a class="btn btn-secondary" href="./exam.html">🎯 Phòng Tạo Đề 3 Cuốn (204 câu)</a>
-        <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">📖 Từ điển 100+ Ngữ pháp</a>
-        <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">⚖️ 25 Cặp Dễ nhầm</a>
+        <a class="btn btn-primary" id="continueLearningBtn" href="./lessons/${enrichedGrammar[0].outHtmlName}">Bắt đầu học Bài 1</a>
+        <a class="btn btn-secondary" href="./exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">Từ điển 100+ Ngữ pháp</a>
+        <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">25 Cặp Dễ nhầm</a>
       </div>
     </section>
 
@@ -2031,10 +2026,10 @@ function build() {
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <div class="lesson-meta-row">
-          <span class="meta-chip">✍️ Bài ${meta.num} / 12 (${meta.qTag})</span>
-          <span class="meta-chip">📝 Lưới 원고지 + Bắt lỗi 구어체</span>
-          <span class="meta-chip">🃏 6 Thẻ Công thức 3D + 🔊</span>
-          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">🎯 6 câu chẩn đoán TOPIK II ↓</a>
+          <span class="meta-chip">Bài ${meta.num} / 12 · ${meta.qTag}</span>
+          <span class="meta-chip">Lưới viết 원고지</span>
+          <span class="meta-chip">6 thẻ công thức</span>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">6 câu kiểm tra ↓</a>
         </div>
       </section>
 
@@ -2130,13 +2125,13 @@ function build() {
             <span>›</span>
             <span>TRA CỨU VIẾT</span>
           </div>
-          <span class="meta-chip">📖 Bảng lọc trực tiếp</span>
+          <span class="meta-chip">Bảng lọc trực tiếp</span>
         </div>
         <h1>${escapeHtml(fullTitle)}</h1>
         <p style="margin:0;color:var(--text-muted);font-size:14.5px;">${escapeHtml(WRITING_GLOSSARY_META.desc)}</p>
       </section>
       <div class="glossary-filter-bar">
-        <span>🔎</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="glossaryFilterInput" placeholder="${escapeHtml(WRITING_GLOSSARY_META.filterPlaceholder)}" autocomplete="off" />
         <span class="glossary-count" id="glossaryFilterCount"></span>
       </div>
@@ -2175,9 +2170,9 @@ function build() {
               <p>${escapeHtml(w.summary)}</p>
             </div>
             <div class="lesson-card-meta">
-              <span>📝 Lưới 원고지 + Linter</span>
-              <span>🃏 6 Thẻ 3D</span>
-              <span>🎯 6 câu đề thật</span>
+              <span>Tập viết giấy 원고지</span>
+              <span>6 thẻ công thức</span>
+              <span>6 câu kiểm tra</span>
             </div>
           </a>`;
       })
@@ -2197,34 +2192,34 @@ function build() {
 
   const writingHubHtml = `
     <section class="hero-card">
-      <div class="hero-badge">✍️ CUỐN 3 · TOPIK 쓰기의 모든 것 (ALL ABOUT KOREAN TOPIK WRITING · 301 TRANG)</div>
-      <h1>Chinh phục Toàn tập Viết TOPIK II (Câu 51 → 54)</h1>
+      <div class="hero-badge">CUỐN 03 · TOPIK 쓰기의 모든 것 (301 TRANG)</div>
+      <h1>Toàn tập Viết TOPIK II (Câu 51 – 54)</h1>
       <p class="hero-lead">
-        Chuyển hóa trọn vẹn <strong>301 trang giáo trình gốc</strong> thành <strong>4 Chặng · 12 Chuyên đề A–Z</strong> với đủ công thức từng bước để tự học không cần search thêm: tích hợp <strong>Lưới giấy ô vuông 원고지 tương tác</strong>, <strong>Bộ bắt lỗi văn nói 구어체 realtime</strong>, <strong>72 Thẻ Công thức 3D</strong>, <strong>72 câu chẩn đoán</strong> và <strong>5 Đề Thi Thử Full 50 phút</strong>.
+        Hệ thống hóa trọn bộ <strong>301 trang giáo trình gốc</strong> thành <strong>4 chặng · 12 chuyên đề</strong> từ Câu 51 đến Câu 54 kèm khung tập viết trên giấy ô vuông <strong>원고지</strong>, tự động kiểm tra lỗi văn nói, 72 thẻ công thức và 5 đề thi thử đầy đủ.
       </p>
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num">12 Bài A–Z</div>
-          <div class="stat-label">Trọn bộ Câu 51 · 52 · 53 · 54 + 5 Đề Full</div>
+          <div class="stat-num">12 Bài</div>
+          <div class="stat-label">Trọn bộ Câu 51, 52, 53, 54 &amp; 5 Đề thử</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">Lưới 원고지</div>
-          <div class="stat-label">Đếm chữ realtime &amp; bắt lỗi văn nói</div>
+          <div class="stat-num">원고지</div>
+          <div class="stat-label">Giấy ô vuông đếm chữ &amp; kiểm tra văn nói</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">72 Thẻ 3D</div>
-          <div class="stat-label">Công thức Câu 51–54 kèm phát âm 🔊</div>
+          <div class="stat-num">72 Mẫu</div>
+          <div class="stat-label">Thẻ công thức viết kèm phát âm</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">72 Câu Đề</div>
-          <div class="stat-label">Chẩn đoán lỗi &amp; 16 đề tập viết Kỳ 35–96</div>
+          <div class="stat-num">72 Câu</div>
+          <div class="stat-label">Trắc nghiệm &amp; 16 đề tập viết Kỳ 35–96</div>
         </div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedWriting[0].outHtmlName}">▶ Bắt đầu Bài 1 (Câu 51)</a>
-        <a class="btn btn-secondary" href="../exam.html">🎯 Phòng Tạo Đề 3 Cuốn (204 câu)</a>
-        <a class="btn btn-secondary" href="./so-tay-viet-topik.html">📖 Sổ tay 100+ Công thức &amp; 원고지</a>
-        <a class="btn btn-secondary" href="../vocab/reader.html">📕 Mở Trình đọc PDF cục bộ</a>
+        <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedWriting[0].outHtmlName}">Bắt đầu Bài 1</a>
+        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="./so-tay-viet-topik.html">Sổ tay Công thức &amp; 원고지</a>
+        <a class="btn btn-secondary" href="../vocab/reader.html">Mở sách PDF</a>
       </div>
     </section>
 
@@ -2248,13 +2243,13 @@ function build() {
   // 5. Unified 3-Book Library Portal Home (index.html)
   const libraryHtml = `
     <header class="portal-header">
-      <div class="portal-eyebrow">🇰🇷 TOPIK II · CẤP 3–6</div>
+      <div class="portal-eyebrow">TOPIK II · CẤP 3–6</div>
       <h1>Chọn sách học để bắt đầu</h1>
       <p>Sách tiếng Hàn TOPIK II</p>
       <div class="portal-quick-bar">
-        <a class="btn btn-primary" href="./exam.html">🎯 Tạo Đề Thi Tùy Biến (204 câu)</a>
-        <button type="button" class="btn btn-secondary" data-pwa-install>📲 Cài App (iOS · Android · Laptop)</button>
-        <a class="btn btn-secondary" href="./vocab/reader.html">📕 Đọc PDF trên máy</a>
+        <a class="btn btn-primary" href="./exam.html">Luyện đề TOPIK II (204 câu)</a>
+        <button type="button" class="btn btn-secondary" data-pwa-install>Cài ứng dụng</button>
+        <a class="btn btn-secondary" href="./vocab/reader.html">Mở sách PDF</a>
       </div>
     </header>
 
@@ -2262,20 +2257,20 @@ function build() {
       <article class="book-card grammar-theme">
         <div class="book-card-body">
           <div class="book-card-header">
-            <span class="book-icon-badge">📘</span>
+            <span class="book-icon-badge">문</span>
             <span class="lesson-num-pill" style="background:var(--emerald-dim);color:var(--emerald);">CUỐN 01 · NGỮ PHÁP</span>
           </div>
           <h2>Ngữ Pháp Tiếng Hàn<br/>Thông Dụng Trung Cấp</h2>
           <p class="book-card-desc">
-            12 chuyên đề A–Z chuẩn <em>Korean Grammar in Use</em>: 7 bất quy tắc, phỏng đoán, tương phản, nguyên nhân, điều kiện, trích dẫn &amp; bị động/sai khiến.
+            12 chuyên đề theo chuẩn <em>Korean Grammar in Use</em>: 7 bất quy tắc, phỏng đoán, tương phản, nguyên nhân, điều kiện, trích dẫn và bị động/sai khiến.
           </p>
         </div>
         <div class="book-card-foot">
           <div class="book-highlights">
-            <span class="meta-chip">📘 12 Bài · 12 SVG</span>
-            <span class="meta-chip" data-mastery-grammar data-total="70">🃏 Thuộc 0/70 thẻ</span>
-            <span class="meta-chip">🎯 72 câu đề thật</span>
-            <span class="meta-chip">📖 100+ Ngữ pháp</span>
+            <span class="meta-chip">12 bài · 12 sơ đồ</span>
+            <span class="meta-chip" data-mastery-grammar data-total="70">Thuộc 0/70 thẻ</span>
+            <span class="meta-chip">72 câu đề thi thật</span>
+            <span class="meta-chip">100+ mẫu ngữ pháp</span>
           </div>
           <div class="book-progress-wrap">
             <div class="sidebar-progress-row" style="margin-bottom:6px;">
@@ -2293,20 +2288,20 @@ function build() {
       <article class="book-card vocab-theme">
         <div class="book-card-body">
           <div class="book-card-header">
-            <span class="book-icon-badge">🗓️</span>
+            <span class="book-icon-badge">어</span>
             <span class="lesson-num-pill" style="background:var(--coral-dim);color:var(--coral);">CUỐN 02 · TỪ VỰNG</span>
           </div>
           <h2>TOPIK in 30 Days<br/>Từ vựng Trung cấp</h2>
           <p class="book-card-desc">
-            Lộ trình tăng tốc 30 ngày (10 chặng chủ đề thi thật): Đời sống, Giáo dục, Kinh tế, Y tế, Môi trường, Văn hóa, AI/SNS, Xã hội &amp; Gốc Hán-Hàn.
+            Lộ trình 30 ngày gồm 10 chặng theo chủ đề thi: Đời sống, Giáo dục, Kinh tế, Y tế, Môi trường, Văn hóa, Công nghệ, Xã hội và Gốc Hán-Hàn.
           </p>
         </div>
         <div class="book-card-foot">
           <div class="book-highlights">
-            <span class="meta-chip">🗓️ 30 Ngày · 600 Từ</span>
-            <span class="meta-chip" data-mastery-vocab data-total="600">🎴 Thuộc 0/600 thẻ</span>
-            <span class="meta-chip">🎯 60 câu đề thật</span>
-            <span class="meta-chip">🔊 Phát âm bản ngữ</span>
+            <span class="meta-chip">30 ngày · 600 từ</span>
+            <span class="meta-chip" data-mastery-vocab data-total="600">Thuộc 0/600 thẻ</span>
+            <span class="meta-chip">60 câu đề thi thật</span>
+            <span class="meta-chip">Phát âm tiếng Hàn</span>
           </div>
           <div class="book-progress-wrap">
             <div class="sidebar-progress-row" style="margin-bottom:6px;">
@@ -2324,20 +2319,20 @@ function build() {
       <article class="book-card writing-theme">
         <div class="book-card-body">
           <div class="book-card-header">
-            <span class="book-icon-badge">✍️</span>
+            <span class="book-icon-badge">쓰</span>
             <span class="lesson-num-pill" style="background:var(--pastel-lavender-bg);color:var(--violet);">CUỐN 03 · VIẾT 51–54</span>
           </div>
           <h2>TOPIK 쓰기의 모든 것<br/>Toàn tập Viết 51–54</h2>
           <p class="book-card-desc">
-            Full 301 trang chia 4 chặng · 12 bài A–Z: 10 dạng Câu 51, 7 mô hình Câu 52, 8 khuôn Câu 53 (300자), 25 câu 문어체 &amp; 5 khuôn Câu 54 (700자).
+            Trọn bộ 301 trang chia 12 bài: 10 dạng Câu 51, 7 mô hình Câu 52, 8 mẫu Câu 53 (300자), 25 câu chuyển văn viết và 5 dạng nghị luận Câu 54 (700자).
           </p>
         </div>
         <div class="book-card-foot">
           <div class="book-highlights">
-            <span class="meta-chip">📝 Lưới 원고지 Live</span>
-            <span class="meta-chip" data-mastery-writing data-total="72">🃏 Thuộc 0/72 mẫu</span>
-            <span class="meta-chip">🎯 72 câu + 16 đề</span>
-            <span class="meta-chip">🚫 Bắt lỗi văn nói</span>
+            <span class="meta-chip">Giấy ô vuông 원고지</span>
+            <span class="meta-chip" data-mastery-writing data-total="72">Thuộc 0/72 mẫu</span>
+            <span class="meta-chip">72 câu + 16 đề viết</span>
+            <span class="meta-chip">Kiểm tra lỗi văn nói</span>
           </div>
           <div class="book-progress-wrap">
             <div class="sidebar-progress-row" style="margin-bottom:6px;">
@@ -2371,62 +2366,62 @@ function build() {
   // 5b. Build Custom Multi-Book TOPIK II Exam Builder Arena + Mastery Playbook (exam.html)
   const examArenaHtml = `
     <section class="hero-card">
-      <div class="hero-badge">🎯 TRÌNH TẠO ĐỀ THI TÙY BIẾN ĐA-SÁCH · 204 CÂU CHUẨN KỲ THI 35 → 96</div>
-      <h1>Phòng Luyện Đề TOPIK II Tùy Biến (Ngữ pháp · Từ vựng · Viết 51–54)</h1>
+      <div class="hero-badge">LUYỆN ĐỀ TOPIK II · KỲ 35 – 96</div>
+      <h1>Luyện đề TOPIK II theo chuyên đề</h1>
       <p class="hero-lead">
-        Tự chọn bất kỳ tổ hợp kiến thức nào từ <strong>cả 3 cuốn sách</strong> (lọc theo <strong>Cuốn sách</strong>, <strong>Bài học cụ thể vừa học</strong>, <strong>Dạng câu Đọc 1–4 / 16–18 / Viết 51–54</strong>, <strong>Cấp độ</strong> và <strong>Sổ Câu Sai</strong>). Chấm điểm chi tiết đa chiều, mổ xẻ 3 bẫy sai và gắn link nhảy thẳng về đúng bài cần ôn lại!
+        Chọn bất kỳ tổ hợp kiến thức nào từ <strong>3 cuốn sách</strong> theo chuyên đề vừa học, dạng câu thi hoặc cấp độ mục tiêu. Hệ thống chấm điểm, phân tích đáp án nhiễu và tự lưu câu sai để ôn lại.
       </p>
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num" id="arenaTotalBank">204 Câu</div>
-          <div class="stat-label">72 Ngữ pháp · 60 Từ vựng · 72 Viết 51–54</div>
+          <div class="stat-num" id="arenaTotalBank">204 câu</div>
+          <div class="stat-label">72 Ngữ pháp · 60 Từ vựng · 72 Viết</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">34 Bài</div>
-          <div class="stat-label">Tự tick ghép bất kỳ chuyên đề nào</div>
+          <div class="stat-num">34 bài</div>
+          <div class="stat-label">Tự chọn ghép theo từng bài học</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="arenaWrongCount">0 câu</div>
-          <div class="stat-label">Sổ Câu Sai đang chờ ôn dứt điểm</div>
+          <div class="stat-label">Sổ câu sai đang chờ ôn lại</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="arenaDoneLessons">0/34 bài</div>
-          <div class="stat-label">Tiến độ luyện đề từng chuyên đề</div>
+          <div class="stat-label">Chuyên đề đã luyện</div>
         </div>
       </div>
     </section>
 
-    <section id="topikFullExamArena" class="ex-arena-shell" aria-label="Trình tạo đề thi tùy biến TOPIK II">
+    <section id="topikFullExamArena" class="ex-arena-shell" aria-label="Bộ lọc luyện đề TOPIK II">
       <div id="arenaCustomControls" class="ex-arena-controls"></div>
       <div id="arenaWidgetMount"></div>
     </section>
 
-    <section class="mastery-playbook" aria-label="Chiến lược học 3 cuốn đạt điểm cao nhất">
+    <section class="mastery-playbook" aria-label="Phương pháp ôn tập hiệu quả">
       <div class="mp-header">
-        <div class="fl-kicker">🧠 PHƯƠNG PHÁP KHOA HỌC · TỐI ƯU HÓA ĐIỂM SỐ TOPIK II (CẤP 3 → 6)</div>
-        <h2>Làm sao kết hợp cả 3 cuốn để học đạt kết quả cao nhất?</h2>
-        <p>Người đạt <strong>TOPIK II Cấp 5–6</strong> luôn áp dụng vòng lặp 4 bước chuẩn sư phạm kết nối <strong>Ngữ pháp + Từ vựng + Viết</strong> ngay trên nền tảng này:</p>
+        <div class="fl-kicker">PHƯƠNG PHÁP ÔN TẬP</div>
+        <h2>Quy trình 4 bước kết hợp 3 cuốn sách</h2>
+        <p>Thứ tự học được sắp xếp theo tiến trình tiếp nhận kiến thức từ hiểu bản chất đến vận dụng vào bài thi Đọc và Viết:</p>
       </div>
       <div class="mp-grid">
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 1 · NẮM 3 RÀNG BUỘC</div>
-          <h3>Học Sắc thái + Ràng buộc thay vì dịch nghĩa</h3>
-          <p>Cùng dịch là <em>"vì"</em>, nhưng <code>-느라고</code> đòi <strong>Động từ + S1=S2 + cấm quá khứ</strong>, còn <code>-는 바람에</code> là biến cố bất ngờ. Xem <strong>Sơ đồ tư duy tĩnh &amp; Thẻ 3D</strong> trước khi làm bài tập.</p>
+          <div class="mp-step">BƯỚC 01</div>
+          <h3>Nắm rõ điều kiện sử dụng thay vì chỉ dịch nghĩa</h3>
+          <p>Cùng nghĩa <em>"vì"</em>, nhưng <code>-느라고</code> chỉ dùng cho động từ, cùng chủ ngữ và không chia quá khứ, còn <code>-는 바람에</code> diễn tả biến cố bất ngờ. Luôn xem kỹ sơ đồ và quy tắc ràng buộc trước khi làm bài.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 2 · ACTIVE RECALL (1–3–7–14)</div>
-          <h3>Gợi nhớ chủ động bằng Thẻ 3D &amp; Bảng Che nghĩa</h3>
-          <p>Bật nút <strong>🙈 Che cột Tiếng Hàn / Đáp án</strong> ngay trên bảng công thức, bảng 600 từ vựng và bảng 25 câu chuyển <code>구어체 → 문어체</code> để biến trí nhớ ngắn hạn thành phản xạ thật.</p>
+          <div class="mp-step">BƯỚC 02</div>
+          <h3>Tự kiểm tra theo chu kỳ 1 – 3 – 7 – 14 ngày</h3>
+          <p>Dùng chức năng <strong>Che cột tiếng Hàn / nghĩa</strong> trên bảng và lật thẻ công thức kèm phát âm để luyện phản xạ nhớ chủ động thay vì chỉ đọc lướt.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 3 · TRỘN ĐỀ ĐA-SÁCH &amp; DIỆT SỔ CÂU SAI</div>
-          <h3>Tự lọc đúng bài vừa học + Mổ xẻ 3 đáp án nhiễu</h3>
-          <p>Sau mỗi tuần học, vào bộ lọc <strong>Chọn bài cụ thể</strong> ở trên để ghép đề hỗn hợp từ cả 3 cuốn. Đọc kỹ <em>Mổ xẻ bẫy đáp án sai</em> và vào <strong>🔁 Chỉ Sổ Câu Sai</strong> cuối tuần cho tới khi về 0 câu.</p>
+          <div class="mp-step">BƯỚC 03</div>
+          <h3>Luyện đề theo bài vừa học và ôn lại câu sai</h3>
+          <p>Cuối tuần dùng bộ lọc <strong>Chọn bài</strong> ghép đề hỗn hợp từ cả 3 cuốn, đọc kỹ phần phân tích đáp án nhiễu và làm lại mục <strong>Sổ câu sai</strong> đến khi hoàn thành hết.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 4 · OUTPUT TRÊN LƯỚI 원고지</div>
-          <h3>Biến Ngữ pháp &amp; Từ vựng thành Bài Viết 300/700 Chữ</h3>
-          <p>Áp dụng ngay ngữ pháp Cuốn 1 (<code>-는 반면에</code>, <code>-(으)로 인해</code>) và từ Hán-Hàn Cuốn 2 vào <strong>Lưới giấy ô vuông 원고지</strong> của Cuốn 3 — bộ Linter sẽ tự bắt sạch lỗi văn nói giúp bạn!</p>
+          <div class="mp-step">BƯỚC 04</div>
+          <h3>Vận dụng viết trực tiếp trên giấy 원고지</h3>
+          <p>Đưa ngữ pháp Cuốn 1 và từ Hán-Hàn Cuốn 2 vào khung tập viết <code>원고지</code> của Cuốn 3 để luyện kiểm soát độ dài 300/700 chữ và loại bỏ hoàn toàn lỗi văn nói.</p>
         </article>
       </div>
     </section>
@@ -2597,7 +2592,7 @@ self.addEventListener('fetch', (event) => {
   console.log(`✅ Built TOPIK II Academy (3 Books: Grammar + Vocab 30 Days + Writing 51–54) into dist/ in ${elapsed}ms`);
   console.log(`   Pages: ${htmlFiles.length} HTML files (Library + Exam Builder + 3 Hubs + 34 Lessons + 5 Docs/Reader)`);
   console.log(`   Assets: ${copiedSvgs} SVG files (${animatedCount} animated flow)`);
-  console.log(`   Search Index: ${searchIndex.length} searchable sections across both books`);
+  console.log(`   Search Index: ${searchIndex.length} searchable sections across 3 books`);
 
   if (brokenImgs.length > 0) {
     console.error('❌ Broken image references found:', brokenImgs);

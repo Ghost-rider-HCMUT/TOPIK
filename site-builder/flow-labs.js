@@ -11,7 +11,7 @@
       scenarios: [
         {
           id: 'b-irreg',
-          label: '🔥 Kịch bản 1: Bất quy tắc ㅂ (돕다 / 춥다 → 도와요 / 추워요)',
+          label: 'Kịch bản 1: Bất quy tắc ㅂ (돕다 / 춥다 → 도와요 / 추워요)',
           nodes: [
             { id: 'stem', x: 100, y: 115, title: 'Gốc từ ㅂ', sub: '춥다 / 돕다', color: 'blue' },
             { id: 'check', x: 315, y: 115, title: 'Gặp Nguyên âm', sub: '-아/어 / -(으)면', color: 'amber' },
@@ -44,7 +44,7 @@
         },
         {
           id: 'reu-irreg',
-          label: '⚡ Kịch bản 2: Bất quy tắc 르 (모르다 / 빠르다 → 몰라요 / 빨라요)',
+          label: 'Kịch bản 2: Bất quy tắc 르 (모르다 / 빠르다 → 몰라요 / 빨라요)',
           nodes: [
             { id: 'stem', x: 100, y: 115, title: 'Gốc từ 르', sub: '모르다 / 부르다', color: 'blue' },
             { id: 'drop', x: 325, y: 115, title: 'Xóa ㅡ', sub: '몰 + ㄹ / 불 + ㄹ', color: 'amber' },
@@ -84,7 +84,7 @@
       scenarios: [
         {
           id: 'guess-scale',
-          label: '🔎 Kịch bản 1: Phân luồng chọn -(으)ㄹ 것 같다 vs -나 보다 vs -(으)ㄹ 모양이다',
+          label: 'Kịch bản 1: Phân luồng chọn -(으)ㄹ 것 같다 vs -나 보다 vs -(으)ㄹ 모양이다',
           nodes: [
             { id: 'ctx', x: 95, y: 115, title: 'Tình huống', sub: 'Thấy trời nhiều mây', color: 'blue' },
             { id: 'evid', x: 325, y: 115, title: 'Có bằng chứng?', sub: 'Mắt thấy / Tai nghe', color: 'amber' },
@@ -125,7 +125,7 @@
       scenarios: [
         {
           id: 'contrast',
-          label: '⚖️ Luồng chọn liên từ Tương phản trong Đọc & Viết TOPIK II',
+          label: 'Luồng chọn liên từ Tương phản trong Đọc & Viết TOPIK II',
           nodes: [
             { id: 'v1', x: 100, y: 115, title: 'Vế 1 (Bối cảnh)', sub: '비가 많이 오다', color: 'blue' },
             { id: 'type', x: 330, y: 115, title: 'Thực tế hay Giả định?', sub: 'Kiểm tra sự thật', color: 'amber' },
@@ -166,7 +166,7 @@
       scenarios: [
         {
           id: 'cause-matrix',
-          label: '🎯 Luồng quyết định 4 mẫu Nguyên nhân kinh điển',
+          label: 'Luồng quyết định 4 mẫu Nguyên nhân kinh điển',
           nodes: [
             { id: 'cause', x: 95, y: 115, title: 'Nguyên nhân', sub: 'Xét kết quả vế 2', color: 'blue' },
             { id: 'good', x: 345, y: 55, title: 'Kết quả TỐT', sub: 'Biết ơn / Tích cực', color: 'emerald' },
@@ -214,7 +214,7 @@
       scenarios: [
         {
           id: 'cond',
-          label: '🔀 Phân biệt 3 cấp độ Điều kiện trong TOPIK II',
+          label: 'Phân biệt 3 cấp độ Điều kiện trong TOPIK II',
           nodes: [
             { id: 'c1', x: 100, y: 115, title: 'Mệnh đề Điều kiện', sub: 'Nếu... thì...', color: 'blue' },
             { id: 'myeon', x: 350, y: 55, title: '-(으)면', sub: 'Điều kiện tự nhiên/chung', color: 'emerald' },
@@ -254,7 +254,7 @@
       scenarios: [
         {
           id: 'purpose',
-          label: '🎯 Quy tắc Vàng chọn đúng Mục đích (S1 = S2 hay S1 ≠ S2)',
+          label: 'Quy tắc chọn đúng Mục đích (S1 = S2 hay S1 ≠ S2)',
           nodes: [
             { id: 's', x: 95, y: 115, title: 'So sánh Chủ ngữ', sub: 'S1 (Mục đích) vs S2', color: 'blue' },
             { id: 'same', x: 355, y: 60, title: 'Cùng chủ ngữ', sub: 'S1 = S2 (Tôi làm để tôi...)', color: 'emerald' },
@@ -308,7 +308,7 @@
               badge: 'BƯỚC 1 / 3 · -다가 (CHƯA HOÀN TẤT H1)',
               headline: '학교에 가다가 친구를 만났어요 (Đang trên đường đi học thì gặp bạn)',
               detail: 'Hành động "đi học" CHƯA tới trường thì hành động 2 xen vào hoặc chuyển đổi. Có thể dùng cùng chủ ngữ cho chuyển đổi.',
-              telemetry: 'TIMELINE: [Đi học 50%] ──⚡──> [Gặp bạn / Quay về] (-다가)',
+              telemetry: 'TIMELINE: [Đi học 50%] ──> [Gặp bạn / Quay về] (-다가)',
             },
             {
               from: 'a1', to: 'end', color: 'violet', label: 'Đã tới trường rồi',
@@ -335,7 +335,7 @@
       scenarios: [
         {
           id: 'compare',
-          label: '📊 Luồng ghép câu So sánh & Xu hướng cho Câu 53 TOPIK II',
+          label: 'Luồng ghép câu So sánh & Xu hướng cho Câu 53 TOPIK II',
           nodes: [
             { id: 'base', x: 100, y: 115, title: 'Mốc so sánh', sub: '2020년 (30%)', color: 'blue' },
             { id: 'prep', x: 335, y: 115, title: '-에 비해(서)', sub: 'So với mốc cũ', color: 'amber' },
@@ -375,7 +375,7 @@
       scenarios: [
         {
           id: 'quote-4',
-          label: '💬 Chuỗi chuyển đổi 4 Loại câu Gián tiếp → Rút gọn Hội thoại',
+          label: 'Chuỗi chuyển đổi 4 Loại câu Gián tiếp → Rút gọn Hội thoại',
           nodes: [
             { id: 'raw', x: 100, y: 115, title: 'Câu nói gốc', sub: '4 loại câu', color: 'blue' },
             { id: 'full', x: 350, y: 115, title: 'Gián tiếp Đầy đủ', sub: '-다고/-냐고/-(으)라고/-자고', color: 'amber' },
@@ -422,7 +422,7 @@
       scenarios: [
         {
           id: 'pass-caus',
-          label: '⚡ Test Tân ngữ (을/를): Phân biệt Bị động vs Sai khiến trong 3 giây',
+          label: 'Kiểm tra Tân ngữ (을/를): Phân biệt Bị động vs Sai khiến',
           nodes: [
             { id: 'verb', x: 95, y: 115, title: 'Động từ có 이/히/리/기', sub: '보이다 / 먹이다 / 안기다', color: 'blue' },
             { id: 'obj', x: 340, y: 115, title: 'Kiểm tra Tân ngữ', sub: 'Có [Danh từ + 을/를]?', color: 'amber' },
@@ -463,7 +463,7 @@
       scenarios: [
         {
           id: 'deon',
-          label: '🎞️ Phân biệt -던 (Đang dở / Lặp lại) vs -았던 (Đã chấm dứt hẳn)',
+          label: 'Phân biệt -던 (Đang dở / Lặp lại) vs -았던 (Đã chấm dứt hẳn)',
           nodes: [
             { id: 'mem', x: 100, y: 115, title: 'Ký ức Quá khứ', sub: '마시다 / 살다', color: 'blue' },
             { id: 'deon', x: 375, y: 60, title: '마시던 커피', sub: 'Cà phê đang uống dở', color: 'amber' },
@@ -503,7 +503,7 @@
       scenarios: [
         {
           id: 'writing-pipeline',
-          label: '✍️ Pipeline Chuẩn hóa Văn viết Học thuật TOPIK II (Câu 53–54)',
+          label: 'Quy trình Chuẩn hóa Văn viết Học thuật TOPIK II (Câu 53–54)',
           nodes: [
             { id: 'spoken', x: 100, y: 115, title: 'Văn nói (구어체)', sub: '많이 늘었어요', color: 'rose' },
             { id: 'vocab', x: 330, y: 115, title: 'Nâng cấp Hán-Hàn', sub: '크게 증가하다', color: 'amber' },
@@ -546,7 +546,7 @@
       scenarios: [
         {
           id: 'v01',
-          label: '🧠 Bản đồ Tính cách & Cảm xúc hay ra thi TOPIK II',
+          label: 'Bản đồ Tính cách & Cảm xúc hay ra thi TOPIK II',
           nodes: [
             { id: 'root', x: 95, y: 115, title: 'Chủ đề Con người', sub: '성격 · 감정', color: 'blue' },
             { id: 'pos', x: 350, y: 60, title: 'Sắc thái Tích cực', sub: '적극적 · 꼼꼼하다', color: 'emerald' },
@@ -586,7 +586,7 @@
       scenarios: [
         {
           id: 'v02',
-          label: '🏠 Chuỗi từ vựng Thuê nhà & Mua sắm Thông minh',
+          label: 'Chuỗi từ vựng Thuê nhà & Mua sắm',
           nodes: [
             { id: 'home', x: 100, y: 115, title: 'Thuê nhà (주거)', sub: '부동산 · 계약', color: 'blue' },
             { id: 'pay', x: 345, y: 115, title: 'Tiền cọc & Phí', sub: '보증금 · 관리비', color: 'amber' },
@@ -626,7 +626,7 @@
       scenarios: [
         {
           id: 'v03',
-          label: '💼 Hành trình Học tập → Tuyển dụng → Văn hóa Công sở',
+          label: 'Hành trình Học tập → Tuyển dụng → Văn hóa Công sở',
           nodes: [
             { id: 'edu', x: 95, y: 115, title: 'Giáo dục (교육)', sub: '전공 · 장학금', color: 'blue' },
             { id: 'job', x: 335, y: 115, title: 'Xin việc (취업)', sub: '이력서 · 면접', color: 'amber' },
@@ -666,7 +666,7 @@
       scenarios: [
         {
           id: 'v04',
-          label: '📈 Mô phỏng Từ vựng Biến động Kinh tế & Đồ thị Câu 53',
+          label: 'Từ vựng Biến động Kinh tế & Đồ thị Câu 53',
           nodes: [
             { id: 'up', x: 100, y: 65, title: 'Tăng (증가)', sub: '급증 · 상승 · 확대', color: 'emerald' },
             { id: 'down', x: 100, y: 165, title: 'Giảm (감소)', sub: '급감 · 하락 · 축소', color: 'rose' },
@@ -706,7 +706,7 @@
       scenarios: [
         {
           id: 'v05',
-          label: '🩺 Chuỗi Y tế: Triệu chứng → Chẩn đoán → Điều trị & Phòng ngừa',
+          label: 'Chuỗi Y tế: Triệu chứng → Chẩn đoán → Điều trị & Phòng ngừa',
           nodes: [
             { id: 'sym', x: 95, y: 115, title: 'Triệu chứng', sub: '증상 · 통증 · 피로', color: 'rose' },
             { id: 'diag', x: 335, y: 115, title: 'Khám & Chẩn đoán', sub: '진료 · 검진 · 처방', color: 'amber' },
@@ -746,7 +746,7 @@
       scenarios: [
         {
           id: 'v06',
-          label: '🌍 Chuỗi Nhân – Quả – Giải pháp Chủ đề Môi trường TOPIK II',
+          label: 'Chuỗi Nhân – Quả – Giải pháp Chủ đề Môi trường TOPIK II',
           nodes: [
             { id: 'cause', x: 95, y: 115, title: 'Nguyên nhân', sub: '온실가스 · 일회용품', color: 'rose' },
             { id: 'impact', x: 335, y: 115, title: 'Hệ quả Khí hậu', sub: '지구 온난화 · 이상 기후', color: 'amber' },
@@ -786,7 +786,7 @@
       scenarios: [
         {
           id: 'v07',
-          label: '🎭 Trục Văn hóa: Truyền thống → Bảo tồn → Sáng tạo Hiện đại',
+          label: 'Trục Văn hóa: Truyền thống → Bảo tồn → Sáng tạo Hiện đại',
           nodes: [
             { id: 'trad', x: 95, y: 115, title: 'Truyền thống', sub: '문화유산 · 풍습', color: 'amber' },
             { id: 'keep', x: 335, y: 115, title: 'Bảo tồn & Kế thừa', sub: '보존 · 계승하다', color: 'emerald' },
@@ -826,7 +826,7 @@
       scenarios: [
         {
           id: 'v08',
-          label: '🤖 Phân tích 2 mặt Công nghệ & Truyền thông (Ưu điểm vs Rủi ro)',
+          label: 'Phân tích 2 mặt Công nghệ & Truyền thông (Ưu điểm vs Rủi ro)',
           nodes: [
             { id: 'tech', x: 95, y: 115, title: 'Công nghệ & SNS', sub: '인공지능 · 디지털', color: 'blue' },
             { id: 'pro', x: 375, y: 60, title: 'Mặt Tích cực (순기능)', sub: '편리성 · 정보 공유', color: 'emerald' },
@@ -866,7 +866,7 @@
       scenarios: [
         {
           id: 'v09',
-          label: '🏛️ Chuỗi Thời sự: Vấn đề Xã hội → Chính sách → Thực thi & Tranh luận',
+          label: 'Chuỗi Thời sự: Vấn đề Xã hội → Chính sách → Thực thi & Tranh luận',
           nodes: [
             { id: 'issue', x: 95, y: 115, title: 'Vấn đề Xã hội', sub: '저출산 · 고령화', color: 'rose' },
             { id: 'pol', x: 340, y: 115, title: 'Chính sách & Luật', sub: '제도 · 법안 · 규제', color: 'amber' },
@@ -906,7 +906,7 @@
       scenarios: [
         {
           id: 'v10',
-          label: '🔑 Kỹ thuật Giải mã Gốc Hán-Hàn (1 Gốc → 6 Từ TOPIK II)',
+          label: 'Kỹ thuật Giải mã Gốc Hán-Hàn (1 Gốc → 6 Từ TOPIK II)',
           nodes: [
             { id: 'hanja', x: 95, y: 115, title: 'Gốc Hán-Hàn', sub: '불(不) · 과(過) · 재(再)', color: 'amber' },
             { id: 'w1', x: 355, y: 55, title: '불(不) = Không', sub: '불만 · 불법 · 불필요', color: 'rose' },
@@ -995,7 +995,7 @@
         steps: [
           { from: 'top', to: 'why', color: 'blue', label: 'Cùng chiều (+)', badge: 'BƯỚC 1 / 3', headline: 'Thấy 왜냐하면 → khóa cuối câu bằng -기 때문이다', detail: '90% từ vựng cần điền đã nằm sẵn ngay trong câu chủ đề phía trước.', telemetry: 'EX: 왜냐하면 체온을 유지해 주기 때문이다.' },
           { from: 'top', to: 'flip', color: 'rose', label: 'Đảo chiều (−)', badge: 'BƯỚC 2 / 3', headline: 'Thấy 그러나 / 하지만 → đảo nghĩa động từ/tính từ câu trước!', detail: 'Ví dụ câu trước là 건강에 좋다 → sau 그러나 điền 오히려 해가 될 수 있다.', telemetry: 'EX: 그러나 지나치게 먹으면 오히려 건강을 해친다.' },
-          { from: 'flip', to: 'out', color: 'emerald', label: 'Chốt -는다/ㄴ다', badge: 'BƯỚC 3 / 3', headline: 'Kiểm tra đuôi văn viết: V(-는다/ㄴ다) · A/있다(-다)', detail: 'Tuyệt đối tránh bẫy 있는다 ❌ hay 크는다 ❌.', telemetry: 'EX: 따라서 정해진 양에 맞게 섭취해야 한다.' },
+          { from: 'flip', to: 'out', color: 'emerald', label: 'Chốt -는다/ㄴ다', badge: 'BƯỚC 3 / 3', headline: 'Kiểm tra đuôi văn viết: V(-는다/ㄴ다) · A/있다(-다)', detail: 'Tuyệt đối tránh bẫy 있는다 (sai) hay 크는다 (sai).', telemetry: 'EX: 따라서 정해진 양에 맞게 섭취해야 한다.' },
         ],
       }],
     },
@@ -1086,7 +1086,7 @@
         steps: [
           { from: 'bad', to: 'f1', color: 'rose', label: 'Lọc đuôi & viết tắt', badge: 'BƯỚC 1 / 3', headline: 'Cấm tuyệt đối: -아/어요, -거든요, -잖아요, -ㅂ시다, 건/게/뭘', detail: 'Luôn viết đầy đủ tiểu từ (을/를, 은/는) và đổi đuôi sang -는다/ㄴ다/다 hoặc -아야/어야 한다.', telemetry: 'FIX: 제일 중요한 건 → 가장 중요한 것은' },
           { from: 'bad', to: 'f2', color: 'blue', label: 'Nâng cấp từ nối', badge: 'BƯỚC 2 / 3', headline: 'Thay 근데 → 그러나 · 진짜 → 매우 · 아까 말했는데 → 앞서 언급했듯이', detail: 'Kết hợp từ chỉ thị 이러한, 이는, 이로 인해 để câu trước dính chặt câu sau.', telemetry: 'FIX: 근데 진짜 많아요 → 그러나 매우 많다' },
-          { from: 'f1', to: 'good', color: 'emerald', label: 'Văn phong học thuật', badge: 'BƯỚC 3 / 3', headline: 'Bỏ xưng hô 여러분/당신 → dùng 우리 / 개인 / 현대인', detail: 'Giữ giọng văn khách quan, chừng mực xuyên suốt cả 650 chữ.', telemetry: 'CHECK: 0 bị động kép (~되어지다 ❌ → ~되다 ✅)' },
+          { from: 'f1', to: 'good', color: 'emerald', label: 'Văn phong học thuật', badge: 'BƯỚC 3 / 3', headline: 'Bỏ xưng hô 여러분/당신 → dùng 우리 / 개인 / 현대인', detail: 'Giữ giọng văn khách quan, chừng mực xuyên suốt cả 650 chữ.', telemetry: 'CHECK: Không dùng bị động kép (~되어지다 → ~되다)' },
         ],
       }],
     },
@@ -1323,7 +1323,7 @@
               </div>
               <p class="fl-note-detail">${s.detail}</p>
               <div class="fl-note-sample">
-                <code>💡 ${s.telemetry}</code>
+                <code>${s.telemetry}</code>
                 ${ttsBtn}
               </div>
             </div>`;
@@ -1332,13 +1332,13 @@
 
       const headerRight = hasFocus
         ? `<button type="button" class="fl-reset-btn" data-fl-reset>✕ Hiện toàn bộ sơ đồ</button>`
-        : `<span class="fl-hint-pill">📌 Nhấn mục 1–${sc.steps.length} để làm nổi nhánh</span>`;
+        : `<span class="fl-hint-pill">Nhấn bước 1–${sc.steps.length} để làm nổi nhánh</span>`;
 
       container.innerHTML = `
         <div class="fl-card">
           <div class="fl-header">
             <div>
-              <div class="fl-kicker">🗺️ SƠ ĐỒ TƯ DUY &amp; GHI CHÚ GIẢI THÍCH</div>
+              <div class="fl-kicker">SƠ ĐỒ CẤU TRÚC &amp; GIẢI THÍCH</div>
               <h3 class="fl-title">${config.title}</h3>
               <p class="fl-sub">${config.subtitle}</p>
             </div>

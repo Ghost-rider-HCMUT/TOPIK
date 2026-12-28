@@ -272,11 +272,10 @@
         if (activeCards.length === 0) {
           bodyHtml = `
             <div style="text-align:center;padding:30px 14px;">
-              <div style="font-size:38px;margin-bottom:8px;">🎉</div>
-              <strong style="display:block;font-size:17px;color:var(--text-strong);margin-bottom:6px;">Bạn đã thuộc toàn bộ ${data.cards.length} mẫu ngữ pháp của bài này!</strong>
-              <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px;">Chuyển ngay sang tab Luyện bẫy TOPIK để kiểm tra phản xạ nhé.</p>
+              <strong style="display:block;font-size:17px;color:var(--text-strong);margin-bottom:6px;">Đã thuộc toàn bộ ${data.cards.length} mẫu ngữ pháp của bài này</strong>
+              <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px;">Chuyển sang phần Luyện bài tập để kiểm tra phản xạ ngữ pháp.</p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" data-gr-tab="drill">⚡ Làm Luyện bẫy TOPIK</button>
+                <button type="button" class="btn btn-primary" data-gr-tab="drill">Làm bài tập nhanh</button>
                 <button type="button" class="btn btn-secondary" data-gr-filter-off>Xem lại đủ ${data.cards.length} thẻ</button>
               </div>
             </div>`;
@@ -287,7 +286,7 @@
           <div class="vc-deck-wrap">
             <div class="vc-scene" id="grFlipScene" title="Chạm vào thẻ hoặc nhấn Space để lật xem quy tắc & ví dụ">
               <div class="vc-card3d ${isFlipped ? 'is-flipped' : ''}">
-                <div class="vc-face vc-face-front" style="background:linear-gradient(155deg, var(--pastel-sage-bg) 0%, var(--bg-card) 58%, var(--pastel-sky-bg) 100%);border-color:var(--pastel-sage-bd);">
+                <div class="vc-face vc-face-front" style="background:var(--bg-card);border-color:var(--pastel-sage-bd);">
                   <div class="vc-face-top">
                     <span class="vc-day-tag" style="color:var(--emerald);">${esc(c.tag)}</span>
                     <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Thẻ ${cardIdx + 1}/${activeCards.length}</span>
@@ -296,12 +295,12 @@
                     <div class="vc-kr-word" style="font-size:30px;">${esc(c.pattern)}</div>
                     <span class="vc-hanja-hint">${esc(c.meaning)}</span>
                   </div>
-                  <div class="vc-flip-hint">👆 Chạm thẻ (hoặc nhấn <code>Space</code>) xem <strong>Quy tắc cấm kỵ</strong> &amp; <strong>Câu mẫu 🔊</strong></div>
+                  <div class="vc-flip-hint">Chạm thẻ hoặc nhấn <code>Space</code> xem <strong>Quy tắc dùng</strong> &amp; <strong>Câu mẫu</strong></div>
                 </div>
 
-                <div class="vc-face vc-face-back" style="background:linear-gradient(155deg, var(--pastel-honey-bg) 0%, var(--bg-card) 60%, var(--pastel-sage-bg) 100%);border-color:var(--pastel-honey-bd);">
+                <div class="vc-face vc-face-back" style="background:var(--bg-card);border-color:var(--pastel-honey-bd);">
                   <div class="vc-face-top">
-                    <span class="vc-day-tag" style="color:var(--amber);">⚡ QUY TẮC VÀNG</span>
+                    <span class="vc-day-tag" style="color:var(--amber);">QUY TẮC TRỌNG TÂM</span>
                     <button type="button" class="vc-tts-btn" data-gr-speak="${esc(c.exKr)}">🔊 Đọc câu mẫu (A)</button>
                   </div>
                   <div>
@@ -323,7 +322,7 @@
                 <button type="button" class="vc-mini-btn" data-gr-next>Sau →</button>
               </div>
               <button type="button" class="vc-know-btn ${isKnown ? 'is-known' : ''}" data-gr-toggle-known="${c.id}">
-                ${isKnown ? '✓ Đã thuộc mẫu này' : '✅ Đánh dấu đã thuộc'}
+                ${isKnown ? '✓ Đã thuộc mẫu này' : '○ Đánh dấu đã thuộc'}
               </button>
             </div>
           </div>`;
@@ -333,12 +332,11 @@
           const pct = Math.round((dScore / data.drills.length) * 100);
           bodyHtml = `
             <div class="vc-quiz-box" style="text-align:center;padding:24px 10px;">
-              <div style="font-size:42px;margin-bottom:8px;">${pct >= 80 ? '🎯' : '📘'}</div>
-              <strong style="display:block;font-size:19px;color:var(--text-strong);margin-bottom:6px;">Kết quả Luyện phản xạ: ${dScore} / ${data.drills.length} (${pct}%)</strong>
-              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Bạn đã nắm chắc bẫy ngữ pháp của bài này rồi!' : 'Đọc lại phần giải thích và thử làm lại 1 lượt để nhớ sâu hơn nhé.'}</p>
+              <strong style="display:block;font-size:19px;color:var(--text-strong);margin-bottom:6px;">Kết quả: ${dScore} / ${data.drills.length} câu đúng (${pct}%)</strong>
+              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Bạn đã nắm vững các quy tắc trọng tâm của bài này.' : 'Xem lại phần giải thích và làm lại một lượt để củng cố.'}</p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" data-gr-drill-reset>🔄 Làm lại bộ câu hỏi</button>
-                <button type="button" class="btn btn-secondary" data-gr-tab="wall">🧩 Xem Bảng tóm tắt 30 giây</button>
+                <button type="button" class="btn btn-primary" data-gr-drill-reset>↺ Làm lại</button>
+                <button type="button" class="btn btn-secondary" data-gr-tab="wall">Xem Bảng tóm tắt</button>
               </div>
             </div>`;
         } else {
@@ -368,8 +366,8 @@
               ${
                 dAnswered
                   ? `<div class="vc-example-box" style="margin-top:14px;">
-                       <div style="font-weight:800;color:${dPicked === item.ans ? 'var(--emerald)' : 'var(--rose)'};margin-bottom:4px;">
-                         ${dPicked === item.ans ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án chuẩn: ' + esc(item.opts[item.ans])}
+                       <div style="font-weight:700;color:${dPicked === item.ans ? 'var(--emerald)' : 'var(--rose)'};margin-bottom:4px;">
+                         ${dPicked === item.ans ? '✓ Chính xác' : '✕ Chưa đúng — Đáp án đúng: ' + esc(item.opts[item.ans])}
                        </div>
                        <div style="font-size:13.5px;color:var(--text);">${esc(item.exp)}</div>
                      </div>
@@ -383,7 +381,7 @@
       } else {
         bodyHtml = `
           <p style="margin:0 0 14px;font-size:13.2px;color:var(--text-muted);">
-            🧩 Ôn nhanh toàn bộ công thức trọng tâm của bài trong 30 giây — bấm <strong>🔊</strong> để nghe đọc câu mẫu.
+            Ôn nhanh toàn bộ công thức trọng tâm của bài — bấm <strong>🔊</strong> để nghe đọc câu mẫu.
           </p>
           <div class="vc-wall-grid">
             ${data.cards
@@ -401,7 +399,7 @@
                       </div>
                       <div class="vc-tile-kr" style="font-size:17.5px;margin-top:6px;">${esc(c.pattern)}</div>
                       <div class="vc-tile-vi" style="margin:3px 0;">${esc(c.meaning)}</div>
-                      <div class="vc-tile-sub" style="margin-top:5px;">⚡ ${esc(c.rule)}</div>
+                      <div class="vc-tile-sub" style="margin-top:5px;">${esc(c.rule)}</div>
                     </div>
                     <div style="margin-top:6px;padding-top:7px;border-top:1px dashed var(--border-strong);font-size:12.4px;">
                       <div class="vc-example-kr">${esc(c.exKr)}</div>
@@ -415,24 +413,24 @@
 
       host.innerHTML = `
         <div class="vc-studio" style="border-top-color:var(--emerald);">
-          <div class="vc-top" style="background:linear-gradient(135deg, var(--pastel-sage-bg), var(--pastel-sky-bg));">
+          <div class="vc-top" style="background:var(--bg-soft);">
             <div>
-              <div class="vc-kicker" style="color:var(--emerald);">🧠 ÔN NHANH &amp; LUYỆN PHẢN XẠ NGỮ PHÁP</div>
-              <h3 class="vc-heading">Thẻ Công thức Lật 3D · Luyện Bẫy TOPIK II · Tóm tắt 30 Giây</h3>
+              <div class="vc-kicker" style="color:var(--emerald);">ÔN TẬP &amp; LUYỆN NGỮ PHÁP</div>
+              <h3 class="vc-heading">Thẻ công thức · Bài tập nhanh · Bảng tóm tắt</h3>
             </div>
             <span class="vc-mastery-pill">✓ Đã thuộc ${knownCount}/${data.cards.length} mẫu</span>
           </div>
 
           <div class="vc-mode-tabs">
             <div class="vc-tabs-left">
-              <button type="button" class="vc-mode-btn ${tab === 'deck' ? 'active' : ''}" style="${tab === 'deck' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="deck">🃏 Thẻ công thức 3D</button>
-              <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">⚡ Luyện bẫy TOPIK (${data.drills.length} câu)</button>
-              <button type="button" class="vc-mode-btn ${tab === 'wall' ? 'active' : ''}" style="${tab === 'wall' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="wall">🧩 Tóm tắt 30 giây</button>
+              <button type="button" class="vc-mode-btn ${tab === 'deck' ? 'active' : ''}" style="${tab === 'deck' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="deck">Thẻ công thức</button>
+              <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">Bài tập nhanh (${data.drills.length} câu)</button>
+              <button type="button" class="vc-mode-btn ${tab === 'wall' ? 'active' : ''}" style="${tab === 'wall' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="wall">Bảng tóm tắt</button>
             </div>
             ${
               tab === 'deck'
                 ? `<div class="vc-filter-row">
-                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>🔍 Chưa thuộc</button>
+                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>Chưa thuộc</button>
                    </div>`
                 : ''
             }

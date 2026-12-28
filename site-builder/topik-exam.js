@@ -505,7 +505,7 @@
       opts: ['훌륭하더라고요', '훌륭하거든요', '훌륭하잖아요', '훌륭할 걸 그랬어요'], ans: 0,
       whyRight: '-더라고요 truyền đạt lại sự việc người nói tự mình trải nghiệm/chứng kiến trực tiếp trong quá khứ ("다녀왔는데").',
       whyWrong: '② -거든요 dùng để giải thích lý do; ③ -잖아요 dùng nhắc điều cả hai cùng biết; ④ hối tiếc.',
-      studyTip: '3 Luật của -더라고요: ① Sự việc đã trực tiếp chứng kiến ② Cấm dùng cho hành động chủ ý của chính mình (내가 먹더라고요 ❌) ③ Dùng cực nhiều trong phần Nghe!'
+      studyTip: '3 luật của -더라고요: ① Sự việc đã trực tiếp chứng kiến ② Cấm dùng cho hành động chủ ý của chính mình (내가 먹더라고요: sai) ③ Dùng nhiều trong phần Nghe.'
     },
     {
       id: 'ex-g11-4', book: 'grammar', lessonId: 'bai-11',
@@ -1106,11 +1106,11 @@
   }
 
   function estimateTopikBand(pct) {
-    if (pct >= 90) return { grade: 'TOPIK II · Cấp 6 (Xuất sắc)', cls: 'band-6', advice: 'Phản xạ đề thi cực tốt! Hãy chuyển sang áp dụng các cấu trúc này vào bài Viết Câu 53–54 để tối đa hóa điểm tổng.' };
-    if (pct >= 75) return { grade: 'TOPIK II · Cấp 5 (Vững chắc)', cls: 'band-5', advice: 'Bạn nắm chắc khung ngữ pháp & từ vựng chuẩn đề thi. Hãy xử lý dứt điểm các câu bẫy sai bên dưới để chạm mốc Cấp 6.' };
-    if (pct >= 60) return { grade: 'TOPIK II · Cấp 4 (Khá tốt)', cls: 'band-4', advice: 'Đủ nền tảng vượt ngưỡng Cấp 4! Cần ôn kỹ mục "Vì sao đáp án nhiễu sai" để tránh bẫy chủ ngữ/thì/văn viết.' };
-    if (pct >= 45) return { grade: 'TOPIK II · Cấp 3 (Đang xây nền)', cls: 'band-3', advice: 'Hãy lật lại Thẻ 3D + Bảng Che nghĩa phía trên trước khi bấm "Làm lại riêng câu sai" để khóa chặt phản xạ.' };
-    return { grade: 'Cần củng cố nền tảng', cls: 'band-low', advice: 'Đừng vội làm tiếp! Hãy đọc kỹ phần Giải thích từng câu bên dưới, ghi nhớ 3 ràng buộc chính rồi bấm làm lại ngay.' };
+    if (pct >= 90) return { grade: 'TOPIK II · Cấp 6 (Xuất sắc)', cls: 'band-6', advice: 'Độ chính xác cao. Bạn có thể áp dụng trực tiếp các cấu trúc này vào bài Viết Câu 53–54 để tối ưu điểm tổng.' };
+    if (pct >= 75) return { grade: 'TOPIK II · Cấp 5 (Vững chắc)', cls: 'band-5', advice: 'Bạn nắm vững khung ngữ pháp và từ vựng cốt lõi. Ôn kỹ các câu làm sai bên dưới để đạt mốc Cấp 6.' };
+    if (pct >= 60) return { grade: 'TOPIK II · Cấp 4 (Khá tốt)', cls: 'band-4', advice: 'Đủ nền tảng vượt ngưỡng Cấp 4. Chú ý phần phân tích đáp án sai để tránh bẫy chủ ngữ, thì và văn viết.' };
+    if (pct >= 45) return { grade: 'TOPIK II · Cấp 3 (Đang xây nền)', cls: 'band-3', advice: 'Ôn lại Thẻ công thức và Bảng che nghĩa phía trên trước khi làm lại riêng các câu sai.' };
+    return { grade: 'Cần củng cố nền tảng', cls: 'band-low', advice: 'Đọc kỹ phần giải thích từng câu bên dưới, ghi nhớ các ràng buộc chính rồi làm lại từ đầu.' };
   }
 
   function renderSpeakableStem(stem) {
@@ -1125,9 +1125,9 @@
   }
 
   const BOOK_LABELS = {
-    grammar: '📘 Cuốn 1: Ngữ pháp Trung cấp',
-    vocab: '🗓️ Cuốn 2: Từ vựng 30 Ngày',
-    writing: '✍️ Cuốn 3: Viết TOPIK II (51–54)',
+    grammar: 'Cuốn 01: Ngữ pháp Trung cấp',
+    vocab: 'Cuốn 02: Từ vựng 30 Ngày',
+    writing: 'Cuốn 03: Viết TOPIK II (51–54)',
   };
 
   const LESSON_CATALOG = [
@@ -1251,7 +1251,7 @@
           .slice(0, 6)
           .map((lid) => {
             const meta = LESSON_MAP.get(lid);
-            return meta ? `<a class="ex-review-chip" href="${rootPath}${meta.url}">📖 Ôn lại: ${escapeHtml(meta.label)} →</a>` : '';
+            return meta ? `<a class="ex-review-chip" href="${rootPath}${meta.url}">Ôn lại: ${escapeHtml(meta.label)} →</a>` : '';
           })
           .join('')}</div>`
       : '';
@@ -1262,7 +1262,7 @@
       <div class="ex-report">
         <div class="ex-report-top">
           <div>
-            <div class="ex-report-kicker">📊 BẢNG KẾT QUẢ CHẨN ĐOÁN CHI TIẾT</div>
+            <div class="ex-report-kicker">BẢNG KẾT QUẢ CHI TIẾT</div>
             <h4 class="ex-report-grade ${band.cls}">${band.grade}</h4>
             <p class="ex-report-advice">${band.advice}</p>
           </div>
@@ -1274,22 +1274,22 @@
 
         <div class="ex-report-grid">
           <div class="ex-report-panel">
-            <div class="ex-panel-title">📈 Phân tích Độ chính xác Đa chiều</div>
+            <div class="ex-panel-title">Phân tích độ chính xác</div>
             ${bookBarsHtml}
             ${breakdownHtml}
           </div>
           <div class="ex-report-panel">
-            <div class="ex-panel-title">🎯 Điểm yếu &amp; Lộ trình Ôn bù Tức thì</div>
+            <div class="ex-panel-title">Điểm cần ôn lại</div>
             ${
               wrongList.length > 0
-                ? `<p class="ex-weak-list"><strong>Cấu trúc / Từ vựng cần khóa chặt lại (${wrongList.length} câu):</strong><br/>${weakPatterns}${wrongList.length > 8 ? ' …' : ''}</p>
+                ? `<p class="ex-weak-list"><strong>Cấu trúc / Từ vựng làm sai (${wrongList.length} câu):</strong><br/>${weakPatterns}${wrongList.length > 8 ? ' …' : ''}</p>
                    ${reviewLinksHtml}
-                   <p class="ex-weak-tip">Hệ thống đã <strong>tự động lưu ${wrongList.length} câu sai</strong> vào <em>Sổ Câu Sai</em>. Đọc phần mổ xẻ bên dưới rồi bấm làm lại ngay!</p>`
-                : `<p class="ex-weak-list">🏆 <strong>Tuyệt đối 100%!</strong> Bạn không dính bất kỳ bẫy TOPIK II nào ở bộ đề này. Hãy chuyển sang viết thử trên lưới <code>원고지</code> hoặc tăng độ khó lên Cấp 5–6!</p>`
+                   <p class="ex-weak-tip">Hệ thống đã <strong>lưu ${wrongList.length} câu sai</strong> vào <em>Sổ Câu Sai</em>. Đọc phần phân tích bên dưới rồi làm lại để củng cố.</p>`
+                : `<p class="ex-weak-list"><strong>Đạt 100% chính xác.</strong> Bạn đã trả lời đúng toàn bộ câu hỏi trong lượt này. Có thể tăng số câu hoặc chọn lọc cấp độ Cấp 5–6.</p>`
             }
             <div class="ex-report-actions">
-              ${wrongList.length > 0 ? `<button type="button" class="btn btn-primary" data-ex-retry-wrong>🔁 Làm lại riêng ${wrongList.length} câu sai</button>` : ''}
-              <button type="button" class="btn btn-secondary" data-ex-retry-all>🔄 Trộn đề làm lại từ đầu</button>
+              ${wrongList.length > 0 ? `<button type="button" class="btn btn-primary" data-ex-retry-wrong>↺ Làm lại ${wrongList.length} câu sai</button>` : ''}
+              <button type="button" class="btn btn-secondary" data-ex-retry-all>Trộn đề làm lại</button>
             </div>
           </div>
         </div>
@@ -1333,7 +1333,7 @@
         if (clockEl) {
           const mm = Math.floor(Math.max(0, remainingSec) / 60);
           const ss = Math.max(0, remainingSec) % 60;
-          clockEl.textContent = `⏱ ${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+          clockEl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
           clockEl.classList.toggle('is-urgent', remainingSec <= 60);
         }
         if (remainingSec <= 0) {
@@ -1375,11 +1375,11 @@
       const total = activeQuestions.length;
       const allAnswered = answeredCount === total && total > 0;
       const bestPill = hist
-        ? `<span class="ex-best-pill">🏆 Kỷ lục: ${hist.bestPct}% (${hist.attempts} lượt)</span>`
-        : `<span class="ex-best-pill">📝 ${total} câu chuẩn đề TOPIK II</span>`;
+        ? `<span class="ex-best-pill">Kỷ lục: ${hist.bestPct}% (${hist.attempts} lượt)</span>`
+        : `<span class="ex-best-pill">${total} câu đề TOPIK II</span>`;
 
       const clockHtml = mode === 'mock' && !submitted
-        ? `<span class="ex-clock" data-exam-clock>⏱ ${String(Math.floor(remainingSec / 60)).padStart(2, '0')}:${String(remainingSec % 60).padStart(2, '0')}</span>`
+        ? `<span class="ex-clock" data-exam-clock>${String(Math.floor(remainingSec / 60)).padStart(2, '0')}:${String(remainingSec % 60).padStart(2, '0')}</span>`
         : '';
 
       const questionsHtml = activeQuestions
@@ -1390,7 +1390,7 @@
           const statusCls = showReview ? (isCorrect ? 'is-ok' : 'is-bad') : '';
           const lessonMeta = LESSON_MAP.get(q.lessonId);
           const lessonLink = isFullArena && lessonMeta
-            ? `<a class="ex-lesson-ref" href="${rootPath}${lessonMeta.url}">📖 ${escapeHtml(lessonMeta.label)} →</a>`
+            ? `<a class="ex-lesson-ref" href="${rootPath}${lessonMeta.url}">${escapeHtml(lessonMeta.label)} →</a>`
             : '';
 
           const optsHtml = q.opts
@@ -1413,13 +1413,13 @@
             ? `
               <div class="ex-explain ${isCorrect ? 'ok' : 'bad'}">
                 <div class="ex-explain-head">
-                  <strong>${isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng — Đáp án chuẩn: ${CIRCLED[q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
+                  <strong>${isCorrect ? '✓ Chính xác' : `✕ Chưa đúng — Đáp án đúng: ${CIRCLED[q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
                   <span class="ex-pattern-tag">Trọng tâm: ${escapeHtml(q.pattern)}</span>
                 </div>
-                <p class="ex-trans"><strong>🇻🇳 Dịch nghĩa câu đề:</strong> ${escapeHtml(q.translation)}</p>
-                <p class="ex-why-right"><strong>💡 Vì sao đáp án này đúng:</strong> ${escapeHtml(q.whyRight)}</p>
-                <p class="ex-why-wrong"><strong>🚫 Mổ xẻ bẫy các đáp án sai:</strong> ${escapeHtml(q.whyWrong)}</p>
-                <div class="ex-study-tip">🧠 <strong>Mẹo ghi nhớ bền vững:</strong> ${escapeHtml(q.studyTip)} ${lessonLink}</div>
+                <p class="ex-trans"><strong>Dịch nghĩa:</strong> ${escapeHtml(q.translation)}</p>
+                <p class="ex-why-right"><strong>Giải thích đáp án đúng:</strong> ${escapeHtml(q.whyRight)}</p>
+                <p class="ex-why-wrong"><strong>Phân tích các đáp án sai:</strong> ${escapeHtml(q.whyWrong)}</p>
+                <div class="ex-study-tip"><strong>Ghi nhớ:</strong> ${escapeHtml(q.studyTip)} ${lessonLink}</div>
               </div>`
             : '';
 
@@ -1442,9 +1442,9 @@
       const submitBar = !submitted
         ? `
           <div class="ex-submit-bar">
-            <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu ${mode === 'practice' ? '· Bấm "Nộp bài & Chẩn đoán" để xem báo cáo phân tích đầy đủ!' : '· Chế độ Thi thật: chấm điểm & mổ xẻ chi tiết sau khi nộp bài.'}</span>
+            <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu ${mode === 'practice' ? '· Bấm Nộp bài để xem bảng thống kê chi tiết.' : '· Chế độ Thi tính giờ: chấm điểm và hiện lời giải sau khi nộp.'}</span>
             <button type="button" class="btn btn-primary" data-ex-submit ${answeredCount === 0 ? 'disabled' : ''}>
-              ${allAnswered ? '📊 Nộp bài & Xem Kết quả Chi tiết' : `📊 Chấm ngay (${answeredCount}/${total} câu)`}
+              ${allAnswered ? 'Nộp bài &amp; xem kết quả' : `Chấm bài (${answeredCount}/${total} câu)`}
             </button>
           </div>`
         : '';
@@ -1453,7 +1453,7 @@
         <div class="ex-studio">
           <div class="ex-header">
             <div>
-              <div class="ex-kicker">🎯 ĐỀ THI THẬT TOPIK II (CHUẨN KỲ THI 35 → 96 · CÓ CHẨN ĐOÁN CHI TIẾT)</div>
+              <div class="ex-kicker">ĐỀ THI TOPIK II · KỲ 35–96</div>
               <h3 class="ex-title">${escapeHtml(title)}</h3>
               <p class="ex-sub">${escapeHtml(subtitle)}</p>
             </div>
@@ -1465,10 +1465,10 @@
 
           <div class="ex-mode-bar">
             <div class="ex-mode-tabs">
-              <button type="button" class="ex-mode-btn ${mode === 'practice' ? 'active' : ''}" data-ex-mode="practice">💡 Luyện từng câu (Xem giải thích ngay)</button>
-              <button type="button" class="ex-mode-btn ${mode === 'mock' ? 'active' : ''}" data-ex-mode="mock">⏱ Thi thật tính giờ (Nộp 1 lần)</button>
+              <button type="button" class="ex-mode-btn ${mode === 'practice' ? 'active' : ''}" data-ex-mode="practice">Luyện từng câu</button>
+              <button type="button" class="ex-mode-btn ${mode === 'mock' ? 'active' : ''}" data-ex-mode="mock">Thi tính giờ</button>
             </div>
-            <button type="button" class="ex-mini-btn" data-ex-shuffle>🔀 Trộn thứ tự câu &amp; đáp án</button>
+            <button type="button" class="ex-mini-btn" data-ex-shuffle>Trộn đề &amp; đáp án</button>
           </div>
 
           ${submitted ? renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) : ''}
@@ -1551,15 +1551,15 @@
     const isVocab = lessonId.startsWith('vocab-');
     const isWriting = lessonId.startsWith('writing-');
     const title = isWriting
-      ? `Luyện Chẩn đoán Viết TOPIK II (${qs.length} câu chuẩn Kỳ 35–96)`
+      ? `Bài tập Viết TOPIK II (${qs.length} câu · Kỳ 35–96)`
       : isVocab
-      ? `Luyện Đề Thi TOPIK II Thực chiến (${qs.length} câu Từ vựng, Đồng nghĩa & Mạch văn)`
-      : `Luyện Đề Thi TOPIK II Thực chiến (${qs.length} câu Đọc 1–4, 16–18 & Viết 51–52)`;
+      ? `Bài tập Từ vựng TOPIK II (${qs.length} câu · Kỳ 35–96)`
+      : `Bài tập Ngữ pháp TOPIK II (${qs.length} câu · Kỳ 35–96)`;
 
     createExamWidget(host, {
       scopeKey: `lesson-${lessonId}`,
       title,
-      subtitle: 'Tự động trộn 4 phương án mỗi lượt — nộp bài để xem chấm điểm chi tiết, mổ xẻ 3 đáp án nhiễu và lưu câu sai tự động.',
+      subtitle: 'Tự động đảo thứ tự 4 phương án mỗi lượt. Nộp bài để xem lời giải chi tiết và lưu lại các câu làm sai.',
       questions: qs,
       isFullArena: false,
     });
@@ -1633,13 +1633,13 @@
 
       ctrlEl.innerHTML = `
         <div class="ex-arena-group">
-          <span class="ex-arena-label">1. Chọn Cuốn sách:</span>
+          <span class="ex-arena-label">1. Chọn sách:</span>
           <div class="ex-arena-pills">
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">📘 Ngữ pháp (72)</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">🗓️ Từ vựng (60)</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">✍️ Viết 51–54 (72)</button>
-            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>🔁 Sổ Câu Sai (${wsCount})</button>
-            <button type="button" class="ex-mini-btn ${!wrongOnly && (showLessonPicker || selectedLessons.size) ? 'active' : ''}" data-arena-toggle-lessons ${wrongOnly ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>📑 Chọn bài (${selectedLessons.size || 'Tất cả'}) ▾</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">Ngữ pháp (72)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">Từ vựng (60)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">Viết 51–54 (72)</button>
+            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>Sổ Câu Sai (${wsCount})</button>
+            <button type="button" class="ex-mini-btn ${!wrongOnly && (showLessonPicker || selectedLessons.size) ? 'active' : ''}" data-arena-toggle-lessons ${wrongOnly ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Chọn bài (${selectedLessons.size || 'Tất cả'}) ▾</button>
           </div>
         </div>
         ${lessonPickerHtml}
@@ -1669,8 +1669,8 @@
           </div>
         </div>
         <div class="ex-arena-footer">
-          <span class="ex-arena-summary">Đang khớp <strong>${pool.length} câu hỏi</strong> · Mỗi lượt trộn ngẫu nhiên <strong>${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)} câu</strong> &amp; đảo 4 đáp án</span>
-          <button type="button" class="btn btn-primary" style="padding:8px 16px;font-size:13px;" data-arena-launch>🚀 Tạo đề mới ngay</button>
+          <span class="ex-arena-summary">Đang khớp <strong>${pool.length} câu hỏi</strong> · Trộn ngẫu nhiên <strong>${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)} câu</strong> và đảo 4 đáp án</span>
+          <button type="button" class="btn btn-primary" style="padding:8px 16px;font-size:13px;" data-arena-launch>Tạo đề mới</button>
         </div>
       `;
 
@@ -1762,9 +1762,8 @@
       if (pool.length === 0) {
         mountEl.innerHTML = `
           <div class="ex-empty-wrong">
-            <div style="font-size:36px;">${wrongOnly ? '🎉' : '🔍'}</div>
-            <strong>${wrongOnly ? 'Sổ Câu Sai đang trống!' : 'Không có câu hỏi nào khớp tổ hợp bộ lọc hiện tại'}</strong>
-            <p>${wrongOnly ? 'Bạn chưa có câu sai nào cần ôn bù (hoặc đã chinh phục lại hết 100%). Bỏ chọn "Chỉ Sổ Câu Sai" để luyện bộ đề 204 câu chuẩn Kỳ 35–96!' : 'Hãy mở rộng thêm Dạng câu, Cấp độ hoặc chọn thêm Cuốn sách ở bộ lọc phía trên nhé.'}</p>
+            <strong>${wrongOnly ? 'Sổ Câu Sai đang trống' : 'Không có câu hỏi nào khớp bộ lọc hiện tại'}</strong>
+            <p>${wrongOnly ? 'Bạn chưa có câu sai nào cần ôn lại. Bỏ chọn "Sổ Câu Sai" để luyện bộ 204 câu chuẩn Kỳ 35–96.' : 'Hãy mở rộng thêm Dạng câu, Cấp độ hoặc chọn thêm Sách ở bộ lọc phía trên.'}</p>
           </div>`;
         return;
       }
@@ -1777,8 +1776,8 @@
 
       activeWidget = createExamWidget(mountEl, {
         scopeKey: `arena-${wrongOnly ? 'wrong' : Array.from(selectedBooks).sort().join('_')}-${selectedType}-${count}`,
-        title: `Đề Tùy biến TOPIK II: ${bookNames} (${count} câu)`,
-        subtitle: 'Trộn ngẫu nhiên câu hỏi & 4 phương án theo đúng tổ hợp bạn chọn. Nộp bài để nhận báo cáo chẩn đoán đa-sách + link quay lại bài học bị yếu.',
+        title: `Đề luyện tập TOPIK II: ${bookNames} (${count} câu)`,
+        subtitle: 'Trộn ngẫu nhiên câu hỏi và 4 phương án theo bộ lọc đã chọn. Nộp bài để xem phân tích độ chính xác và liên kết về bài học tương ứng.',
         questions: picked,
         isFullArena: !wrongOnly,
         onRefreshCounts: () => { updateCounters(); renderControls(); },

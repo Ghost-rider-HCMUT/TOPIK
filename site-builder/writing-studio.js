@@ -59,7 +59,7 @@
     'writing-03': {
       isFormal51: false,
       cards: [
-        { id: 'w03-1', tag: 'ĐUÔI VĂN VIẾT 52', front: 'Chia đuôi hiện tại cho Động từ & Tính từ', formula: 'V: -는다/-ㄴ다 (ㄹ탈락) · A / 있다: -다', note: 'CẤM viết 있는다 ❌ hay 크는다 ❌! Phải là 있다, 크다, 만든다.', exKr: '작은 습관이 쌓여 큰 변화를 만든다.', exVi: 'Thói quen nhỏ tích tụ tạo nên thay đổi lớn.', tone: 'lav' },
+        { id: 'w03-1', tag: 'ĐUÔI VĂN VIẾT 52', front: 'Chia đuôi hiện tại cho Động từ & Tính từ', formula: 'V: -는다/-ㄴ다 (ㄹ탈락) · A / 있다: -다', note: 'Không viết 있는다 hay 크는다; viết đúng là 있다, 크다, 만든다.', exKr: '작은 습관이 쌓여 큰 변화를 만든다.', exVi: 'Thói quen nhỏ tích tụ tạo nên thay đổi lớn.', tone: 'lav' },
         { id: 'w03-2', tag: 'GIẢI THÍCH LÝ DO', front: 'Khi đầu câu có 왜냐하면 / 그 이유는', formula: 'V/A-기 때문이다 / N 때문이다', note: 'Bắt buộc khóa đuôi -기 때문이다 khi đầu câu có 왜냐하면!', exKr: '왜냐하면 따뜻한 물이 목을 보호해 주기 때문이다.', exVi: 'Bởi vì nước ấm giúp bảo vệ cổ họng.', tone: 'sky' },
         { id: 'w03-3', tag: 'CHUYỂN NGOẶT NGƯỢC', front: 'Sau 그러나 / 하지만 / 반면에', formula: '오히려 [Đảo nghĩa vế trước] + V-(으)ㄹ 수 있다', note: 'Thấy 그러나 → kiểm tra ngay từ trái nghĩa của câu liền trước.', exKr: '그러나 지나치게 많이 먹으면 오히려 건강을 해칠 수 있다.', exVi: 'Tuy nhiên nếu ăn quá mức thì ngược lại có thể hại sức khỏe.', tone: 'peach' },
         { id: 'w03-4', tag: 'KHUYNH HƯỚNG', front: 'Diễn tả xu hướng chung của con người', formula: 'V-는 경향이 있다 / V-기 쉽다', note: 'Rất hay gặp trong đoạn tâm lý học Câu 52.', exKr: '사람들은 비싼 물건이 더 좋을 것이라고 생각하기 쉽다.', exVi: 'Con người dễ nghĩ rằng đồ đắt sẽ tốt hơn.', tone: 'honey' },
@@ -384,11 +384,11 @@
 
       const warnings = lintText(val, deck.isFormal51);
       if (warnings.length) {
-        lintEl.innerHTML = `<div class="wg-lint warn"><strong>⚠️ Cảnh báo lỗi văn phong (${warnings.length}):</strong><ul>${warnings.map((w) => `<li>${w}</li>`).join('')}</ul></div>`;
+        lintEl.innerHTML = `<div class="wg-lint warn"><strong>Cảnh báo lỗi văn phong (${warnings.length}):</strong><ul>${warnings.map((w) => `<li>${w}</li>`).join('')}</ul></div>`;
       } else if (charCount >= 15) {
-        lintEl.innerHTML = `<div class="wg-lint ok">✅ Không phát hiện lỗi văn nói (구어체) hay bị động kép! ${inRange ? 'Số chữ đang nằm đúng vùng chuẩn TOPIK II.' : charCount < p.minC ? `Cần viết thêm ít nhất ${p.minC - charCount} chữ nữa.` : `Vượt ${charCount - p.maxC} chữ — nên rút gọn bớt.`}</div>`;
+        lintEl.innerHTML = `<div class="wg-lint ok">Không phát hiện lỗi văn nói (구어체) hay bị động kép. ${inRange ? 'Số chữ đang nằm đúng vùng chuẩn TOPIK II.' : charCount < p.minC ? `Cần viết thêm ít nhất ${p.minC - charCount} chữ nữa.` : `Vượt ${charCount - p.maxC} chữ — nên rút gọn bớt.`}</div>`;
       } else {
-        lintEl.innerHTML = `<div class="wg-lint idle">💡 Nhập câu trả lời tiếng Hàn vào ô trên để xem hiển thị trên lưới giấy ô vuông <strong>원고지 (20 ô/dòng)</strong> và tự động kiểm tra lỗi văn nói realtime.</div>`;
+        lintEl.innerHTML = `<div class="wg-lint idle">Nhập câu trả lời tiếng Hàn vào ô trên để xem hiển thị trên lưới giấy ô vuông <strong>원고지 (20 ô/dòng)</strong> và tự động kiểm tra lỗi văn nói.</div>`;
       }
     }
 
@@ -405,16 +405,16 @@
           <div class="vc-deck-wrap">
             <div class="vc-scene" id="wrScene">
               <div class="vc-card3d" id="wrCard3d">
-                <div class="vc-face vc-face-front" style="background:linear-gradient(155deg,var(--pastel-lavender-bg) 0%,var(--bg-card) 60%,var(--pastel-sky-bg) 100%);border-color:var(--pastel-lavender-bd);">
+                <div class="vc-face vc-face-front" style="background:var(--bg-card);border-color:var(--pastel-lavender-bd);">
                   <div class="vc-face-top">
                     <span class="vc-day-tag" style="color:var(--violet);">${escapeHtml(c.tag)}</span>
                     <span class="vc-counter">${cardIdx + 1} / ${list.length}</span>
                   </div>
                   <div class="vc-word-center">
                     <div class="vc-kr-word" style="font-size:23px;">${escapeHtml(c.front)}</div>
-                    <span class="vc-hanja-hint">Nhấn thẻ hoặc phím Space để lật xem công thức chuẩn</span>
+                    <span class="vc-hanja-hint">Nhấn thẻ hoặc phím Space để lật xem công thức</span>
                   </div>
-                  <div class="vc-flip-hint">✍️ Công thức Viết TOPIK II · Chủ động nhớ trước khi lật</div>
+                  <div class="vc-flip-hint">Công thức Viết TOPIK II · Tự nhớ trước khi lật thẻ</div>
                 </div>
                 <div class="vc-face vc-face-back">
                   <div class="vc-face-top">
@@ -423,7 +423,7 @@
                   </div>
                   <div>
                     <div class="vc-meaning" style="font-family:'Noto Sans KR',sans-serif;font-size:20px;color:var(--accent);">${escapeHtml(c.formula)}</div>
-                    <div class="vc-pair-chip">📌 ${escapeHtml(c.note)}</div>
+                    <div class="vc-pair-chip">${escapeHtml(c.note)}</div>
                     <div class="vc-example-box">
                       <div class="vc-example-kr">${escapeHtml(c.exKr)}</div>
                       <div class="vc-example-vi">${escapeHtml(c.exVi)}</div>
@@ -436,7 +436,7 @@
             <div class="vc-deck-actions">
               <div class="vc-nav-group">
                 <button type="button" class="vc-mini-btn" data-wr-prev>← Trước</button>
-                <button type="button" class="vc-mini-btn" data-wr-flip>🔄 Lật thẻ</button>
+                <button type="button" class="vc-mini-btn" data-wr-flip>↺ Lật thẻ</button>
                 <button type="button" class="vc-mini-btn" data-wr-next>Tiếp →</button>
               </div>
               <button type="button" class="vc-know-btn ${isKnown ? 'is-known' : ''}" data-wr-know="${c.id}">
@@ -462,22 +462,22 @@
               <pre class="wg-task-text">${escapeHtml(p.task)}</pre>
             </div>
 
-            <textarea id="wgTextarea" class="wg-textarea" rows="${p.maxC >= 600 ? 7 : 4}" placeholder="Nhập bài viết tiếng Hàn của bạn tại đây (tự động lưu nháp & kiểm tra lỗi văn nói realtime)...">${escapeHtml(savedDraft)}</textarea>
+            <textarea id="wgTextarea" class="wg-textarea" rows="${p.maxC >= 600 ? 7 : 4}" placeholder="Nhập bài viết tiếng Hàn của bạn tại đây (tự động lưu nháp &amp; kiểm tra lỗi văn nói)...">${escapeHtml(savedDraft)}</textarea>
 
             <div class="wg-toolbar">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:12.8px;" data-wg-sample>${showSample ? '🙈 Ẩn bài mẫu chuẩn' : '👁️ So sánh Bài mẫu chuẩn'}</button>
+                <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:12.8px;" data-wg-sample>${showSample ? 'Ẩn bài mẫu' : 'So sánh bài mẫu'}</button>
                 <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:12.8px;" data-wg-clear>↺ Xóa nháp</button>
               </div>
-              <span style="font-size:12px;color:var(--text-muted);">💾 Tự động lưu nháp cục bộ trên trình duyệt</span>
+              <span style="font-size:12px;color:var(--text-muted);">Tự động lưu nháp trên trình duyệt</span>
             </div>
 
             <div id="wgLintBox"></div>
 
-            ${showSample ? `<div class="wg-sample-box"><div class="wg-sample-head"><strong>✅ Bài mẫu chuẩn TOPIK II (${p.sample.replace(/\r?\n/g, '').length}자)</strong><button type="button" class="vc-tts-btn" data-wr-speak="${escapeHtml(p.sample)}">🔊 Nghe đọc bài mẫu</button></div><pre class="wg-sample-text">${escapeHtml(p.sample)}</pre></div>` : ''}
+            ${showSample ? `<div class="wg-sample-box"><div class="wg-sample-head"><strong>Bài mẫu chuẩn TOPIK II (${p.sample.replace(/\r?\n/g, '').length}자)</strong><button type="button" class="vc-tts-btn" data-wr-speak="${escapeHtml(p.sample)}">🔊 Nghe đọc bài mẫu</button></div><pre class="wg-sample-text">${escapeHtml(p.sample)}</pre></div>` : ''}
 
             <div class="wg-grid-shell">
-              <div class="wg-grid-label">📝 Xem trước trên Giấy Ô Vuông chuẩn TOPIK (원고지 · 20 ô/dòng · tự động lùi 1 ô đầu mỗi đoạn)</div>
+              <div class="wg-grid-label">Giấy ô vuông TOPIK (원고지 · 20 ô/dòng · tự động lùi 1 ô đầu đoạn)</div>
               <div class="wg-grid-scroll"><div id="wgGridPreview" class="wg-grid"></div></div>
             </div>
           </div>`;
@@ -494,7 +494,7 @@
                 </div>
                 <div class="vc-tile-kr" style="font-size:15.5px;">${escapeHtml(c.formula)}</div>
                 <div class="vc-tile-vi">${escapeHtml(c.front)}</div>
-                <div class="vc-tile-sub">📌 ${escapeHtml(c.note)}</div>
+                <div class="vc-tile-sub">${escapeHtml(c.note)}</div>
                 <div class="vc-tile-ex" style="display:block;"><strong>VD:</strong> ${escapeHtml(c.exKr)}<br/><em>${escapeHtml(c.exVi)}</em></div>
               </div>`
               )
@@ -504,21 +504,21 @@
 
       host.innerHTML = `
         <div class="vc-studio" style="border-top-color:var(--violet);">
-          <div class="vc-top" style="background:linear-gradient(135deg,var(--pastel-lavender-bg),var(--pastel-sky-bg));">
+          <div class="vc-top" style="background:var(--bg-soft);">
             <div>
-              <div class="vc-kicker" style="color:var(--violet);">✍️ PHÒNG THỰC HÀNH VIẾT TOPIK II · THẺ 3D &amp; LƯỚI 원고지</div>
-              <h3 class="vc-heading">Học công thức Viết &amp; Tập viết thực chiến trên giấy ô vuông</h3>
+              <div class="vc-kicker" style="color:var(--violet);">THỰC HÀNH VIẾT TOPIK II · THẺ CÔNG THỨC &amp; LƯỚI 원고지</div>
+              <h3 class="vc-heading">Công thức Viết &amp; Tập viết trên giấy ô vuông</h3>
             </div>
             <span class="vc-mastery-pill">✓ Đã thuộc ${knownCount}/${deck.cards.length} công thức</span>
           </div>
 
           <div class="vc-mode-tabs">
             <div class="vc-tabs-left">
-              <button type="button" class="vc-mode-btn ${mode === 'cards' ? 'active' : ''}" data-wr-mode="cards" style="${mode === 'cards' ? 'background:var(--violet);border-color:var(--violet);' : ''}">🃏 Thẻ Công thức 3D (${deck.cards.length})</button>
-              <button type="button" class="vc-mode-btn ${mode === 'wongoji' ? 'active' : ''}" data-wr-mode="wongoji" style="${mode === 'wongoji' ? 'background:var(--violet);border-color:var(--violet);' : ''}">📝 Tập viết Lưới 원고지 + Bắt lỗi (${deck.prompts.length} đề)</button>
-              <button type="button" class="vc-mode-btn ${mode === 'wall' ? 'active' : ''}" data-wr-mode="wall" style="${mode === 'wall' ? 'background:var(--violet);border-color:var(--violet);' : ''}">📋 Bảng Công thức 30s</button>
+              <button type="button" class="vc-mode-btn ${mode === 'cards' ? 'active' : ''}" data-wr-mode="cards" style="${mode === 'cards' ? 'background:var(--violet);border-color:var(--violet);' : ''}">Thẻ công thức (${deck.cards.length})</button>
+              <button type="button" class="vc-mode-btn ${mode === 'wongoji' ? 'active' : ''}" data-wr-mode="wongoji" style="${mode === 'wongoji' ? 'background:var(--violet);border-color:var(--violet);' : ''}">Giấy ô vuông 원고지 (${deck.prompts.length} đề)</button>
+              <button type="button" class="vc-mode-btn ${mode === 'wall' ? 'active' : ''}" data-wr-mode="wall" style="${mode === 'wall' ? 'background:var(--violet);border-color:var(--violet);' : ''}">Bảng tóm tắt</button>
             </div>
-            ${mode === 'cards' ? `<button type="button" class="vc-mini-btn ${onlyUnknown ? 'active' : ''}" data-wr-filter>🔍 Chưa thuộc</button>` : ''}
+            ${mode === 'cards' ? `<button type="button" class="vc-mini-btn ${onlyUnknown ? 'active' : ''}" data-wr-filter>Chưa thuộc</button>` : ''}
           </div>
 
           <div class="vc-body">${bodyHtml}</div>
