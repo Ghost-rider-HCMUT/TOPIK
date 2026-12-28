@@ -61,6 +61,12 @@ body[data-book="vocab"] {
   --accent-dim: rgba(184, 92, 76, 0.09);
 }
 
+body[data-book="writing"] {
+  --accent: #5e507f;
+  --accent-solid: #5e507f;
+  --accent-dim: rgba(94, 80, 127, 0.09);
+}
+
 /* Low-Glare Soft Charcoal Dark Mode (Zero Halation, Zero Neon Cyan) */
 [data-theme="dark"] {
   --bg: #1d1f26;
@@ -111,6 +117,12 @@ body[data-book="vocab"] {
   --accent: #d49080;
   --accent-solid: #a85a4a;
   --accent-dim: rgba(212, 144, 128, 0.12);
+}
+
+[data-theme="dark"] body[data-book="writing"] {
+  --accent: #aba0c9;
+  --accent-solid: #695c8c;
+  --accent-dim: rgba(171, 160, 201, 0.12);
 }
 
 *, *::before, *::after {
@@ -438,6 +450,10 @@ a:hover {
   background: #b85c4c;
 }
 
+.writing-theme .progress-fill {
+  background: #5e507f;
+}
+
 .reset-progress-btn {
   margin-top: 9px;
   width: 100%;
@@ -570,7 +586,7 @@ a:hover {
 }
 
 .content-container.portal-narrow {
-  max-width: 960px;
+  max-width: 1180px;
 }
 
 /* Right TOC */
@@ -745,6 +761,11 @@ a:hover {
 .vocab-theme .btn-primary {
   background: #b85c4c;
   box-shadow: 0 4px 14px rgba(184, 92, 76, 0.20);
+}
+
+.writing-theme .btn-primary {
+  background: #5e507f;
+  box-shadow: 0 4px 14px rgba(94, 80, 127, 0.22);
 }
 
 .btn-secondary {
@@ -2515,12 +2536,12 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 }
 
 /* =========================================================
-   UNIFIED 2-BOOK LIBRARY PORTAL & LOCAL PDF READER
+   UNIFIED 3-BOOK LIBRARY PORTAL & LOCAL PDF READER
    ========================================================= */
 .books-showcase-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   margin: 0 0 30px;
 }
 
@@ -2531,7 +2552,7 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: 20px;
-  padding: 26px 26px 22px;
+  padding: 24px 22px 20px;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
@@ -2544,13 +2565,18 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 }
 
 .book-card.grammar-theme {
-  border-top: 4px solid #1f7a6c;
+  border-top: 4px solid #286e62;
   background: radial-gradient(circle at top right, var(--pastel-sage-bg), transparent 58%), var(--bg-card);
 }
 
 .book-card.vocab-theme {
-  border-top: 4px solid #c85a48;
+  border-top: 4px solid #b85c4c;
   background: radial-gradient(circle at top right, var(--pastel-peach-bg), transparent 58%), var(--bg-card);
+}
+
+.book-card.writing-theme {
+  border-top: 4px solid #5e507f;
+  background: radial-gradient(circle at top right, var(--pastel-lavender-bg), transparent 58%), var(--bg-card);
 }
 
 .book-card-header {
@@ -2580,6 +2606,11 @@ body[data-book="vocab"] .article-body div[style*="float:right"] {
 .vocab-theme .book-icon-badge {
   background: var(--pastel-peach-bg);
   border: 1px solid var(--pastel-peach-bd);
+}
+
+.writing-theme .book-icon-badge {
+  background: var(--pastel-lavender-bg);
+  border: 1px solid var(--pastel-lavender-bd);
 }
 
 .book-card h2 {
@@ -3850,4 +3881,319 @@ body.focus-mode .content-container {
   .ex-body {
     padding: 14px;
   }
+}
+
+/* =========================================================
+   BOOK 03 INTERACTIVE 원고지 LIVE GRID & CUSTOM EXAM BUILDER
+   ========================================================= */
+.wg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wg-prompt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wg-task-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-left: 3.5px solid var(--violet);
+  border-radius: 13px;
+  padding: 13px 15px;
+}
+
+.wg-task-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wg-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.wg-count-badge.is-good {
+  background: var(--pastel-sage-bg);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.wg-count-badge.is-over {
+  background: rgba(178, 78, 93, 0.14);
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.wg-task-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "Noto Sans KR", var(--font-sans);
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--text-strong);
+  word-break: keep-all;
+}
+
+.wg-textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-strong);
+  font-family: "Noto Sans KR", var(--font-sans);
+  font-size: 15px;
+  line-height: 1.68;
+  resize: vertical;
+  outline: none;
+}
+
+.wg-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.wg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wg-lint {
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.wg-lint.idle {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.wg-lint.ok {
+  background: var(--pastel-sage-bg);
+  border: 1px solid var(--pastel-sage-bd);
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.wg-lint.warn {
+  background: rgba(178, 78, 93, 0.10);
+  border: 1px solid var(--rose);
+  color: var(--text-strong);
+}
+
+.wg-lint.warn ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.wg-sample-box {
+  background: var(--pastel-sage-bg);
+  border: 1px solid var(--pastel-sage-bd);
+  border-radius: 13px;
+  padding: 13px 15px;
+}
+
+.wg-sample-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--emerald);
+}
+
+.wg-sample-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "Noto Sans KR", var(--font-sans);
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--text-strong);
+  word-break: keep-all;
+}
+
+.wg-grid-shell {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 12px 14px;
+}
+
+.wg-grid-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.wg-grid-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wg-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 600px;
+}
+
+.wg-row {
+  display: grid;
+  grid-template-columns: 34px repeat(20, minmax(26px, 1fr));
+  align-items: stretch;
+}
+
+.wg-rnum {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wg-cell {
+  height: 29px;
+  border: 1px solid var(--pastel-peach-bd);
+  border-left: none;
+  background: var(--bg-card);
+  color: var(--text-strong);
+  font-family: "Noto Sans KR", var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wg-row .wg-cell:nth-child(2) {
+  border-left: 1px solid var(--pastel-peach-bd);
+}
+
+.wg-cell.is-indent {
+  background: var(--pastel-lavender-bg);
+}
+
+.wg-cell.is-punct {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Custom Multi-Book Exam Builder Specific-Lesson Drawer & Review Links */
+.ex-lesson-drawer {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ex-lesson-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.4px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+
+.ex-lesson-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.ex-lchip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 11.8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ex-lchip:hover {
+  border-color: var(--accent);
+}
+
+.ex-lchip.active {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #ffffff;
+}
+
+.ex-panel-sub {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.ex-review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.ex-review-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent) !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.ex-review-chip:hover {
+  background: var(--accent-solid);
+  color: #ffffff !important;
+}
+
+.ex-lesson-ref {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
 }

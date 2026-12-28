@@ -1124,6 +1124,179 @@
     return m > 0 ? `${m}p ${String(r).padStart(2, '0')}s` : `${r}s`;
   }
 
+  const BOOK_LABELS = {
+    grammar: '📘 Cuốn 1: Ngữ pháp Trung cấp',
+    vocab: '🗓️ Cuốn 2: Từ vựng 30 Ngày',
+    writing: '✍️ Cuốn 3: Viết TOPIK II (51–54)',
+  };
+
+  const LESSON_CATALOG = [
+    { id: 'bai-01', book: 'grammar', label: 'NP Bài 01 · Bất quy tắc & Định ngữ', url: 'lessons/bai-01-nen-tang-topik-va-7-bat-quy-tac.html' },
+    { id: 'bai-02', book: 'grammar', label: 'NP Bài 02 · Phỏng đoán (추측)', url: 'lessons/bai-02-bieu-hien-phong-doan-va-du-doan.html' },
+    { id: 'bai-03', book: 'grammar', label: 'NP Bài 03 · Tương phản & Nhượng bộ', url: 'lessons/bai-03-tuong-phan-nhuong-bo-va-chuyen-y.html' },
+    { id: 'bai-04', book: 'grammar', label: 'NP Bài 04 · Nguyên nhân & Lý do', url: 'lessons/bai-04-nguyen-nhan-ly-do-va-ket-qua.html' },
+    { id: 'bai-05', book: 'grammar', label: 'NP Bài 05 · Điều kiện & Giả định', url: 'lessons/bai-05-dieu-kien-gia-dinh-va-mo-rong.html' },
+    { id: 'bai-06', book: 'grammar', label: 'NP Bài 06 · Mục đích & Thói quen', url: 'lessons/bai-06-muc-dich-no-luc-va-thoi-quen.html' },
+    { id: 'bai-07', book: 'grammar', label: 'NP Bài 07 · Thời gian & Trình tự', url: 'lessons/bai-07-thoi-gian-trinh-tu-va-song-song.html' },
+    { id: 'bai-08', book: 'grammar', label: 'NP Bài 08 · Lựa chọn & So sánh', url: 'lessons/bai-08-lua-chon-so-sanh-va-muc-do.html' },
+    { id: 'bai-09', book: 'grammar', label: 'NP Bài 09 · Trích dẫn gián tiếp', url: 'lessons/bai-09-trich-dan-gian-tiep-va-rut-gon.html' },
+    { id: 'bai-10', book: 'grammar', label: 'NP Bài 10 · Bị động & Sai khiến', url: 'lessons/bai-10-bi-dong-va-sai-khien.html' },
+    { id: 'bai-11', book: 'grammar', label: 'NP Bài 11 · Hối tiếc & Hồi tưởng', url: 'lessons/bai-11-hoi-tiec-bat-ngo-hoi-tuong-va-giai-thich.html' },
+    { id: 'bai-12', book: 'grammar', label: 'NP Bài 12 · Văn viết & Tổng ôn', url: 'lessons/bai-12-van-viet-hoc-thuat-va-tong-on-topik-ii.html' },
+    { id: 'vocab-01', book: 'vocab', label: 'TV Day 01–03 · Con người & Tính cách', url: 'vocab/day-01-03-con-nguoi-tinh-cach-cam-xuc.html' },
+    { id: 'vocab-02', book: 'vocab', label: 'TV Day 04–06 · Sinh hoạt & Tiêu dùng', url: 'vocab/day-04-06-sinh-hoat-nha-o-tieu-dung.html' },
+    { id: 'vocab-03', book: 'vocab', label: 'TV Day 07–09 · Giáo dục & Nghề nghiệp', url: 'vocab/day-07-09-giao-duc-hoc-tap-nghe-nghiep.html' },
+    { id: 'vocab-04', book: 'vocab', label: 'TV Day 10–12 · Kinh tế & Thị trường', url: 'vocab/day-10-12-kinh-te-tai-chinh-thi-truong.html' },
+    { id: 'vocab-05', book: 'vocab', label: 'TV Day 13–15 · Y tế & Sức khỏe', url: 'vocab/day-13-15-y-te-suc-khoe-the-thao.html' },
+    { id: 'vocab-06', book: 'vocab', label: 'TV Day 16–18 · Môi trường & Đô thị', url: 'vocab/day-16-18-moi-truong-thien-nhien-do-thi.html' },
+    { id: 'vocab-07', book: 'vocab', label: 'TV Day 19–21 · Văn hóa & Đa văn hóa', url: 'vocab/day-19-21-van-hoa-nghe-thuat-lich-su.html' },
+    { id: 'vocab-08', book: 'vocab', label: 'TV Day 22–24 · Khoa học & AI/SNS', url: 'vocab/day-22-24-khoa-hoc-cong-nghe-truyen-thong.html' },
+    { id: 'vocab-09', book: 'vocab', label: 'TV Day 25–27 · Xã hội & Chính sách', url: 'vocab/day-25-27-xa-hoi-chinh-tri-phap-luat.html' },
+    { id: 'vocab-10', book: 'vocab', label: 'TV Day 28–30 · Hán-Hàn & Thành ngữ', url: 'vocab/day-28-30-han-han-pho-tu-thanh-ngu-tuc-ngu.html' },
+    { id: 'writing-01', book: 'writing', label: 'Viết 01 · Câu 51 Công vụ (1–5)', url: 'writing/bai-01-cau-51-nen-tang-va-5-dang-cong-vu.html' },
+    { id: 'writing-02', book: 'writing', label: 'Viết 02 · Câu 51 Ứng xử (6–10)', url: 'writing/bai-02-cau-51-5-dang-ung-xu-va-de-du-doan.html' },
+    { id: 'writing-03', book: 'writing', label: 'Viết 03 · Câu 52 Mô hình 1–4', url: 'writing/bai-03-cau-52-nen-tang-va-4-mo-hinh-dau.html' },
+    { id: 'writing-04', book: 'writing', label: 'Viết 04 · Câu 52 Mô hình 5–7', url: 'writing/bai-04-cau-52-3-mo-hinh-nang-cao-va-de-du-doan.html' },
+    { id: 'writing-05', book: 'writing', label: 'Viết 05 · Câu 53 원고지 & 4 Biểu đồ', url: 'writing/bai-05-cau-53-luat-wongoji-va-4-dang-bieu-do.html' },
+    { id: 'writing-06', book: 'writing', label: 'Viết 06 · Câu 53 7 Hộp Kết quả', url: 'writing/bai-06-cau-53-7-mo-dun-ket-qua-khao-sat.html' },
+    { id: 'writing-07', book: 'writing', label: 'Viết 07 · Câu 53 8 Khuôn 300자', url: 'writing/bai-07-cau-53-8-khuon-vang-300-chu.html' },
+    { id: 'writing-08', book: 'writing', label: 'Viết 08 · Câu 54 문어체 & Từ nối', url: 'writing/bai-08-cau-54-chuyen-doi-van-viet-va-tu-noi.html' },
+    { id: 'writing-09', book: 'writing', label: 'Viết 09 · Câu 54 Đoạn 200자 (1–6)', url: 'writing/bai-09-cau-54-viet-doan-van-6-dang-dau.html' },
+    { id: 'writing-10', book: 'writing', label: 'Viết 10 · Câu 54 Mở/Kết & (7–11)', url: 'writing/bai-10-cau-54-5-dang-nang-cao-va-mo-ket-bai.html' },
+    { id: 'writing-11', book: 'writing', label: 'Viết 11 · Câu 54 5 Khuôn 700자', url: 'writing/bai-11-cau-54-5-khuon-vang-700-chu.html' },
+    { id: 'writing-12', book: 'writing', label: 'Viết 12 · 50 Phút & 5 Đề Full', url: 'writing/bai-12-cau-54-chien-thuat-50-phut-va-5-de-full.html' },
+  ];
+  const LESSON_MAP = new Map(LESSON_CATALOG.map((x) => [x.id, x]));
+
+  function getAllQuestions() {
+    const extra = Array.isArray(window.TOPIK_EXAM_EXTRA) ? window.TOPIK_EXAM_EXTRA : [];
+    return EXAM_BANK.concat(extra);
+  }
+
+  function matchTypeBucket(q, bucket) {
+    if (bucket === 'all') return true;
+    const t = q.type || '';
+    if (bucket === 'c12') return t.includes('Câu 1–2');
+    if (bucket === 'c34') return t.includes('Câu 3–4');
+    if (bucket === 'c1618') return t.includes('Câu 16–18');
+    if (bucket === 'c5152') return t.includes('Câu 51–52');
+    if (bucket === 'c5354') return t.includes('Câu 53–54');
+    return true;
+  }
+
+  function matchLevelBucket(q, lvl) {
+    if (lvl === 'all') return true;
+    const s = q.level || '';
+    if (lvl === '34') return s.includes('3') || s === 'Cấp 4';
+    if (lvl === '56') return s.includes('5') || s.includes('6');
+    return true;
+  }
+
+  function renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) {
+    const rootPath = document.body.dataset.root || './';
+    const elapsedSec = (Date.now() - startedAt) / 1000;
+    const results = activeQuestions.map((q) => {
+      const picked = answers.has(q.id) ? answers.get(q.id) : -1;
+      return { q, picked, isCorrect: picked === q.ans };
+    });
+    const total = results.length;
+    const correct = results.filter((r) => r.isCorrect).length;
+    const wrongList = results.filter((r) => !r.isCorrect);
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const band = estimateTopikBand(pct);
+    const avgSec = total ? (elapsedSec / total).toFixed(1) : '0';
+
+    const byBook = new Map();
+    const byType = new Map();
+    results.forEach((r) => {
+      const bk = byBook.get(r.q.book) || { ok: 0, tot: 0 };
+      bk.tot++;
+      if (r.isCorrect) bk.ok++;
+      byBook.set(r.q.book, bk);
+
+      const cur = byType.get(r.q.type) || { ok: 0, tot: 0 };
+      cur.tot++;
+      if (r.isCorrect) cur.ok++;
+      byType.set(r.q.type, cur);
+    });
+
+    const bookBarsHtml = byBook.size > 1
+      ? `<div class="ex-panel-sub">Theo từng Cuốn sách:</div>` + Array.from(byBook.entries())
+          .map(([bkKey, st]) => {
+            const p = Math.round((st.ok / st.tot) * 100);
+            const tone = p >= 80 ? 'var(--emerald)' : p >= 50 ? 'var(--amber)' : 'var(--rose)';
+            return `<div class="ex-type-row"><div class="ex-type-meta"><span>${BOOK_LABELS[bkKey] || bkKey}</span><strong style="color:${tone};">${st.ok}/${st.tot} (${p}%)</strong></div><div class="ex-bar-track"><div class="ex-bar-fill" style="width:${p}%;background:${tone};"></div></div></div>`;
+          })
+          .join('') + `<div class="ex-panel-sub" style="margin-top:10px;">Theo Dạng câu TOPIK II:</div>`
+      : '';
+
+    const breakdownHtml = Array.from(byType.entries())
+      .map(([typeLabel, st]) => {
+        const p = Math.round((st.ok / st.tot) * 100);
+        const tone = p >= 80 ? 'var(--emerald)' : p >= 50 ? 'var(--amber)' : 'var(--rose)';
+        return `
+          <div class="ex-type-row">
+            <div class="ex-type-meta">
+              <span>${escapeHtml(typeLabel)}</span>
+              <strong style="color:${tone};">${st.ok}/${st.tot} (${p}%)</strong>
+            </div>
+            <div class="ex-bar-track"><div class="ex-bar-fill" style="width:${p}%;background:${tone};"></div></div>
+          </div>`;
+      })
+      .join('');
+
+    const weakLessonIds = Array.from(new Set(wrongList.map((r) => r.q.lessonId)));
+    const reviewLinksHtml = isFullArena && weakLessonIds.length
+      ? `<div class="ex-review-links">${weakLessonIds
+          .slice(0, 6)
+          .map((lid) => {
+            const meta = LESSON_MAP.get(lid);
+            return meta ? `<a class="ex-review-chip" href="${rootPath}${meta.url}">📖 Ôn lại: ${escapeHtml(meta.label)} →</a>` : '';
+          })
+          .join('')}</div>`
+      : '';
+
+    const weakPatterns = wrongList.slice(0, 8).map((r) => `<code>${escapeHtml(r.q.pattern)}</code>`).join(' · ');
+
+    return `
+      <div class="ex-report">
+        <div class="ex-report-top">
+          <div>
+            <div class="ex-report-kicker">📊 BẢNG KẾT QUẢ CHẨN ĐOÁN CHI TIẾT</div>
+            <h4 class="ex-report-grade ${band.cls}">${band.grade}</h4>
+            <p class="ex-report-advice">${band.advice}</p>
+          </div>
+          <div class="ex-score-ring">
+            <div class="ex-score-big">${correct}/${total}</div>
+            <div class="ex-score-sub">${pct}% chính xác · ${formatDuration(elapsedSec)} (${avgSec}s/câu)</div>
+          </div>
+        </div>
+
+        <div class="ex-report-grid">
+          <div class="ex-report-panel">
+            <div class="ex-panel-title">📈 Phân tích Độ chính xác Đa chiều</div>
+            ${bookBarsHtml}
+            ${breakdownHtml}
+          </div>
+          <div class="ex-report-panel">
+            <div class="ex-panel-title">🎯 Điểm yếu &amp; Lộ trình Ôn bù Tức thì</div>
+            ${
+              wrongList.length > 0
+                ? `<p class="ex-weak-list"><strong>Cấu trúc / Từ vựng cần khóa chặt lại (${wrongList.length} câu):</strong><br/>${weakPatterns}${wrongList.length > 8 ? ' …' : ''}</p>
+                   ${reviewLinksHtml}
+                   <p class="ex-weak-tip">Hệ thống đã <strong>tự động lưu ${wrongList.length} câu sai</strong> vào <em>Sổ Câu Sai</em>. Đọc phần mổ xẻ bên dưới rồi bấm làm lại ngay!</p>`
+                : `<p class="ex-weak-list">🏆 <strong>Tuyệt đối 100%!</strong> Bạn không dính bất kỳ bẫy TOPIK II nào ở bộ đề này. Hãy chuyển sang viết thử trên lưới <code>원고지</code> hoặc tăng độ khó lên Cấp 5–6!</p>`
+            }
+            <div class="ex-report-actions">
+              ${wrongList.length > 0 ? `<button type="button" class="btn btn-primary" data-ex-retry-wrong>🔁 Làm lại riêng ${wrongList.length} câu sai</button>` : ''}
+              <button type="button" class="btn btn-secondary" data-ex-retry-all>🔄 Trộn đề làm lại từ đầu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function createExamWidget(container, options) {
     const {
       scopeKey,
@@ -1134,8 +1307,9 @@
       onRefreshCounts = null,
     } = options;
 
+    const rootPath = document.body.dataset.root || './';
     let activeQuestions = questions.map(randomizeQuestionOptions);
-    let mode = isFullArena ? 'mock' : 'practice'; // 'practice' = check ngay từng câu | 'mock' = nộp bài 1 lần tính giờ
+    let mode = isFullArena ? 'mock' : 'practice';
     let answers = new Map();
     let submitted = false;
     let startedAt = Date.now();
@@ -1195,82 +1369,6 @@
       if (mode === 'mock') startMockTimer();
     }
 
-    function renderResultReport() {
-      const elapsedSec = (Date.now() - startedAt) / 1000;
-      const results = activeQuestions.map((q) => {
-        const picked = answers.has(q.id) ? answers.get(q.id) : -1;
-        return { q, picked, isCorrect: picked === q.ans };
-      });
-      const total = results.length;
-      const correct = results.filter((r) => r.isCorrect).length;
-      const wrongList = results.filter((r) => !r.isCorrect);
-      const pct = total ? Math.round((correct / total) * 100) : 0;
-      const band = estimateTopikBand(pct);
-      const avgSec = total ? (elapsedSec / total).toFixed(1) : '0';
-
-      // Group accuracy by TOPIK II question type
-      const byType = new Map();
-      results.forEach((r) => {
-        const cur = byType.get(r.q.type) || { ok: 0, tot: 0 };
-        cur.tot++;
-        if (r.isCorrect) cur.ok++;
-        byType.set(r.q.type, cur);
-      });
-
-      const breakdownHtml = Array.from(byType.entries())
-        .map(([typeLabel, st]) => {
-          const p = Math.round((st.ok / st.tot) * 100);
-          const tone = p >= 80 ? 'var(--emerald)' : p >= 50 ? 'var(--amber)' : 'var(--rose)';
-          return `
-            <div class="ex-type-row">
-              <div class="ex-type-meta">
-                <span>${escapeHtml(typeLabel)}</span>
-                <strong style="color:${tone};">${st.ok}/${st.tot} (${p}%)</strong>
-              </div>
-              <div class="ex-bar-track"><div class="ex-bar-fill" style="width:${p}%;background:${tone};"></div></div>
-            </div>`;
-        })
-        .join('');
-
-      const weakPatterns = wrongList.map((r) => `<code>${escapeHtml(r.q.pattern)}</code>`).join(' · ');
-
-      return `
-        <div class="ex-report">
-          <div class="ex-report-top">
-            <div>
-              <div class="ex-report-kicker">📊 BẢNG KẾT QUẢ CHẨN ĐOÁN CHI TIẾT</div>
-              <h4 class="ex-report-grade ${band.cls}">${band.grade}</h4>
-              <p class="ex-report-advice">${band.advice}</p>
-            </div>
-            <div class="ex-score-ring">
-              <div class="ex-score-big">${correct}/${total}</div>
-              <div class="ex-score-sub">${pct}% chính xác · ${formatDuration(elapsedSec)} (${avgSec}s/câu)</div>
-            </div>
-          </div>
-
-          <div class="ex-report-grid">
-            <div class="ex-report-panel">
-              <div class="ex-panel-title">📈 Độ chính xác theo từng dạng câu TOPIK II</div>
-              ${breakdownHtml}
-            </div>
-            <div class="ex-report-panel">
-              <div class="ex-panel-title">🎯 Lộ trình tối ưu hóa điểm số ngay lúc này</div>
-              ${
-                wrongList.length > 0
-                  ? `<p class="ex-weak-list"><strong>Cấu trúc / Từ vựng cần khóa chặt lại (${wrongList.length} câu):</strong><br/>${weakPatterns}</p>
-                     <p class="ex-weak-tip">Hệ thống đã <strong>tự động lưu ${wrongList.length} câu sai</strong> vào <em>Sổ Câu Sai</em>. Hãy đọc phần <strong>Mổ xẻ bẫy sai</strong> của từng câu bên dưới rồi bấm nút làm lại ngay!</p>`
-                  : `<p class="ex-weak-list">🏆 <strong>Tuyệt đối 100%!</strong> Bạn không dính bất kỳ bẫy TOPIK II nào ở bộ đề này. Hãy áp dụng viết 2 câu ví dụ cá nhân bằng các cấu trúc vừa làm để nhớ vĩnh viễn.</p>`
-              }
-              <div class="ex-report-actions">
-                ${wrongList.length > 0 ? `<button type="button" class="btn btn-primary" data-ex-retry-wrong>🔁 Làm lại riêng ${wrongList.length} câu sai</button>` : ''}
-                <button type="button" class="btn btn-secondary" data-ex-retry-all>🔄 Trộn đề làm lại từ đầu</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     function render() {
       const hist = readJson(STORAGE_HISTORY, {})[scopeKey];
       const answeredCount = answers.size;
@@ -1290,6 +1388,10 @@
           const showReview = submitted || (mode === 'practice' && picked !== -1);
           const isCorrect = picked === q.ans;
           const statusCls = showReview ? (isCorrect ? 'is-ok' : 'is-bad') : '';
+          const lessonMeta = LESSON_MAP.get(q.lessonId);
+          const lessonLink = isFullArena && lessonMeta
+            ? `<a class="ex-lesson-ref" href="${rootPath}${lessonMeta.url}">📖 ${escapeHtml(lessonMeta.label)} →</a>`
+            : '';
 
           const optsHtml = q.opts
             .map((opt, oi) => {
@@ -1300,9 +1402,8 @@
               } else if (oi === picked) {
                 cls += ' is-picked';
               }
-              const numSym = ['①', '②', '③', '④'][oi];
               return `<button type="button" class="${cls}" data-ex-q="${q.id}" data-ex-opt="${oi}" ${showReview ? 'disabled' : ''}>
-                <span class="ex-opt-num">${numSym}</span>
+                <span class="ex-opt-num">${CIRCLED[oi]}</span>
                 <span class="ex-opt-txt">${escapeHtml(opt)}</span>
               </button>`;
             })
@@ -1312,13 +1413,13 @@
             ? `
               <div class="ex-explain ${isCorrect ? 'ok' : 'bad'}">
                 <div class="ex-explain-head">
-                  <strong>${isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng — Đáp án chuẩn: ${['①', '②', '③', '④'][q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
-                  <span class="ex-pattern-tag">Mẫu trọng tâm: ${escapeHtml(q.pattern)}</span>
+                  <strong>${isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng — Đáp án chuẩn: ${CIRCLED[q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
+                  <span class="ex-pattern-tag">Trọng tâm: ${escapeHtml(q.pattern)}</span>
                 </div>
                 <p class="ex-trans"><strong>🇻🇳 Dịch nghĩa câu đề:</strong> ${escapeHtml(q.translation)}</p>
                 <p class="ex-why-right"><strong>💡 Vì sao đáp án này đúng:</strong> ${escapeHtml(q.whyRight)}</p>
                 <p class="ex-why-wrong"><strong>🚫 Mổ xẻ bẫy các đáp án sai:</strong> ${escapeHtml(q.whyWrong)}</p>
-                <div class="ex-study-tip">🧠 <strong>Mẹo ghi nhớ bền vững:</strong> ${escapeHtml(q.studyTip)}</div>
+                <div class="ex-study-tip">🧠 <strong>Mẹo ghi nhớ bền vững:</strong> ${escapeHtml(q.studyTip)} ${lessonLink}</div>
               </div>`
             : '';
 
@@ -1341,7 +1442,7 @@
       const submitBar = !submitted
         ? `
           <div class="ex-submit-bar">
-            <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu ${mode === 'practice' ? '· Bấm "Tổng kết & Chẩn đoán" sau khi làm xong để xem báo cáo phân tích!' : '· Chế độ Thi thật: chấm điểm & mổ xẻ chi tiết sau khi nộp bài.'}</span>
+            <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu ${mode === 'practice' ? '· Bấm "Nộp bài & Chẩn đoán" để xem báo cáo phân tích đầy đủ!' : '· Chế độ Thi thật: chấm điểm & mổ xẻ chi tiết sau khi nộp bài.'}</span>
             <button type="button" class="btn btn-primary" data-ex-submit ${answeredCount === 0 ? 'disabled' : ''}>
               ${allAnswered ? '📊 Nộp bài & Xem Kết quả Chi tiết' : `📊 Chấm ngay (${answeredCount}/${total} câu)`}
             </button>
@@ -1367,10 +1468,10 @@
               <button type="button" class="ex-mode-btn ${mode === 'practice' ? 'active' : ''}" data-ex-mode="practice">💡 Luyện từng câu (Xem giải thích ngay)</button>
               <button type="button" class="ex-mode-btn ${mode === 'mock' ? 'active' : ''}" data-ex-mode="mock">⏱ Thi thật tính giờ (Nộp 1 lần)</button>
             </div>
-            <button type="button" class="ex-mini-btn" data-ex-shuffle>🔀 Trộn thứ tự câu</button>
+            <button type="button" class="ex-mini-btn" data-ex-shuffle>🔀 Trộn thứ tự câu &amp; đáp án</button>
           </div>
 
-          ${submitted ? renderResultReport() : ''}
+          ${submitted ? renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) : ''}
 
           <div class="ex-body">
             ${questionsHtml}
@@ -1379,7 +1480,6 @@
         </div>
       `;
 
-      // Bind events
       container.querySelectorAll('[data-ex-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const nextMode = btn.dataset.exMode;
@@ -1390,9 +1490,7 @@
       });
 
       const shufBtn = container.querySelector('[data-ex-shuffle]');
-      if (shufBtn) {
-        shufBtn.addEventListener('click', () => resetRun(shuffle(questions)));
-      }
+      if (shufBtn) shufBtn.addEventListener('click', () => resetRun(shuffle(questions)));
 
       container.querySelectorAll('[data-ex-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1403,16 +1501,17 @@
           answers.set(qId, optIdx);
           if (mode === 'practice') {
             const qObj = activeQuestions.find((x) => x.id === qId);
-            if (qObj) updateWrongSet([{ q: qObj, picked: optIdx, isCorrect: optIdx === qObj.ans }]);
+            if (qObj) {
+              updateWrongSet([{ q: qObj, picked: optIdx, isCorrect: optIdx === qObj.ans }]);
+              if (typeof onRefreshCounts === 'function') onRefreshCounts();
+            }
           }
           render();
         });
       });
 
       const subBtn = container.querySelector('[data-ex-submit]');
-      if (subBtn) {
-        subBtn.addEventListener('click', finishExam);
-      }
+      if (subBtn) subBtn.addEventListener('click', finishExam);
 
       const retryWrongBtn = container.querySelector('[data-ex-retry-wrong]');
       if (retryWrongBtn) {
@@ -1423,9 +1522,7 @@
       }
 
       const retryAllBtn = container.querySelector('[data-ex-retry-all]');
-      if (retryAllBtn) {
-        retryAllBtn.addEventListener('click', () => resetRun(shuffle(questions)));
-      }
+      if (retryAllBtn) retryAllBtn.addEventListener('click', () => resetRun(shuffle(questions)));
 
       container.querySelectorAll('[data-ex-speak]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1438,46 +1535,64 @@
     }
 
     render();
+    if (mode === 'mock') startMockTimer();
     return { resetRun, stopTimer };
   }
 
-  // Mount inside individual Grammar / Vocab lesson pages
+  // Mount inside EVERY lesson page across ALL 3 BOOKS (6 authentic questions/lesson!)
   function mountLessonExam() {
     const host = document.getElementById('topikExamArena');
     if (!host) return;
     const lessonId = document.body.dataset.lessonId || '';
-    const qs = EXAM_BANK.filter((q) => q.lessonId === lessonId);
+    const allQs = getAllQuestions();
+    const qs = allQs.filter((q) => q.lessonId === lessonId);
     if (!qs.length) return;
 
     const isVocab = lessonId.startsWith('vocab-');
+    const isWriting = lessonId.startsWith('writing-');
+    const title = isWriting
+      ? `Luyện Chẩn đoán Viết TOPIK II (${qs.length} câu chuẩn Kỳ 35–96)`
+      : isVocab
+      ? `Luyện Đề Thi TOPIK II Thực chiến (${qs.length} câu Từ vựng, Đồng nghĩa & Mạch văn)`
+      : `Luyện Đề Thi TOPIK II Thực chiến (${qs.length} câu Đọc 1–4, 16–18 & Viết 51–52)`;
+
     createExamWidget(host, {
       scopeKey: `lesson-${lessonId}`,
-      title: isVocab
-        ? 'Luyện Đề Thi TOPIK II Thực chiến (Từ vựng, Đồng nghĩa & Mạch văn)'
-        : 'Luyện Đề Thi TOPIK II Thực chiến (Đọc Câu 1–4, 16–18 & Viết Câu 51–52)',
-      subtitle: 'Làm trọn 4 câu chuẩn form đề thi TOPIK II các kỳ 35–96, xem chấm điểm chi tiết, phân tích 3 bẫy sai và lưu câu sai tự động.',
+      title,
+      subtitle: 'Tự động trộn 4 phương án mỗi lượt — nộp bài để xem chấm điểm chi tiết, mổ xẻ 3 đáp án nhiễu và lưu câu sai tự động.',
       questions: qs,
       isFullArena: false,
     });
   }
 
-  // Mount Full Mock Exam Arena on exam.html
+  // Mount Custom Multi-Book Exam Builder on exam.html (204 questions across ALL 3 BOOKS!)
   function mountFullExamArena() {
     const arena = document.getElementById('topikFullExamArena');
     if (!arena) return;
 
-    let selectedTrack = 'mixed'; // 'mixed' | 'grammar' | 'vocab' | 'wrong'
-    let selectedCount = 16;
+    const allQs = getAllQuestions();
+    let selectedBooks = new Set(['grammar', 'vocab', 'writing']);
+    let wrongOnly = false;
+    let selectedLessons = new Set(); // empty = all lessons of selected books
+    let selectedType = 'all';
+    let selectedLevel = 'all';
+    let selectedCount = 18;
+    let showLessonPicker = false;
     let activeWidget = null;
 
-    function getPool(track) {
-      if (track === 'grammar') return EXAM_BANK.filter((q) => q.book === 'grammar');
-      if (track === 'vocab') return EXAM_BANK.filter((q) => q.book === 'vocab');
-      if (track === 'wrong') {
-        const ws = getWrongSet();
-        return EXAM_BANK.filter((q) => ws.has(q.id));
-      }
-      return EXAM_BANK;
+    function getFilteredPool() {
+      const ws = wrongOnly ? getWrongSet() : null;
+      return allQs.filter((q) => {
+        if (wrongOnly) {
+          if (!ws.has(q.id)) return false;
+        } else {
+          if (!selectedBooks.has(q.book)) return false;
+          if (selectedLessons.size > 0 && !selectedLessons.has(q.lessonId)) return false;
+        }
+        if (!matchTypeBucket(q, selectedType)) return false;
+        if (!matchLevelBucket(q, selectedLevel)) return false;
+        return true;
+      });
     }
 
     function updateCounters() {
@@ -1487,7 +1602,152 @@
       const hist = readJson(STORAGE_HISTORY, {});
       const doneLessons = Object.keys(hist).filter((k) => k.startsWith('lesson-')).length;
       const doneEl = document.getElementById('arenaDoneLessons');
-      if (doneEl) doneEl.textContent = `${doneLessons}/22 bài đã luyện`;
+      if (doneEl) doneEl.textContent = `${doneLessons}/34 bài đã luyện`;
+      const totalEl = document.getElementById('arenaTotalBank');
+      if (totalEl) totalEl.textContent = `${allQs.length} Câu`;
+    }
+
+    function renderControls() {
+      const ctrlEl = document.getElementById('arenaCustomControls');
+      if (!ctrlEl) return;
+      const pool = getFilteredPool();
+      const wsCount = getWrongSet().size;
+
+      const visibleLessons = LESSON_CATALOG.filter((l) => selectedBooks.has(l.book));
+      const lessonPickerHtml = !wrongOnly && showLessonPicker
+        ? `
+          <div class="ex-lesson-drawer">
+            <div class="ex-lesson-drawer-head">
+              <span>Chọn bài học cụ thể muốn ghép vào đề (${selectedLessons.size ? `đang chọn ${selectedLessons.size} bài` : 'mặc định: tất cả bài của sách đã tick'}):</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="ex-mini-btn" data-arena-clear-lessons>↺ Chọn tất cả</button>
+              </div>
+            </div>
+            <div class="ex-lesson-chips">
+              ${visibleLessons
+                .map((l) => `<button type="button" class="ex-lchip ${selectedLessons.has(l.id) ? 'active' : ''}" data-arena-lesson="${l.id}">${escapeHtml(l.label)}</button>`)
+                .join('')}
+            </div>
+          </div>`
+        : '';
+
+      ctrlEl.innerHTML = `
+        <div class="ex-arena-group">
+          <span class="ex-arena-label">1. Chọn Cuốn sách (chọn 1 hoặc ghép nhiều cuốn):</span>
+          <div class="ex-arena-pills">
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">📘 Cuốn 1: Ngữ pháp (72)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">🗓️ Cuốn 2: Từ vựng 30 Ngày (60)</button>
+            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">✍️ Cuốn 3: Viết 51–54 (72)</button>
+            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>🔁 Chỉ Sổ Câu Sai (${wsCount})</button>
+            ${!wrongOnly ? `<button type="button" class="ex-mini-btn ${showLessonPicker || selectedLessons.size ? 'active' : ''}" data-arena-toggle-lessons>📑 ${selectedLessons.size ? `Đang lọc ${selectedLessons.size} bài ▾` : 'Chọn bài cụ thể ▾'}</button>` : ''}
+          </div>
+        </div>
+        ${lessonPickerHtml}
+        <div class="ex-arena-group">
+          <span class="ex-arena-label">2. Dạng câu thi TOPIK II:</span>
+          <div class="ex-arena-pills">
+            <button type="button" class="ex-mini-btn ${selectedType === 'all' ? 'active' : ''}" data-arena-type="all">Tất cả dạng</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c12' ? 'active' : ''}" data-arena-type="c12">Đọc Câu 1–2 (Ngữ pháp/Từ vựng)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c34' ? 'active' : ''}" data-arena-type="c34">Đọc Câu 3–4 (Đồng nghĩa/Thành ngữ)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c1618' ? 'active' : ''}" data-arena-type="c1618">Đọc Câu 16–18 (Mạch văn)</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c5152' ? 'active' : ''}" data-arena-type="c5152">Viết Câu 51–52</button>
+            <button type="button" class="ex-mini-btn ${selectedType === 'c5354' ? 'active' : ''}" data-arena-type="c5354">Viết Câu 53–54 (Biểu đồ &amp; Văn viết)</button>
+          </div>
+        </div>
+        <div class="ex-arena-group">
+          <span class="ex-arena-label">3. Cấp độ &amp; Số câu:</span>
+          <div class="ex-arena-pills">
+            <button type="button" class="ex-mini-btn ${selectedLevel === 'all' ? 'active' : ''}" data-arena-lvl="all">Mọi cấp</button>
+            <button type="button" class="ex-mini-btn ${selectedLevel === '34' ? 'active' : ''}" data-arena-lvl="34">Cấp 3–4</button>
+            <button type="button" class="ex-mini-btn ${selectedLevel === '56' ? 'active' : ''}" data-arena-lvl="56">Cấp 5–6</button>
+            <span style="width:1px;height:20px;background:var(--border-strong);margin:0 4px;"></span>
+            <button type="button" class="ex-mini-btn ${selectedCount === 10 ? 'active' : ''}" data-arena-count="10">10 câu</button>
+            <button type="button" class="ex-mini-btn ${selectedCount === 18 ? 'active' : ''}" data-arena-count="18">18 câu</button>
+            <button type="button" class="ex-mini-btn ${selectedCount === 30 ? 'active' : ''}" data-arena-count="30">30 câu</button>
+            <button type="button" class="ex-mini-btn ${selectedCount === 50 ? 'active' : ''}" data-arena-count="50">50 câu</button>
+            <button type="button" class="ex-mini-btn ${selectedCount === 999 ? 'active' : ''}" data-arena-count="999">Toàn bộ (${pool.length})</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-left:auto;padding:8px 16px;font-size:13px;" data-arena-launch>🚀 Tạo đề mới (${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)}/${pool.length} câu khớp)</button>
+        </div>
+      `;
+
+      ctrlEl.querySelectorAll('[data-arena-book]').forEach((b) => {
+        b.addEventListener('click', () => {
+          wrongOnly = false;
+          const bk = b.dataset.arenaBook;
+          if (selectedBooks.has(bk) && selectedBooks.size > 1) selectedBooks.delete(bk);
+          else selectedBooks.add(bk);
+          // Prune selected lessons belonging to deselected books
+          selectedLessons = new Set(Array.from(selectedLessons).filter((lid) => {
+            const m = LESSON_MAP.get(lid);
+            return m && selectedBooks.has(m.book);
+          }));
+          renderControls();
+          launchSet();
+        });
+      });
+
+      const wrongBtn = ctrlEl.querySelector('[data-arena-wrong-only]');
+      if (wrongBtn) {
+        wrongBtn.addEventListener('click', () => {
+          wrongOnly = !wrongOnly;
+          renderControls();
+          launchSet();
+        });
+      }
+
+      const togLes = ctrlEl.querySelector('[data-arena-toggle-lessons]');
+      if (togLes) {
+        togLes.addEventListener('click', () => {
+          showLessonPicker = !showLessonPicker;
+          renderControls();
+        });
+      }
+
+      const clrLes = ctrlEl.querySelector('[data-arena-clear-lessons]');
+      if (clrLes) {
+        clrLes.addEventListener('click', () => {
+          selectedLessons.clear();
+          renderControls();
+          launchSet();
+        });
+      }
+
+      ctrlEl.querySelectorAll('[data-arena-lesson]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const lid = b.dataset.arenaLesson;
+          if (selectedLessons.has(lid)) selectedLessons.delete(lid);
+          else selectedLessons.add(lid);
+          renderControls();
+        });
+      });
+
+      ctrlEl.querySelectorAll('[data-arena-type]').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedType = b.dataset.arenaType;
+          renderControls();
+          launchSet();
+        });
+      });
+
+      ctrlEl.querySelectorAll('[data-arena-lvl]').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedLevel = b.dataset.arenaLvl;
+          renderControls();
+          launchSet();
+        });
+      });
+
+      ctrlEl.querySelectorAll('[data-arena-count]').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedCount = Number(b.dataset.arenaCount);
+          renderControls();
+          launchSet();
+        });
+      });
+
+      const launchBtn = ctrlEl.querySelector('[data-arena-launch]');
+      if (launchBtn) launchBtn.addEventListener('click', launchSet);
     }
 
     function launchSet() {
@@ -1495,53 +1755,35 @@
       if (!mountEl) return;
       if (activeWidget) activeWidget.stopTimer();
 
-      const pool = getPool(selectedTrack);
-      if (selectedTrack === 'wrong' && pool.length === 0) {
+      const pool = getFilteredPool();
+      if (pool.length === 0) {
         mountEl.innerHTML = `
           <div class="ex-empty-wrong">
-            <div style="font-size:36px;">🎉</div>
-            <strong>Sổ Câu Sai đang trống!</strong>
-            <p>Bạn chưa có câu sai nào cần ôn bù (hoặc đã chinh phục lại hết 100%). Hãy chọn bộ đề Tổng hợp / Ngữ pháp / Từ vựng ở trên để thử sức nhé.</p>
+            <div style="font-size:36px;">${wrongOnly ? '🎉' : '🔍'}</div>
+            <strong>${wrongOnly ? 'Sổ Câu Sai đang trống!' : 'Không có câu hỏi nào khớp tổ hợp bộ lọc hiện tại'}</strong>
+            <p>${wrongOnly ? 'Bạn chưa có câu sai nào cần ôn bù (hoặc đã chinh phục lại hết 100%). Bỏ chọn "Chỉ Sổ Câu Sai" để luyện bộ đề 204 câu chuẩn Kỳ 35–96!' : 'Hãy mở rộng thêm Dạng câu, Cấp độ hoặc chọn thêm Cuốn sách ở bộ lọc phía trên nhé.'}</p>
           </div>`;
         return;
       }
 
       const count = selectedCount === 999 ? pool.length : Math.min(selectedCount, pool.length);
       const picked = shuffle(pool).slice(0, count);
-      const trackTitles = {
-        mixed: `Đề Thực chiến Hỗn hợp TOPIK II (${count} câu Ngữ pháp + Từ vựng)`,
-        grammar: `Đề Chuyên sâu Ngữ pháp TOPIK II (${count} câu chuẩn Kỳ 35–96)`,
-        vocab: `Đề Chuyên sâu Từ vựng & Đồng nghĩa TOPIK II (${count} câu chuẩn Kỳ 35–96)`,
-        wrong: `Ôn dứt điểm Sổ Câu Sai (${count} câu từng làm sai)`,
-      };
+      const bookNames = wrongOnly
+        ? 'Sổ Câu Sai'
+        : Array.from(selectedBooks).map((k) => (k === 'grammar' ? 'Ngữ pháp' : k === 'vocab' ? 'Từ vựng' : 'Viết 51–54')).join(' + ');
 
       activeWidget = createExamWidget(mountEl, {
-        scopeKey: `arena-${selectedTrack}-${count}`,
-        title: trackTitles[selectedTrack],
-        subtitle: 'Nộp bài để nhận Bảng Chẩn đoán cấp độ TOPIK II, biểu đồ độ chính xác theo từng dạng câu và giải thích từng đáp án nhiễu.',
+        scopeKey: `arena-${wrongOnly ? 'wrong' : Array.from(selectedBooks).sort().join('_')}-${selectedType}-${count}`,
+        title: `Đề Tùy biến TOPIK II: ${bookNames} (${count} câu)`,
+        subtitle: 'Trộn ngẫu nhiên câu hỏi & 4 phương án theo đúng tổ hợp bạn chọn. Nộp bài để nhận báo cáo chẩn đoán đa-sách + link quay lại bài học bị yếu.',
         questions: picked,
-        isFullArena: selectedTrack !== 'wrong',
-        onRefreshCounts: updateCounters,
+        isFullArena: !wrongOnly,
+        onRefreshCounts: () => { updateCounters(); renderControls(); },
       });
     }
 
-    arena.querySelectorAll('[data-arena-track]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedTrack = btn.dataset.arenaTrack;
-        arena.querySelectorAll('[data-arena-track]').forEach((b) => b.classList.toggle('active', b === btn));
-        launchSet();
-      });
-    });
-
-    arena.querySelectorAll('[data-arena-count]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedCount = Number(btn.dataset.arenaCount);
-        arena.querySelectorAll('[data-arena-count]').forEach((b) => b.classList.toggle('active', b === btn));
-        launchSet();
-      });
-    });
-
     updateCounters();
+    renderControls();
     launchSet();
   }
 

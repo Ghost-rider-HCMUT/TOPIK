@@ -939,6 +939,231 @@
         },
       ],
     },
+
+    // =========================================================================
+    // CUỐN 03: TOPIK 쓰기의 모든 것 (12 SƠ ĐỒ TƯ DUY VIẾT CÂU 51–54)
+    // =========================================================================
+    'writing-01': {
+      title: 'Quy trình 5 Phút Giải Câu 51 (Thực dụng · Dạng 1–5)',
+      subtitle: 'Đi đúng 3 bước: Đọc Tiêu đề → Quét dấu câu cuối ngoặc → Chốt đuôi trang trọng -습니다 / -습니까?.',
+      scenarios: [{
+        id: 'wr01', label: 'Luồng xử lý Câu 51',
+        nodes: [
+          { id: 't', x: 95, y: 115, title: 'Đọc Tiêu đề', sub: 'Thông báo / Q&A / Cấm', color: 'violet' },
+          { id: 'p', x: 345, y: 115, title: 'Soi Dấu cuối ngoặc', sub: '( ). · ( )? · ( )', color: 'amber' },
+          { id: 'f', x: 605, y: 60, title: 'Đuôi Kết thúc', sub: '-습니다 / -습니까?', color: 'emerald' },
+          { id: 'c', x: 605, y: 170, title: 'Đuôi Nối (không dấu)', sub: '-(으)면 / -지만 / -아서', color: 'blue' },
+        ],
+        steps: [
+          { from: 't', to: 'p', color: 'violet', label: 'Xác định mục đích', badge: 'BƯỚC 1 / 3', headline: 'Xác định ngay loại văn bản & từ nối trước-sau ô trống', detail: 'Đọc tiêu đề biết ngay đang thông báo tuyển sinh, hỏi học phí, cấm đoán hay xin lượng thứ bảo trì.', telemetry: 'CLUE: 그리고 · 그런데 · 만약 · 혹시 · 불편을 드려' },
+          { from: 'p', to: 'f', color: 'emerald', label: 'Có dấu . hoặc ?', badge: 'BƯỚC 2 / 3', headline: 'Có dấu ( . ) dùng -습니다/-시기 바랍니다 · Có dấu ( ? ) dùng -습니까?', detail: 'Tuyệt đối không dùng văn nói -아/어요 hay văn viết -는다/ㄴ다 ở Câu 51.', telemetry: 'EX: 신청해 주시기 바랍니다. / 이용할 수 있습니까?' },
+          { from: 'p', to: 'c', color: 'blue', label: 'Không có dấu câu', badge: 'BƯỚC 3 / 3', headline: 'Ô trống giữa câu (không có dấu .) → BẮT BUỘC dùng đuôi nối!', detail: 'Lỗi mất điểm hay gặp nhất là điền -습니다 vào ô trống giữa câu không có dấu chấm.', telemetry: 'EX: 필요한 것이 있으면 (전화해 주시기 바랍니다).' },
+        ],
+      }],
+    },
+
+    'writing-02': {
+      title: 'Ma trận 5 Dạng Giao tiếp Ứng xử Lịch sự (Câu 51 · Dạng 6–10)',
+      subtitle: 'Chọn đúng sắc thái mềm mại cho Email & Thư tín: Nhờ vả, Từ chối khéo, Mời, Xin lỗi, Kiến nghị.',
+      scenarios: [{
+        id: 'wr02', label: 'Ứng xử Câu 51',
+        nodes: [
+          { id: 'ctx', x: 95, y: 115, title: 'Quan hệ giao tiếp', sub: 'Email / Thư góp ý', color: 'violet' },
+          { id: 'req', x: 375, y: 55, title: 'Nhờ vả / Kiến nghị', sub: '주시면 감사/좋겠습니다', color: 'emerald' },
+          { id: 'ref', x: 375, y: 175, title: 'Từ chối / Xin lỗi', sub: '고 싶지만 / 게 되어 죄송', color: 'rose' },
+          { id: 'end', x: 745, y: 115, title: 'Câu chốt thiện chí', sub: '다음 기회에 / 주의하겠습니다', color: 'blue' },
+        ],
+        steps: [
+          { from: 'ctx', to: 'req', color: 'emerald', label: 'Đề nghị mềm mại', badge: 'BƯỚC 1 / 3', headline: 'Nhờ vả: V-아/어 주시면 감사하겠습니다 · Kiến nghị: V-아/어 주시면 좋겠습니다', detail: 'Mềm mại và lịch sự hơn nhiều so với mệnh lệnh thẳng.', telemetry: 'EX: 서류를 확인해 주시면 감사하겠습니다.' },
+          { from: 'ctx', to: 'ref', color: 'rose', label: 'Từ chối lịch sự', badge: 'BƯỚC 2 / 3', headline: 'Từ chối khéo luôn bày tỏ mong muốn trước rồi mới nêu lý do!', detail: 'Dùng -고 싶지만 (rất muốn nhưng...) hoặc -게 되어 죄송합니다 (xin lỗi vì đành phải...).', telemetry: 'EX: 꼭 참석하고 싶지만 출장 때문에 어렵게 되었습니다.' },
+          { from: 'ref', to: 'end', color: 'blue', label: 'Giữ mối quan hệ', badge: 'BƯỚC 3 / 3', headline: 'Hứa hẹn dịp sau hoặc cam kết khắc phục bằng -겠습니다', detail: 'Tạo kết thư hoàn hảo chuẩn văn hóa giao tiếp Hàn Quốc.', telemetry: 'EX: 다음 모임에는 꼭 참석하겠습니다.' },
+        ],
+      }],
+    },
+
+    'writing-03': {
+      title: 'Bản đồ Logic 4 Mô hình Đoạn văn Câu 52 (Diễn dịch – Chuyển ngoặt)',
+      subtitle: 'Câu 52 dùng 100% đuôi -는다/ㄴ다/다 — đọc từ nối để suy ra ngay chiều nghĩa của ô trống.',
+      scenarios: [{
+        id: 'wr03', label: 'Logic Câu 52',
+        nodes: [
+          { id: 'top', x: 95, y: 115, title: 'Câu Chủ đề (화제)', sub: 'Hiện tượng / Thói quen', color: 'violet' },
+          { id: 'why', x: 375, y: 55, title: 'Giải thích / Ví dụ', sub: '왜냐하면 / 예를 들어', color: 'blue' },
+          { id: 'flip', x: 375, y: 175, title: 'Chuyển ngoặt', sub: '그러나 / 오히려', color: 'rose' },
+          { id: 'out', x: 745, y: 115, title: 'Chốt văn viết', sub: '따라서 ~해야 한다', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'top', to: 'why', color: 'blue', label: 'Cùng chiều (+)', badge: 'BƯỚC 1 / 3', headline: 'Thấy 왜냐하면 → khóa cuối câu bằng -기 때문이다', detail: '90% từ vựng cần điền đã nằm sẵn ngay trong câu chủ đề phía trước.', telemetry: 'EX: 왜냐하면 체온을 유지해 주기 때문이다.' },
+          { from: 'top', to: 'flip', color: 'rose', label: 'Đảo chiều (−)', badge: 'BƯỚC 2 / 3', headline: 'Thấy 그러나 / 하지만 → đảo nghĩa động từ/tính từ câu trước!', detail: 'Ví dụ câu trước là 건강에 좋다 → sau 그러나 điền 오히려 해가 될 수 있다.', telemetry: 'EX: 그러나 지나치게 먹으면 오히려 건강을 해친다.' },
+          { from: 'flip', to: 'out', color: 'emerald', label: 'Chốt -는다/ㄴ다', badge: 'BƯỚC 3 / 3', headline: 'Kiểm tra đuôi văn viết: V(-는다/ㄴ다) · A/있다(-다)', detail: 'Tuyệt đối tránh bẫy 있는다 ❌ hay 크는다 ❌.', telemetry: 'EX: 따라서 정해진 양에 맞게 섭취해야 한다.' },
+        ],
+      }],
+    },
+
+    'writing-04': {
+      title: 'Kỹ thuật "Soi Gương Đối Xứng" cho 3 Mô hình Nâng cao Câu 52',
+      subtitle: 'Áp dụng cho Trích dẫn tục ngữ, Phân tích Ưu–Nhược điểm và So sánh 2 đối tượng trái chiều.',
+      scenarios: [{
+        id: 'wr04', label: '3 Mô hình Nâng cao',
+        nodes: [
+          { id: 'a', x: 95, y: 115, title: 'Trích dẫn / Nhóm A', sub: '속담 · 장점 · 아침형', color: 'violet' },
+          { id: 'b', x: 395, y: 115, title: 'Cầu nối Soi gương', sub: '이는 ~다는 뜻 · 반면에', color: 'amber' },
+          { id: 'c', x: 735, y: 115, title: 'Nhóm B / Kết luận', sub: '단점 · 보완해야 한다', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'a', to: 'b', color: 'violet', label: 'Trích dẫn / Giải nghĩa', badge: 'BƯỚC 1 / 2', headline: 'Gặp tục ngữ \'~\'라는 말이 있다 → giải nghĩa bằng 이는 ~다는 뜻이다', detail: 'Trích dẫn nghiên cứu: 연구 결과에 따르면 ~다고 한다.', telemetry: 'EX: 이는 시작하면 절반은 이룬 것과 같다는 뜻이다.' },
+          { from: 'b', to: 'c', color: 'emerald', label: 'Đối xứng 반면에', badge: 'BƯỚC 2 / 2', headline: 'Soi gương cấu trúc: A는 ~장점이 있다 ↔ 반면에 B는 ~단점도 있다', detail: 'Hoặc đối xứng 2 đối tượng rồi chốt cân bằng bằng 보완해야 한다.', telemetry: 'EX: 반면에 저녁형 인간은 밤에 업무 효율이 높다.' },
+        ],
+      }],
+    },
+
+    'writing-05': {
+      title: 'Kiến trúc 3 Khối Câu 53 (200–300자 · 30 Điểm trong 10 Phút)',
+      subtitle: 'Chỉ viết 1 đoạn duy nhất (lùi 1 ô), KHÔNG viết tiêu đề, KHÔNG nêu ý kiến cá nhân!',
+      scenarios: [{
+        id: 'wr05', label: '3 Khối Câu 53',
+        nodes: [
+          { id: 'm1', x: 95, y: 115, title: '1. Mở bài (50자)', sub: 'Cơ quan + Đối tượng', color: 'violet' },
+          { id: 'm2', x: 380, y: 115, title: '2. Biểu đồ (120자)', sub: 'Thứ hạng / Tăng-Giảm', color: 'blue' },
+          { id: 'm3', x: 695, y: 115, title: '3. Hộp thông tin (100자)', sub: 'Nguyên nhân / Triển vọng', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'm1', to: 'm2', color: 'violet', label: '조사 개요 → 현황', badge: 'BƯỚC 1 / 2', headline: '[기관]에서 [대상]을 대상으로 [주제]에 대해 조사했다.', detail: 'Vào thẳng số liệu bằng 조사 결과에 따르면 — không lan man!', telemetry: 'EX: 2015년 54조 원에서 2018년 110조 원으로 2배 급증했다.' },
+          { from: 'm2', to: 'm3', color: 'emerald', label: 'Nối sang Hộp phải', badge: 'BƯỚC 2 / 2', headline: 'Dùng 반면에 đối chiếu 2 nhóm rồi chuyển sang hộp Nguyên nhân/Triển vọng', detail: 'Đảm bảo tổng số chữ nằm gọn trong 250–290자 (13–15 dòng giấy 원고지).', telemetry: 'EX: 반면에 스마트폰 이용 비중은 62%로 크게 상승했다.' },
+        ],
+      }],
+    },
+
+    'writing-06': {
+      title: '7 Mô-đun Chuyển Gạch Đầu Dòng Khô → Câu Văn Cấp 5–6 (Câu 53)',
+      subtitle: 'Mọi cụm danh từ trong đề (취업난 심화, 제도 개선) đều mở rộng thành mệnh đề động từ mượt mà.',
+      scenarios: [{
+        id: 'wr06', label: '7 Hộp Thông tin',
+        nodes: [
+          { id: 'box', x: 95, y: 115, title: 'Từ khóa Đề (N)', sub: '취업난 심화 / 대책', color: 'amber' },
+          { id: 'c1', x: 385, y: 55, title: 'Nguyên nhân (원인)', sub: '첫째 ~기 때문이다', color: 'violet' },
+          { id: 'c2', x: 385, y: 175, title: 'Đối sách / Hiệu quả', sub: '~해야 한다 / 기대된다', color: 'emerald' },
+          { id: 'c3', x: 740, y: 115, title: 'Triển vọng (전망)', sub: '~할 것으로 전망된다', color: 'blue' },
+        ],
+        steps: [
+          { from: 'box', to: 'c1', color: 'violet', label: 'Mở rộng Nguyên nhân', badge: 'BƯỚC 1 / 3', headline: '이러한 현상이 나타난 원인으로는 두 가지를 들 수 있다.', detail: 'Tách rõ 첫째 (~기 때문이다) và 둘째 (~에도 그 원인이 있다) để tránh lặp cấu trúc.', telemetry: 'EX: 첫째, 대졸자의 취업난이 심화되었기 때문이다.' },
+          { from: 'box', to: 'c2', color: 'emerald', label: 'Giải pháp / Ưu-Nhược', badge: 'BƯỚC 2 / 3', headline: 'Đổi cụm N → động từ hành động hoặc cặp 장점 ↔ 반면에 단점', detail: 'Ví dụ: 인식 개선 → 인식을 개선해야 한다; 인건비 절감 → 인건비를 절감할 수 있다.', telemetry: 'EX: 우선 시민들의 인식을 개선해야 한다.' },
+          { from: 'c1', to: 'c3', color: 'blue', label: 'Chốt Dự báo', badge: 'BƯỚC 3 / 3', headline: 'Khóa bài bằng 이러한 추세가 계속된다면 ~할 것으로 전망된다', detail: 'Cụm dự báo chuẩn sách gốc trang 92, dùng cho mọi mốc năm tương lai (2030년...).', telemetry: 'EX: 2030년에는 60%에 그칠 것으로 전망된다.' },
+        ],
+      }],
+    },
+
+    'writing-07': {
+      title: 'Ma trận Lắp ghép 8 Dạng Đề 300 Chữ Hoàn Chỉnh (Câu 53)',
+      subtitle: 'Ghép 3 mảnh ghép thành 1 đoạn văn 250–290 chữ khớp mọi kỳ thi TOPIK II từ Kỳ 35 đến Kỳ 96.',
+      scenarios: [{
+        id: 'wr07', label: '8 Khuôn 300자',
+        nodes: [
+          { id: 's1', x: 95, y: 115, title: 'Khung 1–2', sub: '현황-원인(-방안)', color: 'violet' },
+          { id: 's2', x: 345, y: 115, title: 'Khung 3–5', sub: '원인-전망/과제/배경', color: 'blue' },
+          { id: 's3', x: 595, y: 115, title: 'Khung 6–8', sub: '영향 · 효과 · 장단점', color: 'emerald' },
+          { id: 'ok', x: 805, y: 115, title: 'Đạt 28–30đ', sub: '250–290자 · 0 lỗi', color: 'amber' },
+        ],
+        steps: [
+          { from: 's1', to: 's2', color: 'violet', label: 'Bổ sung tương lai', badge: 'BƯỚC 1 / 3', headline: 'Nhóm phổ biến nhất (Kỳ 64, 83): Biểu đồ + 2 Nguyên nhân + Dự báo', detail: 'Nếu hộp có tới 3 mục, gộp 2 nguyên nhân vào 1 câu (A와 B로 인한 것으로 분석된다) để không vượt 300 chữ.', telemetry: 'EX: 1인 가구 비율이 2030년에는 42%를 돌파할 것으로 전망된다.' },
+          { from: 's2', to: 's3', color: 'blue', label: 'Nhóm Tác động', badge: 'BƯỚC 2 / 3', headline: 'Nhóm Hiệu quả / Ưu-Nhược điểm (Kỳ 47, 60, 76)', detail: 'Dùng ~뿐만 아니라 ~에도 효과가 있다 hoặc 장점으로는 ~ 꼽을 수 있다. 반면에 ~ 단점도 지적된다.', telemetry: 'EX: 무인 매장 수가 4배 급증한 것으로 나타났다.' },
+          { from: 's3', to: 'ok', color: 'emerald', label: 'Soát 60 giây', badge: 'BƯỚC 3 / 3', headline: 'Kiểm tra đủ 100% số liệu đề + 13–15 dòng giấy 원고지', detail: 'Không thiếu 1 mốc năm hay gạch đầu dòng nào = chắc chắn trên 25/30 điểm!', telemetry: 'CHECK: 1 đoạn · 0 tiêu đề · 0 ý kiến cá nhân' },
+        ],
+      }],
+    },
+
+    'writing-08': {
+      title: 'Bộ Lọc Chuyển Đổi 구어체 (Văn nói) → 문어체 (Văn viết Câu 54)',
+      subtitle: 'Loại bỏ 4 nhóm lỗi khẩu ngữ để ăn trọn 26 điểm Ngôn ngữ học thuật của Câu 54.',
+      scenarios: [{
+        id: 'wr08', label: 'Bộ lọc 문어체',
+        nodes: [
+          { id: 'bad', x: 95, y: 115, title: 'Văn nói (구어체)', sub: '해요 · 근데 · 젤 · 건', color: 'rose' },
+          { id: 'f1', x: 380, y: 55, title: 'Đổi Đuôi & Rút gọn', sub: '-는다/다 · 것은/것이', color: 'violet' },
+          { id: 'f2', x: 380, y: 175, title: 'Nâng Từ vựng & Nối', sub: '그러나 · 매우 · 앞서', color: 'blue' },
+          { id: 'good', x: 740, y: 115, title: 'Chuẩn 문어체', sub: '26đ Ngôn ngữ C54', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'bad', to: 'f1', color: 'rose', label: 'Lọc đuôi & viết tắt', badge: 'BƯỚC 1 / 3', headline: 'Cấm tuyệt đối: -아/어요, -거든요, -잖아요, -ㅂ시다, 건/게/뭘', detail: 'Luôn viết đầy đủ tiểu từ (을/를, 은/는) và đổi đuôi sang -는다/ㄴ다/다 hoặc -아야/어야 한다.', telemetry: 'FIX: 제일 중요한 건 → 가장 중요한 것은' },
+          { from: 'bad', to: 'f2', color: 'blue', label: 'Nâng cấp từ nối', badge: 'BƯỚC 2 / 3', headline: 'Thay 근데 → 그러나 · 진짜 → 매우 · 아까 말했는데 → 앞서 언급했듯이', detail: 'Kết hợp từ chỉ thị 이러한, 이는, 이로 인해 để câu trước dính chặt câu sau.', telemetry: 'FIX: 근데 진짜 많아요 → 그러나 매우 많다' },
+          { from: 'f1', to: 'good', color: 'emerald', label: 'Văn phong học thuật', badge: 'BƯỚC 3 / 3', headline: 'Bỏ xưng hô 여러분/당신 → dùng 우리 / 개인 / 현대인', detail: 'Giữ giọng văn khách quan, chừng mực xuyên suốt cả 650 chữ.', telemetry: 'CHECK: 0 bị động kép (~되어지다 ❌ → ~되다 ✅)' },
+        ],
+      }],
+    },
+
+    'writing-09': {
+      title: 'Cấu trúc 3 Lớp cho 1 Đoạn Văn 200 Chữ (한 단락 쓰기 · Nhóm 1–6)',
+      subtitle: 'Mỗi câu hỏi nhỏ của đề Câu 54 = 1 đoạn 180–200 chữ theo đúng 3 lớp không bao giờ bí ý.',
+      scenarios: [{
+        id: 'wr09', label: '3 Lớp Đoạn văn',
+        nodes: [
+          { id: 'l1', x: 95, y: 115, title: '1. Câu Chủ đề', sub: '45자 · Trả lời thẳng', color: 'violet' },
+          { id: 'l2', x: 365, y: 115, title: '2. Mở rộng 2 Tầng', sub: '100자 · Cá nhân + XH', color: 'blue' },
+          { id: 'l3', x: 655, y: 115, title: '3. Câu Chốt đoạn', sub: '45자 · 이처럼 / 결국', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'l1', to: 'l2', color: 'violet', label: 'Đào sâu 2 nhánh', badge: 'BƯỚC 1 / 2', headline: 'Trả lời thẳng câu hỏi nhỏ rồi chẻ 2 ý: 첫째/둘째 hoặc Cá nhân + Xã hội', detail: 'Với đoạn Giải pháp (방안), luôn chia Tầng 1 Cá nhân (개인적 차원) + Tầng 2 Chính phủ/Xã hội (사회적 차원).', telemetry: 'EX: 먼저 개인적 차원에서는 ~해야 한다. 동시에 정부는 ~' },
+          { from: 'l2', to: 'l3', color: 'emerald', label: 'Khóa mạch đoạn', badge: 'BƯỚC 2 / 2', headline: 'Chốt đoạn bằng 이처럼 / 결국 ~할 때 비로소 해결될 수 있다', detail: 'Giúp đoạn văn trọn vẹn 180–200 chữ, logic khép kín chuẩn Cấp 5–6.', telemetry: 'EX: 이처럼 배려와 공감을 바탕으로 대화할 때 진정한 소통이 이루어진다.' },
+        ],
+      }],
+    },
+
+    'writing-10': {
+      title: '4 Chiến thuật Mở bài (p. 215) & Công thức Tán thành/Phản đối',
+      subtitle: 'Không bao giờ chép nguyên đề bài — đặt bút viết Mở bài sắc bén ngay 2 phút đầu tiên!',
+      scenarios: [{
+        id: 'wr10', label: 'Mở bài & Lập luận',
+        nodes: [
+          { id: 'op', x: 95, y: 115, title: '4 Kiểu Mở bài', sub: 'Bối cảnh / Định nghĩa', color: 'violet' },
+          { id: 'con', x: 380, y: 55, title: 'Nhượng bộ phe kia', sub: '물론 ~에도 일리가 있다', color: 'amber' },
+          { id: 'pro', x: 380, y: 175, title: 'Phản chứng giả định', sub: '만약 ~이 없다면', color: 'blue' },
+          { id: 'cl', x: 740, y: 115, title: 'Kết bài 60자', sub: '~해야 할 것이다', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'op', to: 'con', color: 'amber', label: 'Lập luận sắc bén', badge: 'BƯỚC 1 / 3', headline: 'Đề Tán thành/Phản đối: Thừa nhận phe kia 1 câu rồi lật ngược bằng 그러나!', detail: 'Giám khảo cực thích tư duy đa chiều trước khi khẳng định lập trường cá nhân.', telemetry: 'EX: 물론 ~라는 주장에도 일리가 있다. 그러나 필자는 ~에 동의한다.' },
+          { from: 'op', to: 'pro', color: 'blue', label: 'Tăng chiều sâu', badge: 'BƯỚC 2 / 3', headline: 'Đề Tầm quan trọng: Thêm 1 câu phản chứng "만약 N이/가 없다면..."', detail: 'Chỉ ra hậu quả khi thiếu N làm bật lên giá trị không thể thay thế của N.', telemetry: 'EX: 만약 창의력이 없다면 사회는 정체될 것이다.' },
+          { from: 'con', to: 'cl', color: 'emerald', label: 'Chốt hướng tương lai', badge: 'BƯỚC 3 / 3', headline: 'Kết bài 2 câu (60자): Tóm lại + lời kêu gọi ~해야 할 것이다', detail: 'Tuyệt đối không mở thêm luận điểm mới toanh ở Kết bài.', telemetry: 'EX: 이러한 노력이 이어진다면 더욱 건강한 사회로 나아갈 수 있을 것이다.' },
+        ],
+      }],
+    },
+
+    'writing-11': {
+      title: 'Bản đồ 4 Đoạn · 650 Chữ Hoàn Chỉnh Cho 5 Dạng Đề Câu 54',
+      subtitle: 'Chia đều 90 + 180 + 180 + 200 = 650 chữ, trả lời đúng 100% cả 3 câu hỏi nhỏ của đề thi thật.',
+      scenarios: [{
+        id: 'wr11', label: 'Bản đồ 650자',
+        nodes: [
+          { id: 'p1', x: 95, y: 115, title: 'Đoạn 1 · Mở', sub: '~90자 (2–3 câu)', color: 'violet' },
+          { id: 'p2', x: 315, y: 115, title: 'Đoạn 2 · Ý 1', sub: '~180자 (Trả lời Q1)', color: 'blue' },
+          { id: 'p3', x: 545, y: 115, title: 'Đoạn 3 · Ý 2', sub: '~180자 (Trả lời Q2)', color: 'amber' },
+          { id: 'p4', x: 785, y: 115, title: 'Đoạn 4 · Ý 3+Kết', sub: '~200자 (Giải pháp)', color: 'emerald' },
+        ],
+        steps: [
+          { from: 'p1', to: 'p2', color: 'violet', label: 'Mở → Thân 1', badge: 'BƯỚC 1 / 3', headline: 'Mở bài Paraphrase chủ đề (90자) → Thân 1 trả lời câu hỏi 1 (180자)', detail: 'Mỗi đoạn lùi đúng 1 ô đầu dòng trên giấy 원고지.', telemetry: 'KỲ 47: 칭찬의 긍정적 영향 (tự tin, động lực, ví dụ trẻ em)' },
+          { from: 'p2', to: 'p3', color: 'amber', label: 'Chuyển sang Ý 2', badge: 'BƯỚC 2 / 3', headline: 'Dùng 반면에 / 그러나 mở Thân 2 trả lời câu hỏi 2 (180자)', detail: 'Đưa 2 ý phụ rõ ràng bằng 우선 / 뿐만 아니라 hoặc 첫째 / 둘째.', telemetry: 'KỲ 47: 반면에 지나친 칭찬의 부정적 영향 (phụ thuộc, sợ thất bại)' },
+          { from: 'p3', to: 'p4', color: 'emerald', label: 'Chốt Giải pháp', badge: 'BƯỚC 3 / 3', headline: 'Thân 3 giải pháp 2 tầng + câu kết hướng tương lai (200자)', detail: 'Tổng bài đạt đúng 630–680 chữ — nằm chính giữa vùng điểm tối đa!', telemetry: 'KỲ 47: 과정 중심의 진정성 있는 칭찬 → 658자 chuẩn Cấp 6' },
+        ],
+      }],
+    },
+
+    'writing-12': {
+      title: 'Chiến thuật 50 Phút Thực chiến Phòng thi TOPIK II (Câu 51 → 54)',
+      subtitle: 'Phân bổ nhịp độ thép 5 + 5 + 10 + 30 phút để chạm mốc 70–88/100 điểm Viết.',
+      scenarios: [{
+        id: 'wr12', label: '50 Phút Phòng thi',
+        nodes: [
+          { id: 'q51', x: 95, y: 115, title: '00–10p: C51+52', sub: '20đ · Không sa đà', color: 'blue' },
+          { id: 'q53', x: 345, y: 115, title: '10–20p: Câu 53', sub: '30đ · 260자 1 đoạn', color: 'violet' },
+          { id: 'q54', x: 595, y: 115, title: '20–47p: Câu 54', sub: '50đ · 4p dàn ý+650자', color: 'emerald' },
+          { id: 'chk', x: 805, y: 115, title: '47–50p: Soát lỗi', sub: 'Chính tả & 문어체', color: 'amber' },
+        ],
+        steps: [
+          { from: 'q51', to: 'q53', color: 'blue', label: 'Đúng phút 10 chuyển', badge: 'BƯỚC 1 / 3', headline: 'Đánh nhanh C51 (-습니다) & C52 (-는다/ㄴ다) trong đúng 10 phút', detail: 'Nếu bí 1 ô, đánh dấu để lại — tuyệt đối không để mất giờ của Câu 53 (30đ)!', telemetry: 'TARGET: C51 (8–10đ) + C52 (8–10đ)' },
+          { from: 'q53', to: 'q54', color: 'violet', label: 'Đúng phút 20 chuyển', badge: 'BƯỚC 2 / 3', headline: 'Đóng khuôn Câu 53 trong 10 phút → còn trọn 30 phút cho Câu 54', detail: 'Dành 4 phút đầu lập dàn ý 6 từ khóa cho 3 ý hỏi của Câu 54 rồi viết thẳng 1 mạch.', telemetry: 'TARGET: C53 (25–28đ) + C54 (32–42đ)' },
+          { from: 'q54', to: 'chk', color: 'emerald', label: '3 phút vàng cuối', badge: 'BƯỚC 3 / 3', headline: 'Soát 4 lỗi: Đuôi văn nói · Tiêu đề · Thiếu tiểu từ · Cách khoảng', detail: 'Chỉ cần sửa 4–5 lỗi chính tả/văn nói trong 3 phút cuối có thể cứu ngay 5–8 điểm!', telemetry: 'FINAL: 70–88/100đ Viết → Bứt phá TOPIK Cấp 5–6!' },
+        ],
+      }],
+    },
   };
 
   const PALETTE = {

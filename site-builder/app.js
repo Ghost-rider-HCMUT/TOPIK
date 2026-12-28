@@ -4,9 +4,10 @@
   const STORAGE_THEME = 'topik_theme_v2';
   const STORAGE_LAST_GRAMMAR = 'topik_last_grammar_v1';
   const STORAGE_LAST_VOCAB = 'topik_last_vocab_v1';
+  const STORAGE_LAST_WRITING = 'topik_last_writing_v1';
   const STORAGE_FONT = 'topik_font_size_v1';
   const STORAGE_FLOW = 'topik_svg_flow_v1';
-  const BOOK_TOTALS = { grammar: 12, vocab: 10 };
+  const BOOK_TOTALS = { grammar: 12, vocab: 10, writing: 12 };
 
   const rootPath = document.body.dataset.root || './';
   const currentLessonId = document.body.dataset.lessonId || '';
@@ -177,10 +178,12 @@
     });
   }
 
-  // 4. Completed lessons tracking (Dual-Book: Grammar 12 + Vocab 30 Days 10)
+  // 4. Completed lessons tracking (3-Book: Grammar 12 + Vocab 10 + Writing 12)
   if (currentLessonId) {
     if (currentLessonId.startsWith('vocab-')) {
       localStorage.setItem(STORAGE_LAST_VOCAB, currentLessonId);
+    } else if (currentLessonId.startsWith('writing-')) {
+      localStorage.setItem(STORAGE_LAST_WRITING, currentLessonId);
     } else if (currentLessonId.startsWith('bai-')) {
       localStorage.setItem(STORAGE_LAST_GRAMMAR, currentLessonId);
     }
@@ -196,7 +199,7 @@
   }
 
   function getBookStats(doneSet, book) {
-    const prefix = book === 'vocab' ? 'vocab-' : 'bai-';
+    const prefix = book === 'vocab' ? 'vocab-' : book === 'writing' ? 'writing-' : 'bai-';
     const total = BOOK_TOTALS[book] || 12;
     let count = 0;
     doneSet.forEach((id) => {
@@ -211,18 +214,20 @@
     const doneSet = getCompletedSet();
     const gr = getBookStats(doneSet, 'grammar');
     const vc = getBookStats(doneSet, 'vocab');
-    const activeStats = currentBook === 'vocab' ? vc : gr;
-    const totalAll = gr.total + vc.total;
-    const doneAll = gr.count + vc.count;
+    const wr = getBookStats(doneSet, 'writing');
+    const statsByBook = { grammar: gr, vocab: vc, writing: wr };
+    const activeStats = statsByBook[currentBook] || gr;
+    const totalAll = gr.total + vc.total + wr.total;
+    const doneAll = gr.count + vc.count + wr.count;
 
     document.querySelectorAll('[data-book-progress-text]').forEach((el) => {
       const b = el.dataset.bookProgressText;
-      const st = b === 'vocab' ? vc : gr;
+      const st = statsByBook[b] || gr;
       el.textContent = `${st.count}/${st.total} ${st.unit} (${st.pct}%)`;
     });
     document.querySelectorAll('[data-book-progress-fill]').forEach((el) => {
       const b = el.dataset.bookProgressFill;
-      const st = b === 'vocab' ? vc : gr;
+      const st = statsByBook[b] || gr;
       el.style.width = st.pct + '%';
     });
 
@@ -289,7 +294,9 @@
     const continueBtn = document.getElementById('continueLearningBtn');
     if (continueBtn) {
       const isVocab = currentBook === 'vocab';
-      const lastId = localStorage.getItem(isVocab ? STORAGE_LAST_VOCAB : STORAGE_LAST_GRAMMAR);
+      const isWriting = currentBook === 'writing';
+      const lastKey = isVocab ? STORAGE_LAST_VOCAB : isWriting ? STORAGE_LAST_WRITING : STORAGE_LAST_GRAMMAR;
+      const lastId = localStorage.getItem(lastKey);
       let targetCard = lastId ? document.querySelector(`.lesson-card[data-lesson-id="${lastId}"]`) : null;
       if (!targetCard) {
         targetCard = document.querySelector('.lesson-card[data-lesson-id]:not(.completed)') || document.querySelector('.lesson-card[data-lesson-id]');
@@ -297,7 +304,7 @@
       if (targetCard) {
         continueBtn.href = targetCard.getAttribute('href');
         const num = targetCard.dataset.lessonNum || '1';
-        const hasHistory = !!lastId || (isVocab ? vc.count > 0 : gr.count > 0);
+        const hasHistory = !!lastId || activeStats.count > 0;
         const verb = hasHistory ? 'Tiếp tục học' : 'Bắt đầu học';
         const unitLabel = isVocab ? 'Chặng' : 'Bài';
         continueBtn.textContent = `▶ ${verb} ${unitLabel} ${num}`;
@@ -323,9 +330,10 @@
   if (resetProgressBtn) {
     resetProgressBtn.addEventListener('click', () => {
       const isVocab = currentBook === 'vocab';
-      const subjectName = isVocab ? 'TOPIK in 30 Days (Từ vựng)' : 'Ngữ pháp Tiếng Hàn Trung cấp';
-      const prefix = isVocab ? 'vocab-' : 'bai-';
-      if (!confirm(`Đặt lại tiến độ và checklist của riêng môn "${subjectName}" về 0%? (Môn kia vẫn giữ nguyên)`)) return;
+      const isWriting = currentBook === 'writing';
+      const subjectName = isVocab ? 'TOPIK in 30 Days (Từ vựng)' : isWriting ? 'TOPIK 쓰기의 모든 것 (Viết 51–54)' : 'Ngữ pháp Tiếng Hàn Trung cấp';
+      const prefix = isVocab ? 'vocab-' : isWriting ? 'writing-' : 'bai-';
+      if (!confirm(`Đặt lại tiến độ và checklist của riêng môn "${subjectName}" về 0%? (Các môn khác vẫn giữ nguyên)`)) return;
       const doneSet = getCompletedSet();
       Array.from(doneSet).forEach((id) => {
         if (id.startsWith(prefix)) doneSet.delete(id);
@@ -337,7 +345,7 @@
       });
       writeJson(STORAGE_CHECKS, checks);
       try {
-        localStorage.removeItem(isVocab ? STORAGE_LAST_VOCAB : STORAGE_LAST_GRAMMAR);
+        localStorage.removeItem(isVocab ? STORAGE_LAST_VOCAB : isWriting ? STORAGE_LAST_WRITING : STORAGE_LAST_GRAMMAR);
       } catch {}
       document.querySelectorAll('.task-item input[type="checkbox"]').forEach((cb) => {
         cb.checked = false;
@@ -924,13 +932,18 @@
   // 19. Live Flashcard Mastery Counters on Home Portal & Hubs
   const knownVocabCount = readJson('topik_known_vocab_cards_v2', []).length;
   const knownGrammarCount = readJson('topik_known_grammar_cards_v1', []).length;
+  const knownWritingCount = readJson('topik_known_writing_cards_v1', []).length;
   document.querySelectorAll('[data-mastery-vocab]').forEach((el) => {
     const total = el.dataset.total || '600';
-    el.textContent = `🎴 Đã thuộc ${knownVocabCount}/${total} thẻ từ`;
+    el.textContent = `🎴 Thuộc ${knownVocabCount}/${total} thẻ`;
   });
   document.querySelectorAll('[data-mastery-grammar]').forEach((el) => {
     const total = el.dataset.total || '70';
-    el.textContent = `🃏 Đã thuộc ${knownGrammarCount}/${total} thẻ mẫu`;
+    el.textContent = `🃏 Thuộc ${knownGrammarCount}/${total} thẻ`;
+  });
+  document.querySelectorAll('[data-mastery-writing]').forEach((el) => {
+    const total = el.dataset.total || '72';
+    el.textContent = `🃏 Thuộc ${knownWritingCount}/${total} mẫu`;
   });
 
   // 20. Auto Active-Recall Table Enhancer (Deferred via requestIdleCallback + Event Delegation)
