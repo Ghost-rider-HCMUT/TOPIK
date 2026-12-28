@@ -2260,15 +2260,17 @@ function build() {
 
     <section class="books-showcase-grid" aria-label="Danh sách 3 cuốn sách học TOPIK II">
       <article class="book-card grammar-theme">
-        <div>
+        <div class="book-card-body">
           <div class="book-card-header">
             <span class="book-icon-badge">📘</span>
             <span class="lesson-num-pill" style="background:var(--emerald-dim);color:var(--emerald);">CUỐN 01 · NGỮ PHÁP</span>
           </div>
-          <h2>Ngữ Pháp Tiếng Hàn Thông Dụng Trung Cấp</h2>
+          <h2>Ngữ Pháp Tiếng Hàn<br/>Thông Dụng Trung Cấp</h2>
           <p class="book-card-desc">
-            12 chuyên đề A–Z theo chuẩn <em>Korean Grammar in Use</em>: 7 bất quy tắc, phỏng đoán, tương phản, nguyên nhân, điều kiện, trích dẫn, bị động/sai khiến &amp; văn viết.
+            12 chuyên đề A–Z chuẩn <em>Korean Grammar in Use</em>: 7 bất quy tắc, phỏng đoán, tương phản, nguyên nhân, điều kiện, trích dẫn &amp; bị động/sai khiến.
           </p>
+        </div>
+        <div class="book-card-foot">
           <div class="book-highlights">
             <span class="meta-chip">📘 12 Bài · 12 SVG</span>
             <span class="meta-chip" data-mastery-grammar data-total="70">🃏 Thuộc 0/70 thẻ</span>
@@ -2282,22 +2284,24 @@ function build() {
             </div>
             <div class="progress-track"><div class="progress-fill" data-book-progress-fill="grammar"></div></div>
           </div>
-        </div>
-        <div class="book-card-actions">
-          <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./grammar.html">Vào học Ngữ pháp →</a>
+          <div class="book-card-actions">
+            <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./grammar.html">Vào học Ngữ pháp →</a>
+          </div>
         </div>
       </article>
 
       <article class="book-card vocab-theme">
-        <div>
+        <div class="book-card-body">
           <div class="book-card-header">
             <span class="book-icon-badge">🗓️</span>
-            <span class="lesson-num-pill">CUỐN 02 · TỪ VỰNG</span>
+            <span class="lesson-num-pill" style="background:var(--coral-dim);color:var(--coral);">CUỐN 02 · TỪ VỰNG</span>
           </div>
-          <h2>TOPIK in 30 Days (Trung cấp)</h2>
+          <h2>TOPIK in 30 Days<br/>Từ vựng Trung cấp</h2>
           <p class="book-card-desc">
-            Lộ trình tăng tốc 30 ngày (10 chặng chủ đề thi thật): Con người, Đời sống, Giáo dục, Kinh tế, Y tế, Môi trường, Văn hóa, AI/SNS, Xã hội + Gốc Hán-Hàn &amp; Thành ngữ.
+            Lộ trình tăng tốc 30 ngày (10 chặng chủ đề thi thật): Đời sống, Giáo dục, Kinh tế, Y tế, Môi trường, Văn hóa, AI/SNS, Xã hội &amp; Gốc Hán-Hàn.
           </p>
+        </div>
+        <div class="book-card-foot">
           <div class="book-highlights">
             <span class="meta-chip">🗓️ 30 Ngày · 600 Từ</span>
             <span class="meta-chip" data-mastery-vocab data-total="600">🎴 Thuộc 0/600 thẻ</span>
@@ -2311,26 +2315,28 @@ function build() {
             </div>
             <div class="progress-track"><div class="progress-fill" data-book-progress-fill="vocab"></div></div>
           </div>
-        </div>
-        <div class="book-card-actions">
-          <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./vocab/index.html">Vào học 30 Ngày →</a>
+          <div class="book-card-actions">
+            <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./vocab/index.html">Vào học 30 Ngày →</a>
+          </div>
         </div>
       </article>
 
       <article class="book-card writing-theme">
-        <div>
+        <div class="book-card-body">
           <div class="book-card-header">
             <span class="book-icon-badge">✍️</span>
             <span class="lesson-num-pill" style="background:var(--pastel-lavender-bg);color:var(--violet);">CUỐN 03 · VIẾT 51–54</span>
           </div>
-          <h2>TOPIK 쓰기의 모든 것 (Toàn tập Viết)</h2>
+          <h2>TOPIK 쓰기의 모든 것<br/>Toàn tập Viết 51–54</h2>
           <p class="book-card-desc">
-            Full 301 trang sách gốc chia 4 chặng · 12 bài A–Z: 10 dạng Câu 51, 7 mô hình Câu 52, 8 khuôn Câu 53 (300자), 25 câu 문어체 &amp; 5 khuôn Câu 54 (700자) + 5 Đề Full.
+            Full 301 trang chia 4 chặng · 12 bài A–Z: 10 dạng Câu 51, 7 mô hình Câu 52, 8 khuôn Câu 53 (300자), 25 câu 문어체 &amp; 5 khuôn Câu 54 (700자).
           </p>
+        </div>
+        <div class="book-card-foot">
           <div class="book-highlights">
             <span class="meta-chip">📝 Lưới 원고지 Live</span>
             <span class="meta-chip" data-mastery-writing data-total="72">🃏 Thuộc 0/72 mẫu</span>
-            <span class="meta-chip">🎯 72 câu + 16 đề viết</span>
+            <span class="meta-chip">🎯 72 câu + 16 đề</span>
             <span class="meta-chip">🚫 Bắt lỗi văn nói</span>
           </div>
           <div class="book-progress-wrap">
@@ -2340,9 +2346,9 @@ function build() {
             </div>
             <div class="progress-track"><div class="progress-fill" data-book-progress-fill="writing"></div></div>
           </div>
-        </div>
-        <div class="book-card-actions">
-          <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./writing/index.html">Vào học Viết 51–54 →</a>
+          <div class="book-card-actions">
+            <a class="btn btn-primary" style="flex:1;justify-content:center;" href="./writing/index.html">Vào học Viết 51–54 →</a>
+          </div>
         </div>
       </article>
     </section>
