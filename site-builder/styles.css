@@ -3689,6 +3689,7 @@ body.focus-mode .content-container {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.65;
+  white-space: pre-line;
   color: var(--text-strong);
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -4362,4 +4363,42 @@ body.focus-mode .content-container {
   font-weight: 800;
   color: var(--accent);
   white-space: nowrap;
+}
+
+.ex-lesson-filter-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-lf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ex-lf-bottom {
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.ex-lf-label {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ex-lf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }

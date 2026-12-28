@@ -250,11 +250,52 @@
     let cardIdx = 0;
     let isFlipped = false;
 
-    // Drill state
+    // Drill state: merge built-in drills + extended grammar practice bank for endless 10-question rounds
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function randomizeDrill(item) {
+      const perm = shuffleArr([0, 1, 2, 3].slice(0, item.opts.length));
+      const newOpts = perm.map((idx) => item.opts[idx]);
+      const newAns = perm.indexOf(item.ans);
+      return { ...item, opts: newOpts, ans: newAns };
+    }
+
+    const extraDrills = (Array.isArray(window.TOPIK_GRAMMAR_DRILLS) ? window.TOPIK_GRAMMAR_DRILLS : [])
+      .filter((x) => x.lessonId === lessonId)
+      .map((x) => ({
+        q: x.stem,
+        tag: x.type || 'Luyện mở rộng',
+        opts: x.opts,
+        ans: x.ans,
+        exp: `${x.whyRight}${x.studyTip ? ' · Ghi nhớ: ' + x.studyTip : ''}`,
+      }));
+
+    const fullDrillPool = data.drills
+      .map((d) => ({ ...d, tag: 'Trắc nghiệm cốt lõi' }))
+      .concat(extraDrills);
+
+    let activeDrills = [];
     let dIdx = 0;
     let dScore = 0;
     let dAnswered = false;
     let dPicked = -1;
+
+    function startNewDrillRound() {
+      const roundSize = Math.min(10, fullDrillPool.length);
+      activeDrills = shuffleArr(fullDrillPool).slice(0, roundSize).map(randomizeDrill);
+      dIdx = 0;
+      dScore = 0;
+      dAnswered = false;
+      dPicked = -1;
+    }
+    startNewDrillRound();
 
     function getActiveCards() {
       const known = readKnown();
@@ -328,28 +369,28 @@
           </div>`;
         }
       } else if (tab === 'drill') {
-        if (dIdx >= data.drills.length) {
-          const pct = Math.round((dScore / data.drills.length) * 100);
+        if (dIdx >= activeDrills.length) {
+          const pct = Math.round((dScore / activeDrills.length) * 100);
           bodyHtml = `
             <div class="vc-quiz-box" style="text-align:center;padding:24px 10px;">
-              <strong style="display:block;font-size:19px;color:var(--text-strong);margin-bottom:6px;">Kết quả: ${dScore} / ${data.drills.length} câu đúng (${pct}%)</strong>
-              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Bạn đã nắm vững các quy tắc trọng tâm của bài này.' : 'Xem lại phần giải thích và làm lại một lượt để củng cố.'}</p>
+              <strong style="display:block;font-size:19px;color:var(--text-strong);margin-bottom:6px;">Kết quả: ${dScore} / ${activeDrills.length} câu đúng (${pct}%)</strong>
+              <p style="margin:0 0 18px;color:var(--text-muted);font-size:14px;">${pct >= 80 ? 'Bạn đã nắm vững các quy tắc trọng tâm của bài này.' : 'Xem lại phần giải thích và rút thêm lượt câu mới để củng cố.'} (Kho bài này có tổng cộng ${fullDrillPool.length} câu hỏi nhanh)</p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" data-gr-drill-reset>↺ Làm lại</button>
+                <button type="button" class="btn btn-primary" data-gr-drill-reset>↺ Luyện 10 câu mới</button>
                 <button type="button" class="btn btn-secondary" data-gr-tab="wall">Xem Bảng tóm tắt</button>
               </div>
             </div>`;
         } else {
-          const item = data.drills[dIdx];
+          const item = activeDrills[dIdx];
           bodyHtml = `
             <div class="vc-quiz-box">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--text-muted);">
-                <span>Câu hỏi thực chiến ${dIdx + 1} / ${data.drills.length}</span>
+                <span>Câu ${dIdx + 1} / ${activeDrills.length} · ${esc(item.tag || 'Luyện phản xạ')}</span>
                 <span style="color:var(--emerald);">Đúng: ${dScore}</span>
               </div>
               <div class="vc-quiz-prompt" style="text-align:left;padding:18px 20px;">
-                <div style="font-size:11.5px;font-weight:800;color:var(--amber);margin-bottom:6px;">CHỌN ĐÁP ÁN CHUẨN ĐỀ THI TOPIK II</div>
-                <div style="font-family:'Noto Sans KR',var(--font-sans);font-size:17px;font-weight:700;color:var(--text-strong);line-height:1.55;">${esc(item.q)}</div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--amber);margin-bottom:6px;">CHỌN ĐÁP ÁN ĐÚNG</div>
+                <div style="font-family:'Noto Sans KR',var(--font-sans);font-size:16.5px;font-weight:700;color:var(--text-strong);line-height:1.6;white-space:pre-line;">${esc(item.q)}</div>
               </div>
               <div class="vc-quiz-options">
                 ${item.opts
@@ -372,7 +413,7 @@
                        <div style="font-size:13.5px;color:var(--text);">${esc(item.exp)}</div>
                      </div>
                      <div style="text-align:right;margin-top:12px;">
-                       <button type="button" class="btn btn-primary" data-gr-drill-next>${dIdx + 1 < data.drills.length ? 'Câu tiếp theo →' : 'Xem kết quả →'}</button>
+                       <button type="button" class="btn btn-primary" data-gr-drill-next>${dIdx + 1 < activeDrills.length ? 'Câu tiếp theo →' : 'Xem kết quả →'}</button>
                      </div>`
                   : ''
               }
@@ -424,7 +465,7 @@
           <div class="vc-mode-tabs">
             <div class="vc-tabs-left">
               <button type="button" class="vc-mode-btn ${tab === 'deck' ? 'active' : ''}" style="${tab === 'deck' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="deck">Thẻ công thức</button>
-              <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">Bài tập nhanh (${data.drills.length} câu)</button>
+              <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">Bài tập nhanh (${fullDrillPool.length} câu)</button>
               <button type="button" class="vc-mode-btn ${tab === 'wall' ? 'active' : ''}" style="${tab === 'wall' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="wall">Bảng tóm tắt</button>
             </div>
             ${
@@ -495,7 +536,7 @@
           if (dAnswered) return;
           dPicked = Number(btn.dataset.grOpt);
           dAnswered = true;
-          if (dPicked === data.drills[dIdx].ans) dScore++;
+          if (dPicked === activeDrills[dIdx].ans) dScore++;
           render();
         });
       });
@@ -504,7 +545,7 @@
       if (dNext) dNext.addEventListener('click', () => { dIdx++; dAnswered = false; dPicked = -1; render(); });
 
       const dReset = host.querySelector('[data-gr-drill-reset]');
-      if (dReset) dReset.addEventListener('click', () => { dIdx = 0; dScore = 0; dAnswered = false; dPicked = -1; render(); });
+      if (dReset) dReset.addEventListener('click', () => { startNewDrillRound(); render(); });
     }
 
     document.addEventListener('keydown', (e) => {

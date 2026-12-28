@@ -849,7 +849,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
           <span class="lesson-dot">✓</span>
-          <span>Luyện đề 3 cuốn (204 câu)</span>
+          <span>Luyện đề 3 cuốn (444 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'so-tay-viet-topik' ? ' active' : ''}" href="${rootPrefix}writing/${WRITING_GLOSSARY_META.outSlug}">
           <span class="lesson-dot">A</span>
@@ -893,7 +893,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
           <span class="lesson-dot">✓</span>
-          <span>Luyện đề 3 cuốn (204 câu)</span>
+          <span>Luyện đề 3 cuốn (444 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'tu-dien-han-han' ? ' active' : ''}" href="${rootPrefix}vocab/${VOCAB_GLOSSARY_META.outSlug}">
           <span class="lesson-dot">A</span>
@@ -948,7 +948,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
         </a>
         <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
           <span class="lesson-dot">✓</span>
-          <span>Luyện đề 3 cuốn (204 câu)</span>
+          <span>Luyện đề 3 cuốn (444 câu)</span>
         </a>
         <a class="sidebar-link${activeId === 'vocab-reader' ? ' active' : ''}" href="${rootPrefix}vocab/reader.html">
           <span class="lesson-dot">P</span>
@@ -1231,6 +1231,7 @@ function buildPageShell({
       : ''
   }
   <script defer src="${rootPrefix}static/app.js?v=${ASSET_VER}"></script>
+  ${(lessonId && book === 'grammar') || includeExamJs ? `<script defer src="${rootPrefix}static/grammar-drills.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId && book === 'vocab' ? `<script defer src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId && book === 'grammar' ? `<script defer src="${rootPrefix}static/grammar-cards.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId && book === 'writing' ? `<script defer src="${rootPrefix}static/writing-studio.js?v=${ASSET_VER}"></script>` : ''}
@@ -1383,6 +1384,10 @@ function cleanAndPrepareDist() {
     const rawJs = fs.readFileSync(path.join(__dirname, jsFile), 'utf8');
     fs.writeFileSync(path.join(DIST_DIR, 'static', jsFile), compactJs(rawJs), 'utf8');
   }
+  const grammarDrillsCombined = ['grammar-drills-part1.js', 'grammar-drills-part2.js', 'grammar-drills-part3.js', 'grammar-drills-part4.js']
+    .map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8'))
+    .join('\n');
+  fs.writeFileSync(path.join(DIST_DIR, 'static', 'grammar-drills.js'), compactJs(grammarDrillsCombined), 'utf8');
 
   let copiedSvgs = 0;
   let animatedCount = 0;
@@ -1449,7 +1454,7 @@ function build() {
         <div class="lesson-meta-row">
           <span class="meta-chip">Bài ${meta.num} / 12</span>
           <span class="meta-chip">Thẻ công thức 3D</span>
-          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">6 câu đề thi thật ↓</a>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">26 câu luyện tập ↓</a>
           ${imgCount > 0 ? `<span class="meta-chip">${imgCount} sơ đồ minh họa</span>` : ''}
           <span class="meta-chip">Bảng che nghĩa tự ôn</span>
         </div>
@@ -1857,7 +1862,7 @@ function build() {
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedVocab[0].outHtmlName}">Bắt đầu Chặng 1</a>
-        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (444 câu)</a>
         <a class="btn btn-secondary" href="./tu-dien-han-han.html">Sổ tay Hán-Hàn &amp; Phó từ</a>
         <a class="btn btn-secondary" href="./reader.html">Mở sách PDF</a>
       </div>
@@ -1898,7 +1903,7 @@ function build() {
             <div class="lesson-card-meta">
               <span>~${l.readMin} phút đọc</span>
               <span>Sơ đồ &amp; Thẻ công thức</span>
-              <span>6 câu đề thi thật</span>
+              <span>26 câu luyện tập</span>
             </div>
           </a>`;
       })
@@ -1948,8 +1953,8 @@ function build() {
           <div class="stat-label">Từ điển ngữ pháp lọc tức thì</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">${copiedSvgs} SVG</div>
-          <div class="stat-label">Sơ đồ phân nhánh sắc thái &amp; chia đuôi</div>
+          <div class="stat-num">312 Câu</div>
+          <div class="stat-label">72 đề thật + 240 bài luyện mở rộng</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">25 Cặp</div>
@@ -1958,7 +1963,7 @@ function build() {
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" id="continueLearningBtn" href="./lessons/${enrichedGrammar[0].outHtmlName}">Bắt đầu học Bài 1</a>
-        <a class="btn btn-secondary" href="./exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="./exam.html">Luyện đề 3 cuốn (444 câu)</a>
         <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">Từ điển 100+ Ngữ pháp</a>
         <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">25 Cặp Dễ nhầm</a>
       </div>
@@ -2071,7 +2076,7 @@ function build() {
                 </a>`
               : `<a class="nav-card next" href="../exam.html">
                   <span class="nav-card-dir">Thực chiến →</span>
-                  <span class="nav-card-title">Phòng Tạo Đề Thi Tùy Biến 3 Cuốn (204 câu)</span>
+                  <span class="nav-card-title">Phòng Luyện Đề 3 Cuốn (444 câu)</span>
                 </a>`
           }
         </div>
@@ -2217,7 +2222,7 @@ function build() {
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedWriting[0].outHtmlName}">Bắt đầu Bài 1</a>
-        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (204 câu)</a>
+        <a class="btn btn-secondary" href="../exam.html">Luyện đề 3 cuốn (444 câu)</a>
         <a class="btn btn-secondary" href="./so-tay-viet-topik.html">Sổ tay Công thức &amp; 원고지</a>
         <a class="btn btn-secondary" href="../vocab/reader.html">Mở sách PDF</a>
       </div>
@@ -2247,7 +2252,7 @@ function build() {
       <h1>Chọn sách học để bắt đầu</h1>
       <p>Sách tiếng Hàn TOPIK II</p>
       <div class="portal-quick-bar">
-        <a class="btn btn-primary" href="./exam.html">Luyện đề TOPIK II (204 câu)</a>
+        <a class="btn btn-primary" href="./exam.html">Luyện đề TOPIK II (444 câu)</a>
         <button type="button" class="btn btn-secondary" data-pwa-install>Cài ứng dụng</button>
         <a class="btn btn-secondary" href="./vocab/reader.html">Mở sách PDF</a>
       </div>
@@ -2269,7 +2274,7 @@ function build() {
           <div class="book-highlights">
             <span class="meta-chip">12 bài · 12 sơ đồ</span>
             <span class="meta-chip" data-mastery-grammar data-total="70">Thuộc 0/70 thẻ</span>
-            <span class="meta-chip">72 câu đề thi thật</span>
+            <span class="meta-chip">312 câu luyện tập</span>
             <span class="meta-chip">100+ mẫu ngữ pháp</span>
           </div>
           <div class="book-progress-wrap">
@@ -2373,8 +2378,8 @@ function build() {
       </p>
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num" id="arenaTotalBank">204 câu</div>
-          <div class="stat-label">72 Ngữ pháp · 60 Từ vựng · 72 Viết</div>
+          <div class="stat-num" id="arenaTotalBank">444 câu</div>
+          <div class="stat-label">312 Ngữ pháp · 60 Từ vựng · 72 Viết</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">34 bài</div>
@@ -2430,7 +2435,7 @@ function build() {
   fs.writeFileSync(
     path.join(DIST_DIR, 'exam.html'),
     buildPageShell({
-      title: 'Phòng Tạo Đề Thi Tùy Biến TOPIK II — 204 Câu Chuẩn Kỳ Thi 35–96',
+      title: 'Phòng Luyện Đề TOPIK II — 444 Câu Đề Thật & Bài Tập Mở Rộng',
       rootPrefix: './',
       activeId: 'topik-exam',
       book: 'grammar',
