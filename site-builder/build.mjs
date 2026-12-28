@@ -981,8 +981,7 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
           <button type="button" class="icon-btn" id="fontIncBtn" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
           ${showFlowToggle ? '<button type="button" class="icon-btn" id="flowToggleBtn" title="Bật/Tắt hiệu ứng Flow SVG" aria-label="Bật hoặc tắt hiệu ứng Flow trên sơ đồ SVG" aria-pressed="true">✨</button>' : ''}
         </div>
-        <button type="button" class="btn btn-primary" data-pwa-install style="display:none;margin-bottom:8px;">📲 Cài thành App điện thoại</button>
-        <button type="button" class="btn btn-secondary" data-local-guide>💻 Kéo về học Local</button>
+        <button type="button" class="btn btn-primary" data-pwa-install>📲 Cài App (iOS · Android · PC)</button>
       </div>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -1191,67 +1190,15 @@ function buildPageShell({
   <button type="button" class="back-to-top" id="backToTopBtn" title="Lên đầu trang" aria-label="Quay lên đầu trang">↑</button>
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-  <!-- Local Clone & Run Guide Modal -->
-  <div class="modal-overlay" id="localGuideModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn kéo repo về máy học Local">
-    <div class="pwa-modal" style="max-width:560px;">
+  <!-- PWA Install Guide Modal (iOS / Android / Laptop) -->
+  <div class="modal-overlay" id="pwaInstallModal" role="dialog" aria-modal="true" aria-label="Cài TOPIK Study thành ứng dụng">
+    <div class="pwa-modal" style="max-width:520px;">
       <div class="pwa-modal-head">
         <div class="pwa-modal-brand">
           <img src="${rootPrefix}assets/icon-192.png" alt="TOPIK Study Icon" />
           <div>
-            <strong style="display:block;color:var(--text-strong);font-size:15.5px;">Kéo về máy tính học Local (100% Offline)</strong>
-            <span style="font-size:12.5px;color:var(--text-muted);">Chỉ cần Git + Node.js — không cần cài thêm thư viện nào</span>
-          </div>
-        </div>
-        <button type="button" class="icon-btn" id="localGuideCloseBtn" aria-label="Đóng">✕</button>
-      </div>
-      <div class="pwa-modal-body">
-        <ol class="pwa-steps">
-          <li>
-            <span class="pwa-step-num">1</span>
-            <div style="flex:1;min-width:0;">
-              <strong>Kéo (clone) repo về máy:</strong>
-              <div class="code-block-wrap" style="margin:8px 0 0;">
-                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
-                <pre><code>git clone https://github.com/Ghost-rider-HCMUT/TOPIK.git
-cd TOPIK</code></pre>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="pwa-step-num">2</span>
-            <div style="flex:1;min-width:0;">
-              <strong>Build trang web tĩnh vào thư mục <code>dist/</code>:</strong>
-              <div class="code-block-wrap" style="margin:8px 0 0;">
-                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
-                <pre><code>node site-builder/build.mjs</code></pre>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="pwa-step-num">3</span>
-            <div style="flex:1;min-width:0;">
-              <strong>Mở học ngay không cần mạng:</strong> Nhấp đúp mở file <code>dist/index.html</code> bằng Chrome / Edge / Firefox. Sau này khi có bài mới chỉ cần chạy:
-              <div class="code-block-wrap" style="margin:8px 0 0;">
-                <div class="code-block-header"><span>bash</span><button type="button" class="copy-code-btn">Sao chép</button></div>
-                <pre><code>git pull
-node site-builder/build.mjs</code></pre>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <!-- PWA Install Guide Modal -->
-  <div class="modal-overlay" id="pwaInstallModal" role="dialog" aria-modal="true" aria-label="Hướng dẫn cài thành ứng dụng">
-    <div class="pwa-modal">
-      <div class="pwa-modal-head">
-        <div class="pwa-modal-brand">
-          <img src="${rootPrefix}assets/icon-192.png" alt="TOPIK Study Icon" />
-          <div>
-            <strong style="display:block;color:var(--text-strong);font-size:15.5px;">Cài TOPIK Study thành App</strong>
-            <span style="font-size:12.5px;color:var(--text-muted);">Mở toàn màn hình từ icon màn hình chính</span>
+            <strong style="display:block;color:var(--text-strong);font-size:15.5px;">Cài TOPIK Study thành App (iOS · Android · Laptop)</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);">Mở toàn màn hình từ icon màn hình chính — học nhanh, lưu tiến độ offline</span>
           </div>
         </div>
         <button type="button" class="icon-btn" id="pwaCloseBtn" aria-label="Đóng">✕</button>
@@ -2019,7 +1966,6 @@ function build() {
         <a class="btn btn-secondary" href="./exam.html">🎯 Phòng Tạo Đề 3 Cuốn (204 câu)</a>
         <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">📖 Từ điển 100+ Ngữ pháp</a>
         <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">⚖️ 25 Cặp Dễ nhầm</a>
-        <button type="button" class="btn btn-secondary" data-local-guide>💻 Kéo về học Local</button>
       </div>
     </section>
 
@@ -2304,7 +2250,12 @@ function build() {
     <header class="portal-header">
       <div class="portal-eyebrow">🇰🇷 3 CUỐN SÁCH CỐT LÕI · TOPIK II (CẤP 3–6)</div>
       <h1>Chọn sách học để bắt đầu</h1>
-      <p>Hệ sinh thái tự học A–Z trọn bộ <strong>Ngữ pháp · Từ vựng 30 Ngày · Viết 51–54</strong>, kèm <strong>204 câu đề thi thật Kỳ 35–96</strong> có thể tự lọc trộn theo ý muốn.</p>
+      <p>Hệ sinh thái tự học A–Z trọn bộ <strong>Ngữ pháp · Từ vựng 30 Ngày · Viết 51–54</strong>, kèm <strong>204 câu đề thi thật Kỳ 35–96</strong> tự lọc trộn theo ý muốn.</p>
+      <div class="portal-quick-bar">
+        <a class="btn btn-primary" href="./exam.html">🎯 Tạo Đề Thi Tùy Biến (204 câu)</a>
+        <button type="button" class="btn btn-secondary" data-pwa-install>📲 Cài App (iOS · Android · Laptop)</button>
+        <a class="btn btn-secondary" href="./vocab/reader.html">📕 Đọc PDF trên máy</a>
+      </div>
     </header>
 
     <section class="books-showcase-grid" aria-label="Danh sách 3 cuốn sách học TOPIK II">
@@ -2395,16 +2346,6 @@ function build() {
         </div>
       </article>
     </section>
-
-    <div class="portal-footer-bar">
-      <span>🎯 Trộn đề tùy biến từ <strong>204 câu chuẩn Kỳ 35–96</strong> ở cả 3 cuốn, đọc 3 file PDF cục bộ hoặc kéo repo về máy học offline.</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-primary" style="padding:7px 14px;font-size:13px;" href="./exam.html">🎯 Tạo Đề Thi Tùy Biến (204 câu)</a>
-        <button type="button" class="btn btn-primary" style="display:none;padding:7px 14px;font-size:13px;" data-pwa-install>📲 Cài thành App</button>
-        <a class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" href="./vocab/reader.html">📕 Đọc PDF trên máy</a>
-        <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" data-local-guide>💻 Kéo về học Local</button>
-      </div>
-    </div>
   `;
 
   fs.writeFileSync(

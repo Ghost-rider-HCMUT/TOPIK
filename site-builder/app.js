@@ -719,11 +719,10 @@
       closeLightbox();
       closeSidebar();
       closePwaGuide();
-      closeLocalGuide();
     }
   });
 
-  // 12. Toast helper & Local Clone Guide Modal
+  // 12. Toast helper
   const toastEl = document.getElementById('toastBanner');
   let toastTimer = null;
   function showToast(htmlMsg, duration = 6000) {
@@ -734,25 +733,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
   }
 
-  const localGuideModal = document.getElementById('localGuideModal');
-  const localGuideCloseBtn = document.getElementById('localGuideCloseBtn');
-  function openLocalGuide() {
-    if (localGuideModal) localGuideModal.classList.add('open');
-  }
-  function closeLocalGuide() {
-    if (localGuideModal) localGuideModal.classList.remove('open');
-  }
-  document.querySelectorAll('[data-local-guide]').forEach((el) => {
-    el.addEventListener('click', openLocalGuide);
-  });
-  if (localGuideCloseBtn) localGuideCloseBtn.addEventListener('click', closeLocalGuide);
-  if (localGuideModal) {
-    localGuideModal.addEventListener('click', (e) => {
-      if (e.target === localGuideModal) closeLocalGuide();
-    });
-  }
-
-  // 13. PWA Install App + Guided iOS/Android Sheet + Service Worker
+  // 13. PWA Install App Modal (3-Platform Guide: iOS · Android · Laptop + 1-Click Install) + Service Worker
   let deferredInstallPrompt = null;
   const installBtns = document.querySelectorAll('[data-pwa-install]');
   const pwaModal = document.getElementById('pwaInstallModal');
@@ -767,60 +748,93 @@
   const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
   const isInAppBrowser = /FBAN|FBAV|Zalo|Instagram|Line\/|MicroMessenger/i.test(ua);
-
-  if (!isStandalone && /^https?:$/.test(location.protocol)) {
-    installBtns.forEach((btn) => {
-      btn.style.display = 'inline-flex';
-    });
-  }
+  let activePwaTab = isIOS ? 'ios' : isAndroid ? 'android' : 'laptop';
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    if (!isStandalone) {
-      installBtns.forEach((btn) => {
-        btn.style.display = 'inline-flex';
-        btn.textContent = '📲 Cài thành App ngay';
-      });
-    }
   });
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    installBtns.forEach((btn) => {
-      btn.style.display = 'none';
-    });
+    closePwaGuide();
     showToast('<strong>✅ Đã cài biểu tượng App TOPIK Study ra màn hình chính!</strong>');
   });
 
+  const PWA_GUIDES = {
+    ios: `
+      <p class="pwa-desc">Trên <strong>iPhone / iPad (trình duyệt Safari)</strong>, làm 3 bước đơn giản:</p>
+      <ol class="pwa-steps">
+        <li><span class="pwa-step-num">1</span><span>Mở trang web này bằng <strong>Safari</strong> (nếu đang mở từ Zalo/Facebook, bấm nút <strong>⋯ → Mở bằng Safari</strong>).</span></li>
+        <li><span class="pwa-step-num">2</span><span>Chạm nút <strong>Chia sẻ (⬆️)</strong> ở thanh dưới màn hình Safari, sau đó cuộn xuống chọn <strong>"Thêm vào MH chính"</strong> <em>(Add to Home Screen)</em>.</span></li>
+        <li><span class="pwa-step-num">3</span><span>Bấm <strong>"Thêm" (Add)</strong> ở góc trên phải → Icon <strong>TOPIK Study</strong> sẽ hiện ngoài màn hình chính, mở toàn màn hình như App thật!</span></li>
+      </ol>`,
+    android: `
+      <p class="pwa-desc">Trên <strong>Android (Google Chrome / Microsoft Edge)</strong>, làm 3 bước nhanh:</p>
+      <ol class="pwa-steps">
+        <li><span class="pwa-step-num">1</span><span>Mở trang web bằng trình duyệt <strong>Google Chrome</strong> hoặc <strong>Edge</strong>.</span></li>
+        <li><span class="pwa-step-num">2</span><span>Chạm biểu tượng <strong>⋮ (3 chấm dọc)</strong> ở góc trên bên phải thanh địa chỉ.</span></li>
+        <li><span class="pwa-step-num">3</span><span>Chọn <strong>"Cài đặt ứng dụng"</strong> <em>(Install app)</em> hoặc <strong>"Thêm vào màn hình chính"</strong> → Bấm <strong>Cài đặt</strong> để đưa App ra màn hình chính!</span></li>
+      </ol>`,
+    laptop: `
+      <p class="pwa-desc">Trên <strong>Laptop / PC (Windows &amp; macOS)</strong>, cài thành ứng dụng cửa sổ riêng:</p>
+      <ol class="pwa-steps">
+        <li><span class="pwa-step-num">1</span><span><strong>Chrome / Microsoft Edge:</strong> Nhìn góc phải thanh địa chỉ URL, bấm biểu tượng <strong>Cài đặt (🖥️↓)</strong> → chọn <strong>Cài đặt (Install)</strong>.</span></li>
+        <li><span class="pwa-step-num">2</span><span>Nếu không thấy icon trên thanh URL: bấm menu <strong>⋮</strong> (hoặc <strong>⋯</strong>) → chọn <strong>Truyền, lưu và chia sẻ / Ứng dụng</strong> → <strong>Cài đặt TOPIK Study</strong>.</span></li>
+        <li><span class="pwa-step-num">3</span><span><strong>Safari trên macOS (Sonoma+):</strong> Trên thanh menu trên cùng chọn <strong>Tệp (File)</strong> → <strong>Thêm vào Dock (Add to Dock)</strong> → bấm <strong>Thêm</strong>.</span></li>
+      </ol>`,
+  };
+
+  function renderPwaModal() {
+    if (!pwaModalBody) return;
+    const warnHtml = isInAppBrowser
+      ? `<div class="pwa-inapp-warn">⚠️ Bạn đang mở link bên trong Zalo/Facebook. Hãy bấm <strong>⋯ → Mở bằng ${isIOS ? 'Safari' : 'Chrome'}</strong> trước khi cài App nhé!</div>`
+      : '';
+    const oneClickHtml = deferredInstallPrompt && !isStandalone
+      ? `<div class="pwa-oneclick-box">
+           <div><strong>⚡ Trình duyệt hỗ trợ cài 1 chạm!</strong><span>Nhấn nút bên phải để cài trực tiếp ngay lập tức.</span></div>
+           <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px;" id="pwaNativeInstallBtn">📲 Cài ngay</button>
+         </div>`
+      : isStandalone
+      ? `<div class="pwa-oneclick-box"><div><strong>✅ Bạn đang mở TOPIK Study ở chế độ App!</strong><span>Có thể xem lại hướng dẫn cài cho các thiết bị khác bên dưới.</span></div></div>`
+      : '';
+
+    pwaModalBody.innerHTML = `
+      ${warnHtml}
+      ${oneClickHtml}
+      <div class="pwa-tabs" role="tablist">
+        <button type="button" class="pwa-tab ${activePwaTab === 'ios' ? 'active' : ''}" data-pwa-tab="ios">🍎 iOS (iPhone/iPad)</button>
+        <button type="button" class="pwa-tab ${activePwaTab === 'android' ? 'active' : ''}" data-pwa-tab="android">🤖 Android</button>
+        <button type="button" class="pwa-tab ${activePwaTab === 'laptop' ? 'active' : ''}" data-pwa-tab="laptop">💻 Laptop / PC</button>
+      </div>
+      <div class="pwa-tab-panel">${PWA_GUIDES[activePwaTab]}</div>
+    `;
+
+    pwaModalBody.querySelectorAll('[data-pwa-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        activePwaTab = b.dataset.pwaTab;
+        renderPwaModal();
+      });
+    });
+
+    const nativeBtn = pwaModalBody.querySelector('#pwaNativeInstallBtn');
+    if (nativeBtn) {
+      nativeBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('<strong>✅ Đang cài App TOPIK Study ra màn hình chính!</strong>');
+          closePwaGuide();
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+  }
+
   function openPwaGuide() {
-    if (!pwaModal || !pwaModalBody) return;
-    let warnHtml = '';
-    if (isInAppBrowser) {
-      warnHtml = `<div class="pwa-inapp-warn">⚠️ Bạn đang mở link trong Zalo/Facebook. Hãy bấm nút <strong>⋯</strong> chọn <strong>"Mở bằng ${isIOS ? 'Safari' : 'Chrome'}"</strong> trước nhé!</div>`;
-    }
-    let stepsHtml = '';
-    if (isIOS) {
-      stepsHtml = `
-        <p style="margin:0 0 12px;color:var(--text-muted);">Trên <strong>iPhone / iPad (Safari)</strong>, làm 3 bước nhanh:</p>
-        <ol class="pwa-steps">
-          <li><span class="pwa-step-num">1</span><span>Bấm nút <strong>Chia sẻ (⬆️)</strong> ở thanh dưới màn hình Safari.</span></li>
-          <li><span class="pwa-step-num">2</span><span>Chọn <strong>"Thêm vào MH chính"</strong> <em>(Add to Home Screen)</em>.</span></li>
-          <li><span class="pwa-step-num">3</span><span>Bấm <strong>"Thêm"</strong> → Icon <strong>TOPIK Study</strong> sẽ hiện ngoài màn hình chính!</span></li>
-        </ol>`;
-    } else if (isAndroid) {
-      stepsHtml = `
-        <p style="margin:0 0 12px;color:var(--text-muted);">Trên <strong>Android (Chrome / Edge)</strong>, làm 3 bước nhanh:</p>
-        <ol class="pwa-steps">
-          <li><span class="pwa-step-num">1</span><span>Mở trang này bằng trình duyệt <strong>Google Chrome</strong>.</span></li>
-          <li><span class="pwa-step-num">2</span><span>Bấm nút <strong>⋮ (3 chấm dọc)</strong> ở góc trên phải.</span></li>
-          <li><span class="pwa-step-num">3</span><span>Chọn <strong>"Cài đặt ứng dụng"</strong> <em>(Install app)</em> để đưa icon ra màn hình chính!</span></li>
-        </ol>`;
-    } else {
-      stepsHtml = `
-        <p style="margin:0 0 12px;color:var(--text-muted);">Trên <strong>Chrome / Edge máy tính</strong>, bấm biểu tượng <strong>Cài đặt (🖥️↓)</strong> ở góc phải thanh URL để mở toàn màn hình như App.</p>`;
-    }
-    pwaModalBody.innerHTML = warnHtml + stepsHtml;
+    if (!pwaModal) return;
+    renderPwaModal();
     pwaModal.classList.add('open');
   }
 
@@ -836,18 +850,7 @@
   }
 
   installBtns.forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === 'accepted') {
-          showToast('<strong>✅ Đang cài App TOPIK Study ra màn hình chính!</strong>');
-        }
-        deferredInstallPrompt = null;
-        return;
-      }
-      openPwaGuide();
-    });
+    btn.addEventListener('click', openPwaGuide);
   });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
