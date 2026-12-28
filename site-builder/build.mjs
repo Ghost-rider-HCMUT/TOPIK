@@ -784,6 +784,10 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
           <span class="lesson-dot">🗓️</span>
           <span>Tổng quan 30 Ngày (10 Chặng)</span>
         </a>
+        <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
+          <span class="lesson-dot">🎯</span>
+          <span>Phòng Thi Thử TOPIK II (88 câu)</span>
+        </a>
         <a class="sidebar-link${activeId === 'tu-dien-han-han' ? ' active' : ''}" href="${rootPrefix}vocab/${VOCAB_GLOSSARY_META.outSlug}">
           <span class="lesson-dot">📖</span>
           <span>Sổ tay Hán-Hàn &amp; Phó từ</span>
@@ -835,6 +839,10 @@ function buildSidebarHtml(rootPrefix, activeId, book = 'grammar') {
           <span class="lesson-dot">🇰🇷</span>
           <span>Tổng quan Ngữ pháp (12 Bài)</span>
         </a>
+        <a class="sidebar-link${activeId === 'topik-exam' ? ' active' : ''}" href="${rootPrefix}exam.html">
+          <span class="lesson-dot">🎯</span>
+          <span>Phòng Thi Thử TOPIK II (88 câu)</span>
+        </a>
         <a class="sidebar-link${activeId === 'vocab-reader' ? ' active' : ''}" href="${rootPrefix}vocab/reader.html">
           <span class="lesson-dot">📕</span>
           <span>Đọc sách PDF trên máy</span>
@@ -884,6 +892,7 @@ function buildPageShell({
   contentHtml,
   wide = false,
   studyBar = null,
+  includeExamJs = false,
 }) {
   const isLibrary = book === 'library';
   const hasToc = !isLibrary && toc.length > 0;
@@ -1159,6 +1168,7 @@ node site-builder/build.mjs</code></pre>
   ${lessonId && book === 'vocab' ? `<script defer src="${rootPrefix}static/vocab-cards.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId && book === 'grammar' ? `<script defer src="${rootPrefix}static/grammar-cards.js?v=${ASSET_VER}"></script>` : ''}
   ${lessonId ? `<script defer src="${rootPrefix}static/flow-labs.js?v=${ASSET_VER}"></script>` : ''}
+  ${lessonId || includeExamJs ? `<script defer src="${rootPrefix}static/topik-exam.js?v=${ASSET_VER}"></script>` : ''}
 </body>
 </html>`;
 }
@@ -1301,7 +1311,7 @@ function cleanAndPrepareDist() {
 
   const rawCss = fs.readFileSync(path.join(__dirname, 'styles.css'), 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'static', 'styles.css'), minifyCss(rawCss), 'utf8');
-  for (const jsFile of ['app.js', 'flow-labs.js', 'vocab-cards.js', 'grammar-cards.js']) {
+  for (const jsFile of ['app.js', 'flow-labs.js', 'vocab-cards.js', 'grammar-cards.js', 'topik-exam.js']) {
     const rawJs = fs.readFileSync(path.join(__dirname, jsFile), 'utf8');
     fs.writeFileSync(path.join(DIST_DIR, 'static', jsFile), compactJs(rawJs), 'utf8');
   }
@@ -1371,7 +1381,7 @@ function build() {
         <div class="lesson-meta-row">
           <span class="meta-chip">📘 Bài ${meta.num} / 12</span>
           <span class="meta-chip">🃏 Thẻ Công thức 3D + 🔊</span>
-          <span class="meta-chip">⚡ Luyện bẫy TOPIK II</span>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">🎯 4 câu đề thi thật TOPIK II ↓</a>
           ${imgCount > 0 ? `<span class="meta-chip">📐 ${imgCount} sơ đồ SVG</span>` : ''}
           <span class="meta-chip">👁️ Bảng Che nghĩa tự kiểm tra</span>
         </div>
@@ -1384,6 +1394,8 @@ function build() {
       <article class="article-body">
         ${html}
       </article>
+
+      <section id="topikExamArena" class="ex-host" aria-label="Luyện đề thi TOPIK II thực chiến"></section>
 
       <footer class="lesson-footer-nav">
         <div class="complete-banner">
@@ -1537,8 +1549,8 @@ function build() {
         <div class="lesson-meta-row">
           <span class="meta-chip">🗓️ Chặng ${meta.num} / 10 (${meta.days})</span>
           <span class="meta-chip">🎴 60 Thẻ 3D (20 từ/ngày) + 🔊</span>
-          <span class="meta-chip">⚡ Quiz 10 câu theo Ngày</span>
-          <a class="meta-chip" href="./tu-dien-han-han.html" style="border-color:var(--accent);color:var(--accent);">📖 Sổ tay Hán-Hàn</a>
+          <a class="meta-chip" href="#topikExamArena" style="border-color:var(--accent);color:var(--accent);">🎯 4 câu đề thi thật TOPIK II ↓</a>
+          <a class="meta-chip" href="./tu-dien-han-han.html">📖 Sổ tay Hán-Hàn</a>
         </div>
       </section>
 
@@ -1549,6 +1561,8 @@ function build() {
       <article class="article-body">
         ${html}
       </article>
+
+      <section id="topikExamArena" class="ex-host" aria-label="Luyện đề thi TOPIK II thực chiến"></section>
 
       <footer class="lesson-footer-nav">
         <div class="complete-banner">
@@ -1780,6 +1794,7 @@ function build() {
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedVocab[0].outHtmlName}">▶ Bắt đầu Chặng 1 (Day 01–03)</a>
+        <a class="btn btn-secondary" href="../exam.html">🎯 Phòng Thi Thử TOPIK II (88 câu)</a>
         <a class="btn btn-secondary" href="./tu-dien-han-han.html">📖 Mở Sổ tay Hán-Hàn &amp; Phó từ</a>
         <a class="btn btn-secondary" href="./reader.html">📕 Mở Trình đọc PDF cục bộ</a>
       </div>
@@ -1880,6 +1895,7 @@ function build() {
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" id="continueLearningBtn" href="./lessons/${enrichedGrammar[0].outHtmlName}">▶ Bắt đầu học Bài 1</a>
+        <a class="btn btn-secondary" href="./exam.html">🎯 Phòng Thi Thử TOPIK II (88 câu)</a>
         <a class="btn btn-secondary" href="./docs/tu-dien-ngu-phap.html">📖 Từ điển 100+ Ngữ pháp</a>
         <a class="btn btn-secondary" href="./docs/cap-ngu-phap-de-nham.html">⚖️ 25 Cặp Dễ nhầm</a>
         <button type="button" class="btn btn-secondary" data-local-guide>💻 Kéo về học Local</button>
@@ -1983,8 +1999,9 @@ function build() {
     </section>
 
     <div class="portal-footer-bar">
-      <span>📲 Cài icon ra màn hình chính để học như App, mở PDF cục bộ, hoặc kéo repo về máy học offline.</span>
+      <span>🎯 Luyện 88 câu đề thi thật TOPIK II (Kỳ 35–96) có chẩn đoán điểm yếu, đọc PDF cục bộ hoặc kéo repo về học offline.</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" style="padding:7px 14px;font-size:13px;" href="./exam.html">🎯 Phòng Thi Thử TOPIK II</a>
         <button type="button" class="btn btn-primary" style="display:none;padding:7px 14px;font-size:13px;" data-pwa-install>📲 Cài thành App</button>
         <a class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" href="./vocab/reader.html">📕 Đọc PDF trên máy</a>
         <button type="button" class="btn btn-secondary" style="padding:7px 13px;font-size:13px;" data-local-guide>💻 Kéo về học Local</button>
@@ -2002,6 +2019,104 @@ function build() {
       toc: [],
       contentHtml: libraryHtml,
       wide: false,
+    }),
+    'utf8'
+  );
+
+  // 5b. Build Dedicated TOPIK II Authentic Past-Exam Arena + Mastery Playbook (exam.html)
+  const examArenaHtml = `
+    <section class="hero-card">
+      <div class="hero-badge">🎯 PHÒNG THI THỬ TOPIK II THỰC CHIẾN · CHUẨN KỲ THI 35 → 96</div>
+      <h1>Luyện Đề Thi TOPIK II (Ngữ pháp &amp; Từ vựng) + Chẩn đoán Chi tiết</h1>
+      <p class="hero-lead">
+        Tổng hợp <strong>88 câu hỏi chuẩn form đề thi TOPIK II thật</strong> (Đọc Câu 1–2 Điền ngữ pháp/collocation, Câu 3–4 Đồng nghĩa/Thành ngữ, Câu 16–18 Mạch văn, Viết Câu 51–53). Nộp bài để nhận <strong>bảng chẩn đoán cấp độ TOPIK II, biểu đồ chính xác theo dạng câu, mổ xẻ 3 đáp án nhiễu</strong> và tự động lưu vào <strong>Sổ Câu Sai</strong>.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">48 Câu</div>
+          <div class="stat-label">Ngữ pháp chuẩn Kỳ 35–96 (12 bài)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">40 Câu</div>
+          <div class="stat-label">Từ vựng, Đồng nghĩa &amp; Thành ngữ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="arenaWrongCount">0 câu</div>
+          <div class="stat-label">Sổ Câu Sai đang chờ ôn dứt điểm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="arenaDoneLessons">0/22 bài</div>
+          <div class="stat-label">Tiến độ luyện đề từng chuyên đề</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topikFullExamArena" class="ex-arena-shell" aria-label="Bộ lọc và phòng thi thử TOPIK II">
+      <div class="ex-arena-controls">
+        <div class="ex-arena-group">
+          <span class="ex-arena-label">1. Chọn chuyên đề đề thi:</span>
+          <div class="ex-arena-pills">
+            <button type="button" class="ex-mode-btn active" data-arena-track="mixed">⚡ Hỗn hợp Ngữ pháp + Từ vựng (88)</button>
+            <button type="button" class="ex-mode-btn" data-arena-track="grammar">📘 Chỉ Ngữ pháp TOPIK II (48)</button>
+            <button type="button" class="ex-mode-btn" data-arena-track="vocab">🗓️ Chỉ Từ vựng &amp; Đồng nghĩa (40)</button>
+            <button type="button" class="ex-mode-btn" data-arena-track="wrong">🔁 Ôn riêng Sổ Câu Sai</button>
+          </div>
+        </div>
+        <div class="ex-arena-group">
+          <span class="ex-arena-label">2. Số câu mỗi lượt:</span>
+          <div class="ex-arena-pills">
+            <button type="button" class="ex-mini-btn" data-arena-count="10">10 câu (Nhanh 12p)</button>
+            <button type="button" class="ex-mini-btn active" data-arena-count="16">16 câu (Chuẩn 18p)</button>
+            <button type="button" class="ex-mini-btn" data-arena-count="30">30 câu (Sâu 35p)</button>
+            <button type="button" class="ex-mini-btn" data-arena-count="999">Toàn bộ kho đề</button>
+          </div>
+        </div>
+      </div>
+      <div id="arenaWidgetMount"></div>
+    </section>
+
+    <section class="mastery-playbook" aria-label="Chiến lược học cấu trúc và từ vựng đạt điểm cao nhất">
+      <div class="mp-header">
+        <div class="fl-kicker">🧠 PHƯƠNG PHÁP KHOA HỌC · TỐI ƯU HÓA ĐIỂM SỐ TOPIK II</div>
+        <h2>Làm sao để học Ngữ pháp &amp; Từ vựng đạt hiệu quả cao nhất?</h2>
+        <p>Đừng học thuộc lòng nghĩa tiếng Việt rời rạc — người đạt <strong>TOPIK Cấp 5–6</strong> luôn áp dụng vòng lặp 4 bước chuẩn sư phạm sau ngay trên bộ web này:</p>
+      </div>
+      <div class="mp-grid">
+        <article class="mp-card">
+          <div class="mp-step">BƯỚC 1 · NẮM 3 RÀNG BUỘC</div>
+          <h3>Học Sắc thái + Ràng buộc thay vì dịch nghĩa</h3>
+          <p>Cùng dịch là <em>"vì"</em>, nhưng <code>-느라고</code> bắt buộc <strong>Động từ + S1=S2 + cấm quá khứ</strong>, còn <code>-는 바람에</code> là biến cố bất ngờ. Khi học mỗi bài, hãy đọc kỹ <strong>Sơ đồ tư duy &amp; Thẻ 3D mặt sau</strong> để chốt đúng 3 ràng buộc (Loại từ · Chủ ngữ · Thì/Văn phong).</p>
+        </article>
+        <article class="mp-card">
+          <div class="mp-step">BƯỚC 2 · ACTIVE RECALL (1–3–7–14)</div>
+          <h3>Chủ động gợi nhớ bằng Thẻ 3D &amp; Bảng Che nghĩa</h3>
+          <p>Đọc đi đọc lại bảng từ chỉ tạo <em>"ảo giác đã nhớ"</em>. Hãy bật nút <strong>🙈 Che cột Tiếng Hàn / Đáp án</strong> trên bảng và lật <strong>Thẻ 3D + nghe loa 🔊</strong> theo chu kỳ <strong>Ngày 1 → Ngày 3 → Ngày 7 → Ngày 14</strong> để chuyển từ trí nhớ ngắn hạn sang phản xạ tự nhiên.</p>
+        </article>
+        <article class="mp-card">
+          <div class="mp-step">BƯỚC 3 · MỔ XẺ 3 ĐÁP ÁN NHIỄU</div>
+          <h3>Làm Đề chuẩn kỳ thi &amp; Diệt sạch Sổ Câu Sai</h3>
+          <p>Sau mỗi câu trắc nghiệm TOPIK II, <strong>đừng chỉ nhìn đáp án đúng</strong> — hãy đọc kỹ mục <em>"Mổ xẻ bẫy các đáp án sai"</em> để nhận diện thói quen gài bẫy của Viện Giáo dục Quốc tế Hàn Quốc (NIIED). Cuối tuần vào tab <strong>🔁 Ôn riêng Sổ Câu Sai</strong> cho tới khi về 0 câu.</p>
+        </article>
+        <article class="mp-card">
+          <div class="mp-step">BƯỚC 4 · OUTPUT (CÂU 51–54)</div>
+          <h3>Tự đặt 1 câu cá nhân &amp; chuyển sang Văn viết</h3>
+          <p>Mỗi cấu trúc mới (<code>-는 반면에</code>, <code>-(으)ㄹ 뿐만 아니라</code>, <code>-(으)로 인해</code>), hãy tự viết <strong>1 câu về chính cuộc sống của bạn</strong> rồi chuyển đuôi sang văn viết học thuật <code>-는다/ㄴ다</code>. Biến kiến thức <em>Đọc hiểu (Input)</em> thành <em>Viết được (Output)</em> giúp nhớ sâu gấp 3 lần!</p>
+        </article>
+      </div>
+    </section>
+  `;
+
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'exam.html'),
+    buildPageShell({
+      title: 'Phòng Thi Thử TOPIK II — 88 Câu Chuẩn Kỳ Thi 35–96 & Chiến lược Học',
+      rootPrefix: './',
+      activeId: 'topik-exam',
+      book: 'grammar',
+      toc: [],
+      contentHtml: examArenaHtml,
+      wide: true,
+      includeExamJs: true,
     }),
     'utf8'
   );
@@ -2122,6 +2237,7 @@ self.addEventListener('fetch', (event) => {
   const htmlFiles = [
     path.join(DIST_DIR, 'index.html'),
     path.join(DIST_DIR, 'grammar.html'),
+    path.join(DIST_DIR, 'exam.html'),
     ...fs.readdirSync(path.join(DIST_DIR, 'lessons')).map((f) => path.join(DIST_DIR, 'lessons', f)),
     ...fs.readdirSync(path.join(DIST_DIR, 'docs')).map((f) => path.join(DIST_DIR, 'docs', f)),
     ...fs.readdirSync(path.join(DIST_DIR, 'vocab')).filter((f) => f.endsWith('.html')).map((f) => path.join(DIST_DIR, 'vocab', f)),
