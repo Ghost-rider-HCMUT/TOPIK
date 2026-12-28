@@ -2248,9 +2248,9 @@ function build() {
   // 5. Unified 3-Book Library Portal Home (index.html)
   const libraryHtml = `
     <header class="portal-header">
-      <div class="portal-eyebrow">🇰🇷 3 CUỐN SÁCH CỐT LÕI · TOPIK II (CẤP 3–6)</div>
+      <div class="portal-eyebrow">🇰🇷 TOPIK II · CẤP 3–6</div>
       <h1>Chọn sách học để bắt đầu</h1>
-      <p>Hệ sinh thái tự học A–Z trọn bộ <strong>Ngữ pháp · Từ vựng 30 Ngày · Viết 51–54</strong>, kèm <strong>204 câu đề thi thật Kỳ 35–96</strong> tự lọc trộn theo ý muốn.</p>
+      <p>Sách tiếng Hàn TOPIK II</p>
       <div class="portal-quick-bar">
         <a class="btn btn-primary" href="./exam.html">🎯 Tạo Đề Thi Tùy Biến (204 câu)</a>
         <button type="button" class="btn btn-secondary" data-pwa-install>📲 Cài App (iOS · Android · Laptop)</button>
