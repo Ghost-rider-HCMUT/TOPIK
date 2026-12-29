@@ -1199,6 +1199,10 @@
     return true;
   }
 
+  function formatStemHtml(stem) {
+    return String(stem || '').replace(/\(\s{3,}\)/g, '<span class="ex-blank" aria-label="chỗ trống"></span>');
+  }
+
   function renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) {
     const rootPath = document.body.dataset.root || './';
     const elapsedSec = (Date.now() - startedAt) / 1000;
@@ -1212,6 +1216,11 @@
     const pct = total ? Math.round((correct / total) * 100) : 0;
     const band = estimateTopikBand(pct);
     const avgSec = total ? (elapsedSec / total).toFixed(1) : '0';
+
+    const ringR = 33;
+    const ringCirc = +(2 * Math.PI * ringR).toFixed(2);
+    const ringOffset = +(ringCirc * (1 - pct / 100)).toFixed(2);
+    const ringColor = pct >= 75 ? 'var(--emerald)' : pct >= 55 ? 'var(--indigo)' : pct >= 40 ? 'var(--amber)' : 'var(--rose)';
 
     const byBook = new Map();
     const byType = new Map();
@@ -1228,13 +1237,13 @@
     });
 
     const bookBarsHtml = byBook.size > 1
-      ? `<div class="ex-panel-sub">Theo từng Cuốn sách:</div>` + Array.from(byBook.entries())
+      ? `<div class="ex-panel-sub">Theo sách</div>` + Array.from(byBook.entries())
           .map(([bkKey, st]) => {
             const p = Math.round((st.ok / st.tot) * 100);
             const tone = p >= 80 ? 'var(--emerald)' : p >= 50 ? 'var(--amber)' : 'var(--rose)';
             return `<div class="ex-type-row"><div class="ex-type-meta"><span>${BOOK_LABELS[bkKey] || bkKey}</span><strong style="color:${tone};">${st.ok}/${st.tot} (${p}%)</strong></div><div class="ex-bar-track"><div class="ex-bar-fill" style="width:${p}%;background:${tone};"></div></div></div>`;
           })
-          .join('') + `<div class="ex-panel-sub" style="margin-top:10px;">Theo Dạng câu TOPIK II:</div>`
+          .join('') + `<div class="ex-panel-sub" style="margin-top:14px;">Theo dạng câu</div>`
       : '';
 
     const breakdownHtml = Array.from(byType.entries())
@@ -1258,7 +1267,7 @@
           .slice(0, 6)
           .map((lid) => {
             const meta = LESSON_MAP.get(lid);
-            return meta ? `<a class="ex-review-chip" href="${rootPath}${meta.url}">Ôn lại: ${escapeHtml(meta.label)} →</a>` : '';
+            return meta ? `<a class="ex-review-link" href="${rootPath}${meta.url}">Ôn lại: ${escapeHtml(meta.label)} →</a>` : '';
           })
           .join('')}</div>`
       : '';
@@ -1268,31 +1277,41 @@
     return `
       <div class="ex-report">
         <div class="ex-report-top">
-          <div>
-            <div class="ex-report-kicker">BẢNG KẾT QUẢ CHI TIẾT</div>
+          <div class="ex-gauge-wrap">
+            <svg class="ex-gauge" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="${ringR}" fill="none" stroke="var(--border)" stroke-width="6.5" />
+              <circle cx="40" cy="40" r="${ringR}" fill="none" stroke="${ringColor}" stroke-width="6.5" stroke-linecap="round"
+                stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}" transform="rotate(-90 40 40)" />
+            </svg>
+            <div class="ex-gauge-val" style="color:${ringColor};">${pct}%</div>
+          </div>
+          <div class="ex-report-summary">
             <h4 class="ex-report-grade ${band.cls}">${band.grade}</h4>
             <p class="ex-report-advice">${band.advice}</p>
-          </div>
-          <div class="ex-score-ring">
-            <div class="ex-score-big">${correct}/${total}</div>
-            <div class="ex-score-sub">${pct}% chính xác · ${formatDuration(elapsedSec)} (${avgSec}s/câu)</div>
+            <div class="ex-report-metrics">
+              <span>Đúng <strong>${correct}/${total}</strong> câu</span>
+              <span class="ex-dot">·</span>
+              <span>Thời gian <strong>${formatDuration(elapsedSec)}</strong></span>
+              <span class="ex-dot">·</span>
+              <span>Trung bình <strong>${avgSec}s/câu</strong></span>
+            </div>
           </div>
         </div>
 
         <div class="ex-report-grid">
-          <div class="ex-report-panel">
-            <div class="ex-panel-title">Phân tích độ chính xác</div>
+          <div class="ex-report-col">
+            <div class="ex-panel-title">Độ chính xác theo nhóm</div>
             ${bookBarsHtml}
             ${breakdownHtml}
           </div>
-          <div class="ex-report-panel">
+          <div class="ex-report-col">
             <div class="ex-panel-title">Điểm cần ôn lại</div>
             ${
               wrongList.length > 0
-                ? `<p class="ex-weak-list"><strong>Cấu trúc / Từ vựng làm sai (${wrongList.length} câu):</strong><br/>${weakPatterns}${wrongList.length > 8 ? ' …' : ''}</p>
+                ? `<p class="ex-weak-list"><strong>Cấu trúc làm sai (${wrongList.length} câu):</strong><br/>${weakPatterns}${wrongList.length > 8 ? ' …' : ''}</p>
                    ${reviewLinksHtml}
-                   <p class="ex-weak-tip">Hệ thống đã <strong>lưu ${wrongList.length} câu sai</strong> vào <em>Sổ Câu Sai</em>. Đọc phần phân tích bên dưới rồi làm lại để củng cố.</p>`
-                : `<p class="ex-weak-list"><strong>Đạt 100% chính xác.</strong> Bạn đã trả lời đúng toàn bộ câu hỏi trong lượt này. Có thể tăng số câu hoặc chọn lọc cấp độ Cấp 5–6.</p>`
+                   <p class="ex-weak-tip">Đã lưu <strong>${wrongList.length} câu sai</strong> vào Sổ câu sai để bạn ôn lại bất cứ lúc nào.</p>`
+                : `<p class="ex-weak-list"><strong>Hoàn thành 100% chính xác.</strong> Bạn có thể tăng số câu hoặc chọn lọc cấp độ Cấp 5–6 để thử thách thêm.</p>`
             }
             <div class="ex-report-actions">
               ${wrongList.length > 0 ? `<button type="button" class="btn btn-primary" data-ex-retry-wrong>↺ Làm lại ${wrongList.length} câu sai</button>` : ''}
@@ -1312,11 +1331,16 @@
       questions,
       isFullArena = false,
       onRefreshCounts = null,
+      subbarHtml = '',
+      onBindSubbar = null,
     } = options;
 
     const rootPath = document.body.dataset.root || './';
     let activeQuestions = questions.map(randomizeQuestionOptions);
     let mode = isFullArena ? 'mock' : 'practice';
+    let viewMode = activeQuestions.length >= 8 ? 'focus' : 'sheet'; // 'focus' = 1 question at a time | 'sheet' = full paper
+    let currentIdx = 0;
+    let reviewOnlyWrong = false;
     let answers = new Map();
     let submitted = false;
     let startedAt = Date.now();
@@ -1353,6 +1377,8 @@
     function finishExam() {
       stopTimer();
       submitted = true;
+      viewMode = 'sheet';
+      reviewOnlyWrong = false;
       const results = activeQuestions.map((q) => {
         const picked = answers.has(q.id) ? answers.get(q.id) : -1;
         return { q, picked, isCorrect: picked === q.ans };
@@ -1371,9 +1397,85 @@
       activeQuestions = (nextQuestions || questions).map(randomizeQuestionOptions);
       answers = new Map();
       submitted = false;
+      reviewOnlyWrong = false;
+      currentIdx = 0;
       startedAt = Date.now();
       render();
       if (mode === 'mock') startMockTimer();
+    }
+
+    function renderQuestionBlock(q, idx, total) {
+      const picked = answers.has(q.id) ? answers.get(q.id) : -1;
+      const showReview = submitted || (mode === 'practice' && picked !== -1);
+      const isCorrect = picked === q.ans;
+      const statusCls = showReview ? (isCorrect ? 'is-ok' : 'is-bad') : '';
+      const lessonMeta = LESSON_MAP.get(q.lessonId);
+      const lessonLink = isFullArena && lessonMeta
+        ? `<a class="ex-lesson-ref" href="${rootPath}${lessonMeta.url}">${escapeHtml(lessonMeta.label)} →</a>`
+        : '';
+
+      const optsHtml = q.opts
+        .map((opt, oi) => {
+          let cls = 'ex-opt';
+          let mark = '';
+          if (showReview) {
+            if (oi === q.ans) {
+              cls += ' is-correct';
+              mark = '<span class="ex-opt-mark" aria-hidden="true">✓</span>';
+            } else if (oi === picked && oi !== q.ans) {
+              cls += ' is-wrong';
+              mark = '<span class="ex-opt-mark" aria-hidden="true">✕</span>';
+            }
+          } else if (oi === picked) {
+            cls += ' is-picked';
+          }
+          return `<button type="button" class="${cls}" data-ex-q="${q.id}" data-ex-opt="${oi}" ${showReview ? 'disabled' : ''}>
+            <span class="ex-opt-num">${oi + 1}</span>
+            <span class="ex-opt-txt">${escapeHtml(opt)}</span>
+            ${mark}
+          </button>`;
+        })
+        .join('');
+
+      const detailHtml = showReview
+        ? `
+          <div class="ex-explain ${isCorrect ? 'ok' : 'bad'}">
+            <div class="ex-explain-head">
+              <strong class="ex-verdict">${isCorrect ? '✓ Chính xác' : `✕ Chưa đúng · Đáp án đúng: ${CIRCLED[q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
+              <span class="ex-pattern-label">${escapeHtml(q.pattern)}</span>
+            </div>
+            <div class="ex-explain-rows">
+              ${q.translation ? `<p><strong>Dịch nghĩa:</strong> ${escapeHtml(q.translation)}</p>` : ''}
+              <p><strong>Đáp án đúng:</strong> ${escapeHtml(q.whyRight)}</p>
+              <p><strong>Đáp án sai:</strong> ${escapeHtml(q.whyWrong)}</p>
+            </div>
+            <div class="ex-study-tip"><strong>Ghi nhớ:</strong> ${escapeHtml(q.studyTip)} ${lessonLink}</div>
+          </div>`
+        : '';
+
+      const speakBtnHtml = /[가-힣]/.test(q.stem)
+        ? `<button type="button" class="ex-q-tts" data-ex-speak="${escapeHtml(renderSpeakableStem(q.stem))}" title="Nghe đọc câu tiếng Hàn">🔊 Nghe</button>`
+        : '';
+
+      const numStr = String(idx + 1).padStart(2, '0');
+      const metaParts = (q.source === 'practice'
+        ? ['Luyện mở rộng', q.type, q.level]
+        : [q.examRef, q.type, q.level]
+      ).filter(Boolean).map(escapeHtml).join(' · ');
+
+      return `
+        <article class="ex-q-item ${statusCls}" data-q-index="${idx}">
+          <div class="ex-q-head">
+            <div class="ex-q-meta">
+              <span class="ex-q-idx">${numStr}</span>
+              <span class="ex-q-meta-text">${metaParts}</span>
+            </div>
+            ${speakBtnHtml}
+          </div>
+          <div class="ex-q-stem">${formatStemHtml(q.stem)}</div>
+          <div class="ex-opts-grid">${optsHtml}</div>
+          ${detailHtml}
+        </article>`;
     }
 
     function render() {
@@ -1381,115 +1483,129 @@
       const answeredCount = answers.size;
       const total = activeQuestions.length;
       const allAnswered = answeredCount === total && total > 0;
-      const bestPill = hist
-        ? `<span class="ex-best-pill">Kỷ lục: ${hist.bestPct}% (${hist.attempts} lượt)</span>`
-        : `<span class="ex-best-pill">${total} câu đề TOPIK II</span>`;
+      const progressPct = total ? Math.round((answeredCount / total) * 100) : 0;
+
+      const statusText = hist
+        ? `<span class="ex-stat-inline">Kỷ lục <strong>${hist.bestPct}%</strong> · ${hist.attempts} lượt</span>`
+        : `<span class="ex-stat-inline"><strong>${answeredCount}/${total}</strong> đã trả lời</span>`;
 
       const clockHtml = mode === 'mock' && !submitted
         ? `<span class="ex-clock" data-exam-clock>${String(Math.floor(remainingSec / 60)).padStart(2, '0')}:${String(remainingSec % 60).padStart(2, '0')}</span>`
         : '';
 
-      const questionsHtml = activeQuestions
-        .map((q, idx) => {
-          const picked = answers.has(q.id) ? answers.get(q.id) : -1;
-          const showReview = submitted || (mode === 'practice' && picked !== -1);
-          const isCorrect = picked === q.ans;
-          const statusCls = showReview ? (isCorrect ? 'is-ok' : 'is-bad') : '';
-          const lessonMeta = LESSON_MAP.get(q.lessonId);
-          const lessonLink = isFullArena && lessonMeta
-            ? `<a class="ex-lesson-ref" href="${rootPath}${lessonMeta.url}">${escapeHtml(lessonMeta.label)} →</a>`
-            : '';
-
-          const optsHtml = q.opts
-            .map((opt, oi) => {
-              let cls = 'ex-opt';
-              if (showReview) {
-                if (oi === q.ans) cls += ' is-correct';
-                else if (oi === picked && oi !== q.ans) cls += ' is-wrong';
-              } else if (oi === picked) {
-                cls += ' is-picked';
-              }
-              return `<button type="button" class="${cls}" data-ex-q="${q.id}" data-ex-opt="${oi}" ${showReview ? 'disabled' : ''}>
-                <span class="ex-opt-num">${CIRCLED[oi]}</span>
-                <span class="ex-opt-txt">${escapeHtml(opt)}</span>
-              </button>`;
-            })
-            .join('');
-
-          const detailHtml = showReview
-            ? `
-              <div class="ex-explain ${isCorrect ? 'ok' : 'bad'}">
-                <div class="ex-explain-head">
-                  <strong>${isCorrect ? '✓ Chính xác' : `✕ Chưa đúng — Đáp án đúng: ${CIRCLED[q.ans]} ${escapeHtml(q.opts[q.ans])}`}</strong>
-                  <span class="ex-pattern-tag">Trọng tâm: ${escapeHtml(q.pattern)}</span>
-                </div>
-                ${q.translation ? `<p class="ex-trans"><strong>Dịch nghĩa:</strong> ${escapeHtml(q.translation)}</p>` : ''}
-                <p class="ex-why-right"><strong>Giải thích đáp án đúng:</strong> ${escapeHtml(q.whyRight)}</p>
-                <p class="ex-why-wrong"><strong>Phân tích các đáp án sai:</strong> ${escapeHtml(q.whyWrong)}</p>
-                <div class="ex-study-tip"><strong>Ghi nhớ:</strong> ${escapeHtml(q.studyTip)} ${lessonLink}</div>
-              </div>`
-            : '';
-
-          const speakBtnHtml = /[가-힣]/.test(q.stem)
-            ? `<button type="button" class="ex-q-tts" data-ex-speak="${escapeHtml(renderSpeakableStem(q.stem))}" title="Nghe đọc câu đề tiếng Hàn">🔊 Nghe câu</button>`
-            : '';
-
-          return `
-            <article class="ex-q-card ${statusCls}">
-              <div class="ex-q-meta">
-                <span class="ex-q-num">Câu ${idx + 1}/${total}</span>
-                <span class="ex-q-ref">${escapeHtml(q.examRef)}</span>
-                <span class="ex-q-type">${escapeHtml(q.type)}</span>
-                <span class="ex-q-lvl">${escapeHtml(q.level)}</span>
-                ${speakBtnHtml}
-              </div>
-              <div class="ex-q-stem">${q.stem}</div>
-              <div class="ex-opts-grid">${optsHtml}</div>
-              ${detailHtml}
-            </article>`;
-        })
-        .join('');
-
-      const submitBar = !submitted
-        ? `
-          <div class="ex-submit-bar">
-            <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu ${mode === 'practice' ? '· Bấm Nộp bài để xem bảng thống kê chi tiết.' : '· Chế độ Thi tính giờ: chấm điểm và hiện lời giải sau khi nộp.'}</span>
-            <button type="button" class="btn btn-primary" data-ex-submit ${answeredCount === 0 ? 'disabled' : ''}>
-              ${allAnswered ? 'Nộp bài &amp; xem kết quả' : `Chấm bài (${answeredCount}/${total} câu)`}
-            </button>
+      // Question Navigator Strip
+      const navStripHtml = total > 1
+        ? `<div class="ex-nav-strip" role="navigation" aria-label="Danh sách câu hỏi">
+            ${activeQuestions
+              .map((q, i) => {
+                const picked = answers.has(q.id) ? answers.get(q.id) : -1;
+                const revealed = submitted || (mode === 'practice' && picked !== -1);
+                let cls = 'ex-nav-dot';
+                if (viewMode === 'focus' && !submitted && i === currentIdx) cls += ' is-current';
+                if (revealed) cls += picked === q.ans ? ' is-ok' : ' is-bad';
+                else if (picked !== -1) cls += ' is-picked';
+                return `<button type="button" class="${cls}" data-ex-jump="${i}" title="Chuyển tới câu ${i + 1}">${i + 1}</button>`;
+              })
+              .join('')}
           </div>`
         : '';
+
+      let bodyInnerHtml = '';
+      if (viewMode === 'focus' && !submitted && total > 0) {
+        if (currentIdx >= total) currentIdx = total - 1;
+        const q = activeQuestions[currentIdx];
+        bodyInnerHtml = `
+          ${renderQuestionBlock(q, currentIdx, total)}
+          <div class="ex-focus-foot">
+            <div class="ex-focus-nav">
+              <button type="button" class="ex-ghost-btn" data-ex-prev ${currentIdx === 0 ? 'disabled' : ''}>← Câu trước</button>
+              <span class="ex-focus-pos">${currentIdx + 1} / ${total}</span>
+              <button type="button" class="ex-ghost-btn" data-ex-next ${currentIdx >= total - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+            </div>
+            <div class="ex-focus-submit">
+              <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong></span>
+              <button type="button" class="btn btn-primary" data-ex-submit ${answeredCount === 0 ? 'disabled' : ''}>
+                ${allAnswered ? 'Nộp bài &amp; xem kết quả' : `Nộp bài (${answeredCount}/${total})`}
+              </button>
+            </div>
+          </div>`;
+      } else {
+        const listToRender = submitted && reviewOnlyWrong
+          ? activeQuestions.map((q, i) => ({ q, i })).filter(({ q }) => answers.get(q.id) !== q.ans)
+          : activeQuestions.map((q, i) => ({ q, i }));
+
+        const wrongTotal = submitted
+          ? activeQuestions.filter((q) => answers.get(q.id) !== q.ans).length
+          : 0;
+
+        const reviewFilterBar = submitted && wrongTotal > 0
+          ? `<div class="ex-review-filter">
+               <span class="ex-rf-label">Xem chi tiết bài làm:</span>
+               <div class="ex-seg">
+                 <button type="button" class="ex-seg-btn ${!reviewOnlyWrong ? 'active' : ''}" data-ex-rev="all">Tất cả (${total})</button>
+                 <button type="button" class="ex-seg-btn ${reviewOnlyWrong ? 'active' : ''}" data-ex-rev="wrong">Chỉ câu sai (${wrongTotal})</button>
+               </div>
+             </div>`
+          : '';
+
+        const submitBar = !submitted
+          ? `<div class="ex-submit-bar">
+               <span class="ex-progress-note">Đã chọn <strong>${answeredCount}/${total}</strong> câu · ${mode === 'practice' ? 'Bấm Nộp bài để xem bảng thống kê độ chính xác.' : 'Chấm điểm và hiển thị giải thích chi tiết sau khi nộp.'}</span>
+               <button type="button" class="btn btn-primary" data-ex-submit ${answeredCount === 0 ? 'disabled' : ''}>
+                 ${allAnswered ? 'Nộp bài &amp; xem kết quả' : `Nộp bài (${answeredCount}/${total})`}
+               </button>
+             </div>`
+          : '';
+
+        bodyInnerHtml = `
+          ${reviewFilterBar}
+          <div class="ex-q-list">${listToRender.map(({ q, i }) => renderQuestionBlock(q, i, total)).join('')}</div>
+          ${submitBar}`;
+      }
 
       container.innerHTML = `
         <div class="ex-studio">
           <div class="ex-header">
-            <div>
-              <div class="ex-kicker">ĐỀ THI TOPIK II · KỲ 35–96</div>
+            <div class="ex-header-main">
               <h3 class="ex-title">${escapeHtml(title)}</h3>
               <p class="ex-sub">${escapeHtml(subtitle)}</p>
             </div>
             <div class="ex-header-right">
               ${clockHtml}
-              ${bestPill}
+              ${statusText}
             </div>
           </div>
 
-          <div class="ex-mode-bar">
-            <div class="ex-mode-tabs">
-              <button type="button" class="ex-mode-btn ${mode === 'practice' ? 'active' : ''}" data-ex-mode="practice">Luyện từng câu</button>
-              <button type="button" class="ex-mode-btn ${mode === 'mock' ? 'active' : ''}" data-ex-mode="mock">Thi tính giờ</button>
+          ${subbarHtml}
+
+          <div class="ex-toolbar">
+            <div class="ex-toolbar-left">
+              <div class="ex-seg" role="tablist" aria-label="Chế độ làm bài">
+                <button type="button" class="ex-seg-btn ${mode === 'practice' ? 'active' : ''}" data-ex-mode="practice">Luyện từng câu</button>
+                <button type="button" class="ex-seg-btn ${mode === 'mock' ? 'active' : ''}" data-ex-mode="mock">Thi tính giờ</button>
+              </div>
+              ${!submitted && total > 1 ? `
+                <div class="ex-seg" role="tablist" aria-label="Kiểu hiển thị">
+                  <button type="button" class="ex-seg-btn ${viewMode === 'focus' ? 'active' : ''}" data-ex-view="focus">Từng câu</button>
+                  <button type="button" class="ex-seg-btn ${viewMode === 'sheet' ? 'active' : ''}" data-ex-view="sheet">Cả đề</button>
+                </div>` : ''}
             </div>
-            <button type="button" class="ex-mini-btn" data-ex-shuffle>Trộn đề &amp; đáp án</button>
+            <button type="button" class="ex-ghost-btn" data-ex-shuffle>↺ Trộn đề</button>
           </div>
 
-          ${submitted ? renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) : ''}
+          <div class="ex-progress-rail" aria-hidden="true">
+            <div class="ex-progress-fill" style="width:${progressPct}%;"></div>
+          </div>
+
+          ${submitted ? renderResultReportFor(activeQuestions, answers, startedAt, isFullArena) : navStripHtml}
 
           <div class="ex-body">
-            ${questionsHtml}
-            ${submitBar}
+            ${bodyInnerHtml}
           </div>
         </div>
       `;
+
+      if (typeof onBindSubbar === 'function') onBindSubbar(container);
 
       container.querySelectorAll('[data-ex-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1499,6 +1615,40 @@
           resetRun(activeQuestions);
         });
       });
+
+      container.querySelectorAll('[data-ex-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextView = btn.dataset.exView;
+          if (nextView === viewMode) return;
+          viewMode = nextView;
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-ex-rev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          reviewOnlyWrong = btn.dataset.exRev === 'wrong';
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-ex-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.exJump);
+          if (viewMode === 'focus' && !submitted) {
+            currentIdx = target;
+            render();
+          } else {
+            const el = container.querySelector(`[data-q-index="${target}"]`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const prevBtn = container.querySelector('[data-ex-prev]');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (currentIdx > 0) { currentIdx--; render(); } });
+      const nextBtn = container.querySelector('[data-ex-next]');
+      if (nextBtn) nextBtn.addEventListener('click', () => { if (currentIdx < total - 1) { currentIdx++; render(); } });
 
       const shufBtn = container.querySelector('[data-ex-shuffle]');
       if (shufBtn) shufBtn.addEventListener('click', () => resetRun(shuffle(questions)));
@@ -1550,7 +1700,7 @@
     return { resetRun, stopTimer };
   }
 
-  // Mount inside EVERY lesson page across ALL 3 BOOKS (Grammar: 26 Qs/lesson with smart filter; Vocab & Writing: 6 Qs/lesson)
+  // Mount inside EVERY lesson page across ALL 3 BOOKS (Grammar: 26 Qs/lesson with integrated subbar; Vocab & Writing: 6 Qs/lesson)
   function mountLessonExam() {
     const host = document.getElementById('topikExamArena');
     if (!host) return;
@@ -1562,25 +1712,23 @@
     const isVocab = lessonId.startsWith('vocab-');
     const isWriting = lessonId.startsWith('writing-');
 
-    // Simple direct mount for 6-question lessons (Vocab & Writing)
     if (qs.length <= 8) {
       const title = isWriting
-        ? `Bài tập Viết TOPIK II (${qs.length} câu · Kỳ 35–96)`
+        ? `Bài tập Viết TOPIK II (${qs.length} câu)`
         : isVocab
-        ? `Bài tập Từ vựng TOPIK II (${qs.length} câu · Kỳ 35–96)`
-        : `Bài tập Ngữ pháp TOPIK II (${qs.length} câu · Kỳ 35–96)`;
+        ? `Bài tập Từ vựng TOPIK II (${qs.length} câu)`
+        : `Bài tập Ngữ pháp TOPIK II (${qs.length} câu)`;
 
       createExamWidget(host, {
         scopeKey: `lesson-${lessonId}`,
         title,
-        subtitle: 'Tự động đảo thứ tự 4 phương án mỗi lượt. Nộp bài để xem lời giải chi tiết và lưu lại các câu làm sai.',
+        subtitle: 'Tự động đảo 4 phương án mỗi lượt. Nộp bài để xem giải thích chi tiết và lưu câu sai.',
         questions: qs,
         isFullArena: false,
       });
       return;
     }
 
-    // Rich multi-set filterable trainer for expanded Grammar lessons (26 Qs/lesson!)
     const officialCount = qs.filter((q) => q.source !== 'practice').length;
     const fillCount = qs.filter((q) => (q.type || '').includes('Điền câu')).length;
     const errorCount = qs.filter((q) => (q.type || '').includes('Bắt lỗi')).length;
@@ -1591,60 +1739,37 @@
     let batchSize = 10;
     let activeWidget = null;
 
-    host.innerHTML = `<div id="lessonFilterBar"></div><div id="lessonWidgetMount"></div>`;
-    const filterBar = host.querySelector('#lessonFilterBar');
-    const mountEl = host.querySelector('#lessonWidgetMount');
-
     function getLessonPool() {
       return qs.filter((q) => matchTypeBucket(q, filterBucket));
     }
 
-    function renderFilterBar() {
-      const pool = getLessonPool();
-      const showN = batchSize === 999 ? pool.length : Math.min(batchSize, pool.length);
-      filterBar.innerHTML = `
-        <div class="ex-lesson-filter-bar">
-          <div class="ex-lf-row">
-            <span class="ex-lf-label">Kho luyện tập bài này (${qs.length} câu):</span>
-            <div class="ex-lf-pills">
-              <button type="button" class="ex-mini-btn ${filterBucket === 'all' ? 'active' : ''}" data-lf-bucket="all">Tất cả (${qs.length})</button>
-              <button type="button" class="ex-mini-btn ${filterBucket === 'official' ? 'active' : ''}" data-lf-bucket="official">Đề thi thật (${officialCount})</button>
-              <button type="button" class="ex-mini-btn ${filterBucket === 'fill' ? 'active' : ''}" data-lf-bucket="fill">Điền câu (${fillCount})</button>
-              <button type="button" class="ex-mini-btn ${filterBucket === 'error' ? 'active' : ''}" data-lf-bucket="error">Bắt lỗi sai (${errorCount})</button>
-              <button type="button" class="ex-mini-btn ${filterBucket === 'transform' ? 'active' : ''}" data-lf-bucket="transform">Biến đổi câu (${transformCount})</button>
-              <button type="button" class="ex-mini-btn ${filterBucket === 'conv' ? 'active' : ''}" data-lf-bucket="conv">Hội thoại &amp; Viết (${convCount})</button>
-            </div>
+    function buildSubbarHtml(poolLen) {
+      const tabs = [
+        ['all', `Tất cả (${qs.length})`],
+        ['official', `Đề thật (${officialCount})`],
+        ['fill', `Điền câu (${fillCount})`],
+        ['error', `Bắt lỗi (${errorCount})`],
+        ['transform', `Biến đổi (${transformCount})`],
+        ['conv', `Hội thoại & Viết (${convCount})`],
+      ];
+      return `
+        <div class="ex-subbar">
+          <div class="ex-underline-tabs" role="tablist" aria-label="Lọc dạng bài tập">
+            ${tabs
+              .map(([k, lbl]) => `<button type="button" class="ex-utab ${filterBucket === k ? 'active' : ''}" data-lf-bucket="${k}">${lbl}</button>`)
+              .join('')}
           </div>
-          <div class="ex-lf-row ex-lf-bottom">
-            <div class="ex-lf-pills">
-              <span class="ex-lf-label">Số câu mỗi lượt:</span>
-              <button type="button" class="ex-mini-btn ${batchSize === 10 ? 'active' : ''}" data-lf-size="10">10 câu</button>
-              <button type="button" class="ex-mini-btn ${batchSize === 15 ? 'active' : ''}" data-lf-size="15">15 câu</button>
-              <button type="button" class="ex-mini-btn ${batchSize === 999 ? 'active' : ''}" data-lf-size="999">Làm hết (${pool.length})</button>
-            </div>
-            <button type="button" class="ex-mini-btn" data-lf-draw>↺ Đổi bộ ${showN} câu mới</button>
+          <div class="ex-subbar-right">
+            <label class="ex-select-wrap">
+              <span>Số câu</span>
+              <select class="ex-select" data-lf-size aria-label="Chọn số câu mỗi lượt">
+                <option value="10" ${batchSize === 10 ? 'selected' : ''}>10 câu</option>
+                <option value="15" ${batchSize === 15 ? 'selected' : ''}>15 câu</option>
+                <option value="999" ${batchSize === 999 ? 'selected' : ''}>Tất cả (${poolLen})</option>
+              </select>
+            </label>
           </div>
-        </div>
-      `;
-
-      filterBar.querySelectorAll('[data-lf-bucket]').forEach((b) => {
-        b.addEventListener('click', () => {
-          filterBucket = b.dataset.lfBucket;
-          renderFilterBar();
-          launchLessonSet();
-        });
-      });
-
-      filterBar.querySelectorAll('[data-lf-size]').forEach((b) => {
-        b.addEventListener('click', () => {
-          batchSize = Number(b.dataset.lfSize);
-          renderFilterBar();
-          launchLessonSet();
-        });
-      });
-
-      const drawBtn = filterBar.querySelector('[data-lf-draw]');
-      if (drawBtn) drawBtn.addEventListener('click', launchLessonSet);
+        </div>`;
     }
 
     function launchLessonSet() {
@@ -1652,24 +1777,32 @@
       const pool = getLessonPool();
       const count = batchSize === 999 ? pool.length : Math.min(batchSize, pool.length);
       const picked = shuffle(pool).slice(0, count);
-      const bucketNames = {
-        all: 'Đề thi thật + Mở rộng',
-        official: 'Đề thi thật TOPIK II',
-        fill: 'Điền câu ứng dụng',
-        error: 'Bắt lỗi ngữ pháp',
-        transform: 'Biến đổi câu',
-        conv: 'Hội thoại & Văn viết',
-      };
-      activeWidget = createExamWidget(mountEl, {
+
+      activeWidget = createExamWidget(host, {
         scopeKey: `lesson-${lessonId}`,
-        title: `Luyện tập Ngữ pháp: ${bucketNames[filterBucket] || 'Tổng hợp'} (${count}/${pool.length} câu)`,
-        subtitle: 'Tự động trộn ngẫu nhiên từ kho 26 câu của bài này và đảo 4 phương án mỗi lượt. Nộp bài để xem giải thích chi tiết.',
+        title: `Luyện tập Ngữ pháp (${qs.length} câu)`,
+        subtitle: `Đang rút ngẫu nhiên ${count}/${pool.length} câu theo bộ lọc và đảo 4 phương án.`,
         questions: picked,
         isFullArena: false,
+        subbarHtml: buildSubbarHtml(pool.length),
+        onBindSubbar: (root) => {
+          root.querySelectorAll('[data-lf-bucket]').forEach((b) => {
+            b.addEventListener('click', () => {
+              filterBucket = b.dataset.lfBucket;
+              launchLessonSet();
+            });
+          });
+          const sel = root.querySelector('[data-lf-size]');
+          if (sel) {
+            sel.addEventListener('change', () => {
+              batchSize = Number(sel.value);
+              launchLessonSet();
+            });
+          }
+        },
       });
     }
 
-    renderFilterBar();
     launchLessonSet();
   }
 
@@ -1684,7 +1817,7 @@
     const writingCount = allQs.filter((q) => q.book === 'writing').length;
     let selectedBooks = new Set(['grammar', 'vocab', 'writing']);
     let wrongOnly = false;
-    let selectedLessons = new Set(); // empty = all lessons of selected books
+    let selectedLessons = new Set();
     let selectedType = 'all';
     let selectedLevel = 'all';
     let selectedCount = 18;
@@ -1709,13 +1842,13 @@
     function updateCounters() {
       const ws = getWrongSet();
       const wrongBadge = document.getElementById('arenaWrongCount');
-      if (wrongBadge) wrongBadge.textContent = `${ws.size} câu`;
+      if (wrongBadge) wrongBadge.textContent = `${ws.size}`;
       const hist = readJson(STORAGE_HISTORY, {});
       const doneLessons = Object.keys(hist).filter((k) => k.startsWith('lesson-')).length;
       const doneEl = document.getElementById('arenaDoneLessons');
-      if (doneEl) doneEl.textContent = `${doneLessons}/34 bài đã luyện`;
+      if (doneEl) doneEl.textContent = `${doneLessons}/34`;
       const totalEl = document.getElementById('arenaTotalBank');
-      if (totalEl) totalEl.textContent = `${allQs.length} Câu`;
+      if (totalEl) totalEl.textContent = `${allQs.length}`;
     }
 
     function renderControls() {
@@ -1729,10 +1862,8 @@
         ? `
           <div class="ex-lesson-drawer">
             <div class="ex-lesson-drawer-head">
-              <span>Chọn bài học cụ thể muốn ghép vào đề (${selectedLessons.size ? `đang chọn ${selectedLessons.size} bài` : 'mặc định: tất cả bài của sách đã tick'}):</span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="ex-mini-btn" data-arena-clear-lessons>↺ Chọn tất cả</button>
-              </div>
+              <span>Chọn bài học muốn ghép vào đề (${selectedLessons.size ? `đã chọn ${selectedLessons.size} bài` : 'mặc định: tất cả bài của sách đang bật'}):</span>
+              <button type="button" class="ex-ghost-btn" data-arena-clear-lessons>↺ Chọn tất cả</button>
             </div>
             <div class="ex-lesson-chips">
               ${visibleLessons
@@ -1742,50 +1873,70 @@
           </div>`
         : '';
 
+      const actualN = Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length);
+
       ctrlEl.innerHTML = `
-        <div class="ex-arena-group">
-          <span class="ex-arena-label">1. Chọn sách:</span>
-          <div class="ex-arena-pills">
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar">Ngữ pháp (${grammarCount})</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab">Từ vựng (${vocabCount})</button>
-            <button type="button" class="ex-mode-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing">Viết 51–54 (${writingCount})</button>
-            <button type="button" class="ex-mode-btn ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>Sổ Câu Sai (${wsCount})</button>
-            <button type="button" class="ex-mini-btn ${!wrongOnly && (showLessonPicker || selectedLessons.size) ? 'active' : ''}" data-arena-toggle-lessons ${wrongOnly ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Chọn bài (${selectedLessons.size || 'Tất cả'}) ▾</button>
+        <div class="ex-wb-top">
+          <div class="ex-wb-books">
+            <div class="ex-seg" role="group" aria-label="Chọn sách">
+              <button type="button" class="ex-seg-btn ex-book-btn ${!wrongOnly && selectedBooks.has('grammar') ? 'active' : ''}" data-arena-book="grammar"><i class="ex-book-dot" aria-hidden="true"></i>Ngữ pháp <span>${grammarCount}</span></button>
+              <button type="button" class="ex-seg-btn ex-book-btn ${!wrongOnly && selectedBooks.has('vocab') ? 'active' : ''}" data-arena-book="vocab"><i class="ex-book-dot" aria-hidden="true"></i>Từ vựng <span>${vocabCount}</span></button>
+              <button type="button" class="ex-seg-btn ex-book-btn ${!wrongOnly && selectedBooks.has('writing') ? 'active' : ''}" data-arena-book="writing"><i class="ex-book-dot" aria-hidden="true"></i>Viết 51–54 <span>${writingCount}</span></button>
+            </div>
+            <button type="button" class="ex-toggle-chip ${wrongOnly ? 'active' : ''}" data-arena-wrong-only>Sổ câu sai (${wsCount})</button>
           </div>
+          <button type="button" class="ex-ghost-btn ${!wrongOnly && (showLessonPicker || selectedLessons.size) ? 'is-active' : ''}" data-arena-toggle-lessons ${wrongOnly ? 'disabled' : ''}>
+            Chọn bài cụ thể${selectedLessons.size ? ` (${selectedLessons.size})` : ''} ▾
+          </button>
         </div>
+
         ${lessonPickerHtml}
-        <div class="ex-arena-group">
-          <span class="ex-arena-label">2. Dạng câu &amp; Nguồn:</span>
-          <div class="ex-arena-pills">
-            <button type="button" class="ex-mini-btn ${selectedType === 'all' ? 'active' : ''}" data-arena-type="all">Tất cả dạng</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'official' ? 'active' : ''}" data-arena-type="official">Chỉ Đề thi thật</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'extended' ? 'active' : ''}" data-arena-type="extended">Chỉ Luyện mở rộng (240)</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c12' ? 'active' : ''}" data-arena-type="c12">Câu 1–2</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c34' ? 'active' : ''}" data-arena-type="c34">Câu 3–4 (Đồng nghĩa)</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c1618' ? 'active' : ''}" data-arena-type="c1618">Câu 16–18</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c5152' ? 'active' : ''}" data-arena-type="c5152">Viết 51–52</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'c5354' ? 'active' : ''}" data-arena-type="c5354">Viết 53–54</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'error' ? 'active' : ''}" data-arena-type="error">Bắt lỗi ngữ pháp</button>
-            <button type="button" class="ex-mini-btn ${selectedType === 'transform' ? 'active' : ''}" data-arena-type="transform">Biến đổi câu</button>
+
+        <div class="ex-wb-filters">
+          <div class="ex-wb-selects">
+            <label class="ex-select-wrap ex-sel-type">
+              <span>Dạng câu</span>
+              <select class="ex-select" data-arena-type aria-label="Chọn dạng câu hỏi">
+                <option value="all" ${selectedType === 'all' ? 'selected' : ''}>Tất cả dạng câu</option>
+                <option value="official" ${selectedType === 'official' ? 'selected' : ''}>Chỉ Đề thi thật (204)</option>
+                <option value="extended" ${selectedType === 'extended' ? 'selected' : ''}>Chỉ Luyện mở rộng (240)</option>
+                <option value="c12" ${selectedType === 'c12' ? 'selected' : ''}>Câu 1–2 (Ngữ pháp / Từ vựng)</option>
+                <option value="c34" ${selectedType === 'c34' ? 'selected' : ''}>Câu 3–4 (Đồng nghĩa)</option>
+                <option value="c1618" ${selectedType === 'c1618' ? 'selected' : ''}>Câu 16–18 (Mạch văn)</option>
+                <option value="c5152" ${selectedType === 'c5152' ? 'selected' : ''}>Viết Câu 51–52</option>
+                <option value="c5354" ${selectedType === 'c5354' ? 'selected' : ''}>Viết Câu 53–54</option>
+                <option value="fill" ${selectedType === 'fill' ? 'selected' : ''}>Điền câu ứng dụng</option>
+                <option value="error" ${selectedType === 'error' ? 'selected' : ''}>Bắt lỗi ngữ pháp</option>
+                <option value="transform" ${selectedType === 'transform' ? 'selected' : ''}>Biến đổi câu</option>
+                <option value="conv" ${selectedType === 'conv' ? 'selected' : ''}>Hội thoại &amp; Văn viết</option>
+              </select>
+            </label>
+
+            <label class="ex-select-wrap ex-sel-lvl">
+              <span>Cấp độ</span>
+              <select class="ex-select" data-arena-lvl aria-label="Chọn cấp độ">
+                <option value="all" ${selectedLevel === 'all' ? 'selected' : ''}>Mọi cấp độ</option>
+                <option value="34" ${selectedLevel === '34' ? 'selected' : ''}>Cấp 3–4</option>
+                <option value="56" ${selectedLevel === '56' ? 'selected' : ''}>Cấp 5–6</option>
+              </select>
+            </label>
+
+            <label class="ex-select-wrap ex-sel-cnt">
+              <span>Số câu</span>
+              <select class="ex-select" data-arena-count aria-label="Chọn số câu mỗi đề">
+                <option value="10" ${selectedCount === 10 ? 'selected' : ''}>10 câu</option>
+                <option value="18" ${selectedCount === 18 ? 'selected' : ''}>18 câu</option>
+                <option value="30" ${selectedCount === 30 ? 'selected' : ''}>30 câu</option>
+                <option value="50" ${selectedCount === 50 ? 'selected' : ''}>50 câu</option>
+                <option value="999" ${selectedCount === 999 ? 'selected' : ''}>Tất cả (${pool.length})</option>
+              </select>
+            </label>
           </div>
-        </div>
-        <div class="ex-arena-group">
-          <span class="ex-arena-label">3. Cấp độ &amp; Số câu:</span>
-          <div class="ex-arena-pills">
-            <button type="button" class="ex-mini-btn ${selectedLevel === 'all' ? 'active' : ''}" data-arena-lvl="all">Mọi cấp</button>
-            <button type="button" class="ex-mini-btn ${selectedLevel === '34' ? 'active' : ''}" data-arena-lvl="34">Cấp 3–4</button>
-            <button type="button" class="ex-mini-btn ${selectedLevel === '56' ? 'active' : ''}" data-arena-lvl="56">Cấp 5–6</button>
-            <span style="width:1px;height:18px;background:var(--border-strong);margin:0 3px;"></span>
-            <button type="button" class="ex-mini-btn ${selectedCount === 10 ? 'active' : ''}" data-arena-count="10">10 câu</button>
-            <button type="button" class="ex-mini-btn ${selectedCount === 18 ? 'active' : ''}" data-arena-count="18">18 câu</button>
-            <button type="button" class="ex-mini-btn ${selectedCount === 30 ? 'active' : ''}" data-arena-count="30">30 câu</button>
-            <button type="button" class="ex-mini-btn ${selectedCount === 50 ? 'active' : ''}" data-arena-count="50">50 câu</button>
-            <button type="button" class="ex-mini-btn ${selectedCount === 999 ? 'active' : ''}" data-arena-count="999">Tất cả (${pool.length})</button>
+
+          <div class="ex-wb-launch">
+            <span class="ex-arena-summary">Khớp <strong>${pool.length}</strong> câu · Rút <strong>${actualN}</strong> câu</span>
+            <button type="button" class="btn btn-primary" data-arena-launch>Tạo đề mới</button>
           </div>
-        </div>
-        <div class="ex-arena-footer">
-          <span class="ex-arena-summary">Đang khớp <strong>${pool.length} câu hỏi</strong> · Trộn ngẫu nhiên <strong>${Math.min(selectedCount === 999 ? pool.length : selectedCount, pool.length)} câu</strong> và đảo 4 đáp án</span>
-          <button type="button" class="btn btn-primary" style="padding:8px 16px;font-size:13px;" data-arena-launch>Tạo đề mới</button>
         </div>
       `;
 
@@ -1795,7 +1946,6 @@
           const bk = b.dataset.arenaBook;
           if (selectedBooks.has(bk) && selectedBooks.size > 1) selectedBooks.delete(bk);
           else selectedBooks.add(bk);
-          // Prune selected lessons belonging to deselected books
           selectedLessons = new Set(Array.from(selectedLessons).filter((lid) => {
             const m = LESSON_MAP.get(lid);
             return m && selectedBooks.has(m.book);
@@ -1837,32 +1987,36 @@
           if (selectedLessons.has(lid)) selectedLessons.delete(lid);
           else selectedLessons.add(lid);
           renderControls();
-        });
-      });
-
-      ctrlEl.querySelectorAll('[data-arena-type]').forEach((b) => {
-        b.addEventListener('click', () => {
-          selectedType = b.dataset.arenaType;
-          renderControls();
           launchSet();
         });
       });
 
-      ctrlEl.querySelectorAll('[data-arena-lvl]').forEach((b) => {
-        b.addEventListener('click', () => {
-          selectedLevel = b.dataset.arenaLvl;
+      const typeSel = ctrlEl.querySelector('[data-arena-type]');
+      if (typeSel) {
+        typeSel.addEventListener('change', () => {
+          selectedType = typeSel.value;
           renderControls();
           launchSet();
         });
-      });
+      }
 
-      ctrlEl.querySelectorAll('[data-arena-count]').forEach((b) => {
-        b.addEventListener('click', () => {
-          selectedCount = Number(b.dataset.arenaCount);
+      const lvlSel = ctrlEl.querySelector('[data-arena-lvl]');
+      if (lvlSel) {
+        lvlSel.addEventListener('change', () => {
+          selectedLevel = lvlSel.value;
           renderControls();
           launchSet();
         });
-      });
+      }
+
+      const cntSel = ctrlEl.querySelector('[data-arena-count]');
+      if (cntSel) {
+        cntSel.addEventListener('change', () => {
+          selectedCount = Number(cntSel.value);
+          renderControls();
+          launchSet();
+        });
+      }
 
       const launchBtn = ctrlEl.querySelector('[data-arena-launch]');
       if (launchBtn) launchBtn.addEventListener('click', launchSet);
@@ -1877,8 +2031,8 @@
       if (pool.length === 0) {
         mountEl.innerHTML = `
           <div class="ex-empty-wrong">
-            <strong>${wrongOnly ? 'Sổ Câu Sai đang trống' : 'Không có câu hỏi nào khớp bộ lọc hiện tại'}</strong>
-            <p>${wrongOnly ? `Bạn chưa có câu sai nào cần ôn lại. Bỏ chọn "Sổ Câu Sai" để luyện bộ ${allQs.length} câu (đề thi thật + bài luyện mở rộng).` : 'Hãy mở rộng thêm Dạng câu, Cấp độ hoặc chọn thêm Sách ở bộ lọc phía trên.'}</p>
+            <strong>${wrongOnly ? 'Sổ câu sai đang trống' : 'Không có câu hỏi nào khớp bộ lọc hiện tại'}</strong>
+            <p>${wrongOnly ? `Bạn chưa có câu sai nào cần ôn lại. Bỏ chọn "Sổ câu sai" để luyện bộ ${allQs.length} câu.` : 'Hãy mở rộng thêm Dạng câu, Cấp độ hoặc chọn thêm Sách ở thanh lọc phía trên.'}</p>
           </div>`;
         return;
       }
@@ -1886,13 +2040,13 @@
       const count = selectedCount === 999 ? pool.length : Math.min(selectedCount, pool.length);
       const picked = shuffle(pool).slice(0, count);
       const bookNames = wrongOnly
-        ? 'Sổ Câu Sai'
+        ? 'Sổ câu sai'
         : Array.from(selectedBooks).map((k) => (k === 'grammar' ? 'Ngữ pháp' : k === 'vocab' ? 'Từ vựng' : 'Viết 51–54')).join(' + ');
 
       activeWidget = createExamWidget(mountEl, {
         scopeKey: `arena-${wrongOnly ? 'wrong' : Array.from(selectedBooks).sort().join('_')}-${selectedType}-${count}`,
-        title: `Đề luyện tập TOPIK II: ${bookNames} (${count} câu)`,
-        subtitle: 'Trộn ngẫu nhiên câu hỏi và 4 phương án theo bộ lọc đã chọn. Nộp bài để xem phân tích độ chính xác và liên kết về bài học tương ứng.',
+        title: `Đề luyện tập: ${bookNames} (${count} câu)`,
+        subtitle: 'Tự động trộn câu hỏi và đảo 4 phương án. Nộp bài để xem bảng phân tích chi tiết và liên kết về bài gốc.',
         questions: picked,
         isFullArena: !wrongOnly,
         onRefreshCounts: () => { updateCounters(); renderControls(); },

@@ -1348,7 +1348,7 @@
           ${scenarioTabs}
 
           <div class="fl-stage">
-            <svg viewBox="0 0 900 230" width="100%" height="auto" role="img" aria-label="${config.title}">
+            <svg viewBox="0 0 900 230" style="width:100%;height:auto;display:block;" role="img" aria-label="${config.title}">
               <defs>${markerDefs}</defs>
               <rect x="1" y="1" width="898" height="228" rx="14" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5" />
               ${edgesSvg}

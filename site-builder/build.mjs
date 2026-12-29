@@ -2370,31 +2370,26 @@ function build() {
 
   // 5b. Build Custom Multi-Book TOPIK II Exam Builder Arena + Mastery Playbook (exam.html)
   const examArenaHtml = `
-    <section class="hero-card">
-      <div class="hero-badge">LUYỆN ĐỀ TOPIK II · KỲ 35 – 96</div>
-      <h1>Luyện đề TOPIK II theo chuyên đề</h1>
-      <p class="hero-lead">
-        Chọn bất kỳ tổ hợp kiến thức nào từ <strong>3 cuốn sách</strong> theo chuyên đề vừa học, dạng câu thi hoặc cấp độ mục tiêu. Hệ thống chấm điểm, phân tích đáp án nhiễu và tự lưu câu sai để ôn lại.
-      </p>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <div class="stat-num" id="arenaTotalBank">444 câu</div>
-          <div class="stat-label">312 Ngữ pháp · 60 Từ vựng · 72 Viết</div>
+    <header class="ex-masthead">
+      <div class="ex-masthead-copy">
+        <h1>Phòng luyện đề TOPIK II</h1>
+        <p>Chọn sách, bài học hoặc dạng câu hỏi để tự luyện Đọc và Viết với lời giải chi tiết và sổ lưu câu sai.</p>
+      </div>
+      <div class="ex-masthead-metrics" aria-label="Thống kê kho đề">
+        <div class="ex-metric">
+          <span class="ex-metric-val" id="arenaTotalBank">444</span>
+          <span class="ex-metric-lbl">Tổng số câu hỏi</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">34 bài</div>
-          <div class="stat-label">Tự chọn ghép theo từng bài học</div>
+        <div class="ex-metric">
+          <span class="ex-metric-val" id="arenaWrongCount">0</span>
+          <span class="ex-metric-lbl">Sổ câu sai</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num" id="arenaWrongCount">0 câu</div>
-          <div class="stat-label">Sổ câu sai đang chờ ôn lại</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="arenaDoneLessons">0/34 bài</div>
-          <div class="stat-label">Chuyên đề đã luyện</div>
+        <div class="ex-metric">
+          <span class="ex-metric-val" id="arenaDoneLessons">0/34</span>
+          <span class="ex-metric-lbl">Bài đã luyện</span>
         </div>
       </div>
-    </section>
+    </header>
 
     <section id="topikFullExamArena" class="ex-arena-shell" aria-label="Bộ lọc luyện đề TOPIK II">
       <div id="arenaCustomControls" class="ex-arena-controls"></div>
@@ -2403,30 +2398,29 @@ function build() {
 
     <section class="mastery-playbook" aria-label="Phương pháp ôn tập hiệu quả">
       <div class="mp-header">
-        <div class="fl-kicker">PHƯƠNG PHÁP ÔN TẬP</div>
         <h2>Quy trình 4 bước kết hợp 3 cuốn sách</h2>
-        <p>Thứ tự học được sắp xếp theo tiến trình tiếp nhận kiến thức từ hiểu bản chất đến vận dụng vào bài thi Đọc và Viết:</p>
+        <p>Thứ tự học được sắp xếp từ hiểu điều kiện ngữ pháp đến vận dụng trực tiếp vào bài Đọc và Viết.</p>
       </div>
       <div class="mp-grid">
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 01</div>
+          <div class="mp-step">1</div>
           <h3>Nắm rõ điều kiện sử dụng thay vì chỉ dịch nghĩa</h3>
-          <p>Cùng nghĩa <em>"vì"</em>, nhưng <code>-느라고</code> chỉ dùng cho động từ, cùng chủ ngữ và không chia quá khứ, còn <code>-는 바람에</code> diễn tả biến cố bất ngờ. Luôn xem kỹ sơ đồ và quy tắc ràng buộc trước khi làm bài.</p>
+          <p>Cùng nghĩa <em>"vì"</em>, nhưng <code>-느라고</code> chỉ dùng cho động từ, cùng chủ ngữ và không chia quá khứ, còn <code>-는 바람에</code> diễn tả biến cố bất ngờ. Luôn xem kỹ sơ đồ và ràng buộc trước khi làm bài.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 02</div>
-          <h3>Tự kiểm tra theo chu kỳ 1 – 3 – 7 – 14 ngày</h3>
+          <div class="mp-step">2</div>
+          <h3>Tự kiểm tra theo chu kỳ 1, 3, 7, 14 ngày</h3>
           <p>Dùng chức năng <strong>Che cột tiếng Hàn / nghĩa</strong> trên bảng và lật thẻ công thức kèm phát âm để luyện phản xạ nhớ chủ động thay vì chỉ đọc lướt.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 03</div>
+          <div class="mp-step">3</div>
           <h3>Luyện đề theo bài vừa học và ôn lại câu sai</h3>
-          <p>Cuối tuần dùng bộ lọc <strong>Chọn bài</strong> ghép đề hỗn hợp từ cả 3 cuốn, đọc kỹ phần phân tích đáp án nhiễu và làm lại mục <strong>Sổ câu sai</strong> đến khi hoàn thành hết.</p>
+          <p>Cuối tuần dùng bộ lọc <strong>Chọn bài cụ thể</strong> ghép đề hỗn hợp từ cả 3 cuốn, đọc kỹ phân tích đáp án sai và làm lại mục <strong>Sổ câu sai</strong> đến khi hoàn thành hết.</p>
         </article>
         <article class="mp-card">
-          <div class="mp-step">BƯỚC 04</div>
+          <div class="mp-step">4</div>
           <h3>Vận dụng viết trực tiếp trên giấy 원고지</h3>
-          <p>Đưa ngữ pháp Cuốn 1 và từ Hán-Hàn Cuốn 2 vào khung tập viết <code>원고지</code> của Cuốn 3 để luyện kiểm soát độ dài 300/700 chữ và loại bỏ hoàn toàn lỗi văn nói.</p>
+          <p>Đưa ngữ pháp Cuốn 1 và từ Hán-Hàn Cuốn 2 vào khung tập viết <code>원고지</code> của Cuốn 3 để kiểm soát độ dài 300/700 chữ và loại bỏ lỗi văn nói.</p>
         </article>
       </div>
     </section>

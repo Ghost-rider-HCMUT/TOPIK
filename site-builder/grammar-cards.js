@@ -382,35 +382,41 @@
             </div>`;
         } else {
           const item = activeDrills[dIdx];
+          const drillPct = Math.round(((dIdx + (dAnswered ? 1 : 0)) / activeDrills.length) * 100);
           bodyHtml = `
             <div class="vc-quiz-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--text-muted);">
-                <span>Câu ${dIdx + 1} / ${activeDrills.length} · ${esc(item.tag || 'Luyện phản xạ')}</span>
-                <span style="color:var(--emerald);">Đúng: ${dScore}</span>
+              <div class="vc-drill-meta">
+                <span>Câu <strong>${String(dIdx + 1).padStart(2, '0')}</strong>/${activeDrills.length} · ${esc(item.tag || 'Luyện phản xạ')}</span>
+                <span style="color:var(--emerald);">Đúng <strong>${dScore}</strong></span>
               </div>
-              <div class="vc-quiz-prompt" style="text-align:left;padding:18px 20px;">
-                <div style="font-size:11.5px;font-weight:800;color:var(--amber);margin-bottom:6px;">CHỌN ĐÁP ÁN ĐÚNG</div>
-                <div style="font-family:'Noto Sans KR',var(--font-sans);font-size:16.5px;font-weight:700;color:var(--text-strong);line-height:1.6;white-space:pre-line;">${esc(item.q)}</div>
+              <div class="ex-progress-rail" style="border-radius:999px;margin-bottom:16px;" aria-hidden="true">
+                <div class="ex-progress-fill" style="width:${drillPct}%;"></div>
               </div>
-              <div class="vc-quiz-options">
+              <div class="ex-q-stem" style="margin-bottom:14px;">${esc(item.q).replace(/\(\s{3,}\)/g, '<span class="ex-blank" aria-label="chỗ trống"></span>')}</div>
+              <div class="ex-opts-grid">
                 ${item.opts
                   .map((opt, oi) => {
-                    let cls = '';
+                    let cls = 'ex-opt';
+                    let mark = '';
                     if (dAnswered) {
-                      if (oi === item.ans) cls = 'is-correct';
-                      else if (oi === dPicked) cls = 'is-wrong';
+                      if (oi === item.ans) { cls += ' is-correct'; mark = '<span class="ex-opt-mark" aria-hidden="true">✓</span>'; }
+                      else if (oi === dPicked) { cls += ' is-wrong'; mark = '<span class="ex-opt-mark" aria-hidden="true">✕</span>'; }
                     }
-                    return `<button type="button" class="vc-opt-btn ${cls}" data-gr-opt="${oi}" ${dAnswered ? 'disabled' : ''}>${oi + 1}. ${esc(opt)}</button>`;
+                    return `<button type="button" class="${cls}" data-gr-opt="${oi}" ${dAnswered ? 'disabled' : ''}>
+                      <span class="ex-opt-num">${oi + 1}</span>
+                      <span class="ex-opt-txt">${esc(opt)}</span>
+                      ${mark}
+                    </button>`;
                   })
                   .join('')}
               </div>
               ${
                 dAnswered
-                  ? `<div class="vc-example-box" style="margin-top:14px;">
-                       <div style="font-weight:700;color:${dPicked === item.ans ? 'var(--emerald)' : 'var(--rose)'};margin-bottom:4px;">
-                         ${dPicked === item.ans ? '✓ Chính xác' : '✕ Chưa đúng — Đáp án đúng: ' + esc(item.opts[item.ans])}
+                  ? `<div class="ex-explain ${dPicked === item.ans ? 'ok' : 'bad'}" style="margin-top:14px;">
+                       <div class="ex-explain-head">
+                         <strong class="ex-verdict">${dPicked === item.ans ? '✓ Chính xác' : '✕ Chưa đúng · Đáp án đúng: ' + esc(item.opts[item.ans])}</strong>
                        </div>
-                       <div style="font-size:13.5px;color:var(--text);">${esc(item.exp)}</div>
+                       <p style="margin:0;">${esc(item.exp)}</p>
                      </div>
                      <div style="text-align:right;margin-top:12px;">
                        <button type="button" class="btn btn-primary" data-gr-drill-next>${dIdx + 1 < activeDrills.length ? 'Câu tiếp theo →' : 'Xem kết quả →'}</button>
@@ -453,25 +459,22 @@
       }
 
       host.innerHTML = `
-        <div class="vc-studio" style="border-top-color:var(--emerald);">
-          <div class="vc-top" style="background:var(--bg-soft);">
-            <div>
-              <div class="vc-kicker" style="color:var(--emerald);">ÔN TẬP &amp; LUYỆN NGỮ PHÁP</div>
-              <h3 class="vc-heading">Thẻ công thức · Bài tập nhanh · Bảng tóm tắt</h3>
-            </div>
-            <span class="vc-mastery-pill">✓ Đã thuộc ${knownCount}/${data.cards.length} mẫu</span>
+        <div class="vc-studio vc-studio-editorial">
+          <div class="vc-top">
+            <h3 class="vc-heading">Thẻ công thức &amp; Bài tập nhanh</h3>
+            <span class="vc-mastery-inline">Đã thuộc <strong>${knownCount}/${data.cards.length}</strong> mẫu</span>
           </div>
 
-          <div class="vc-mode-tabs">
-            <div class="vc-tabs-left">
-              <button type="button" class="vc-mode-btn ${tab === 'deck' ? 'active' : ''}" style="${tab === 'deck' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="deck">Thẻ công thức</button>
-              <button type="button" class="vc-mode-btn ${tab === 'drill' ? 'active' : ''}" style="${tab === 'drill' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="drill">Bài tập nhanh (${fullDrillPool.length} câu)</button>
-              <button type="button" class="vc-mode-btn ${tab === 'wall' ? 'active' : ''}" style="${tab === 'wall' ? 'background:var(--emerald);border-color:var(--emerald);' : ''}" data-gr-tab="wall">Bảng tóm tắt</button>
+          <div class="ex-subbar">
+            <div class="ex-underline-tabs" role="tablist">
+              <button type="button" class="ex-utab ${tab === 'deck' ? 'active' : ''}" data-gr-tab="deck">Thẻ công thức (${data.cards.length})</button>
+              <button type="button" class="ex-utab ${tab === 'drill' ? 'active' : ''}" data-gr-tab="drill">Bài tập nhanh (${fullDrillPool.length})</button>
+              <button type="button" class="ex-utab ${tab === 'wall' ? 'active' : ''}" data-gr-tab="wall">Bảng tóm tắt</button>
             </div>
             ${
               tab === 'deck'
-                ? `<div class="vc-filter-row">
-                     <button type="button" class="vc-mini-btn ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>Chưa thuộc</button>
+                ? `<div class="ex-subbar-right">
+                     <button type="button" class="ex-toggle-chip ${filterUnknown ? 'active' : ''}" data-gr-filter-toggle>Chưa thuộc</button>
                    </div>`
                 : ''
             }
